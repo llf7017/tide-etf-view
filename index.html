@@ -1,8 +1,71 @@
 <!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>潮汐 · ETF 云看盘</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b141e;color:#e8f0f6;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1260px;padding:28px 4%;margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin-bottom:28px}header b{font-size:21px;letter-spacing:1px}i{font-style:normal;color:#6cdbcb}small,.muted,footer{color:#9bafc0;font-size:13px}h2{font-size:16px;margin:26px 0 14px}section,article,.bar{border:1px solid #273644;background:#121f2c;border-radius:15px;padding:20px}section{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}section strong{display:block;font-size:20px;margin:9px 0 6px}.bar{margin:15px 0;background:#123333;color:#a5ede0;border-color:#17514a}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}article b{font-size:17px}article strong{font-size:34px}article .row{margin:9px 0}article .row:first-child{margin-top:0}.red{color:#ff8387}.green{color:#43cfab}span{display:inline-block}svg{width:100%;height:70px;display:block}.badge{padding:5px 9px;border-radius:7px;background:#23374a;font-weight:600}.tip{color:#ffc772;min-height:22px;margin-top:10px}hr{border:0;border-top:1px solid #2b3946;margin:15px 0}a{color:#8bdace;text-decoration:none}footer{margin:20px 0;line-height:1.9}.list{line-height:2.1}.money{font-size:25px!important}.num{font-family:ui-monospace,monospace}.warn{color:#ffca86}#offline{color:#ffca86;font-size:17px}#offline:not(:empty)~#app{opacity:.45} @media(max-width:850px){.grid{grid-template-columns:1fr}section{grid-template-columns:1fr 1fr}header b{font-size:18px}article{padding:15px}}
-button,select{background:#192c3c;color:#bdd0dd;border:0;border-radius:7px;padding:8px 12px;font:inherit;cursor:pointer}button.on,button:hover{background:#174541;color:#75edcf}nav,#period{display:flex;gap:5px;flex-wrap:wrap}nav{margin:14px 0 17px}canvas{display:block;width:100%;height:355px}#terminal{margin:14px 0}#last{font-size:19px;font-weight:600;white-space:pre}#values,#mas{line-height:1.7}#offline:not(:empty)~article{opacity:.45}header{margin-bottom:12px}#pace{margin-left:8px}@media(max-width:800px){button{padding:6px 8px;font-size:13px}canvas{height:305px}main{padding:16px 3%}} #tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}#tiles button{text-align:left;background:#121f2c;border:1px solid #2d3f51;border-radius:14px;padding:16px}#tiles strong{display:block;font-size:26px;margin:8px 0}#tiles .chosen{border-color:#52cfb3}#tiles em{font-size:15px;font-style:normal}#tiles small{display:block;line-height:1.7}#terminal{padding:18px}#offline{font-size:13px}#offline:not(:empty)~article,#offline:not(:empty)~#app{opacity:1} @media(max-width:650px){#tiles{gap:4px}#tiles button{padding:9px 5px;font-size:12px}#tiles strong{font-size:18px}#tiles em{display:block;font-size:13px}#tiles small{font-size:11px}#terminal{padding:10px}header{gap:8px}nav button{font-size:12px;padding:6px}main{padding-top:14px}} .panel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.panel article{padding:17px}.nav{font-size:25px;font-weight:600;color:#8ce8d9}.trade{padding:8px 0;line-height:1.7}#advice p{font-size:16px;margin:16px 0}details{padding:10px 6px;border-bottom:1px solid #273644;color:#b8cddc;line-height:1.75}summary{cursor:pointer;color:#a4e5d7}input{border:1px solid #345062;border-radius:8px;background:#101d28;color:white;padding:11px;width:min(100%,320px);margin:6px}.orders{overflow:auto;max-height:230px;white-space:nowrap} @media(max-width:760px){.panel{grid-template-columns:1fr;gap:7px}.panel article{padding:12px}.panel article b{font-size:15px}#balance .row{font-size:12px;gap:6px}} #days{margin:10px 0}#days>*{font-size:13px;padding:7px}#scroll{width:98%;accent-color:#55dabe}button:disabled{opacity:.4;cursor:default}#period{flex-wrap:wrap;margin:12px 0}#period button{padding:8px 10px}#period button:nth-child(-n+3){order:2}#canvas{touch-action:pan-y}#mas{color:#ffce72}@media(max-width:650px){#days>*{padding:6px 4px;font-size:12px}#period button{padding:7px 8px;font-size:12px}} </style>
-<main><header><b><i>∿</i>　潮汐　<small>ETF 云看盘　/　公开行情 · 只读</small></b><label>盘中刷新　<select id="speed"><option value="1">1 秒</option><option selected value="2">2 秒</option><option value="3">3 秒</option></select><small id="pace"></small></label><small id="tm">正在连接云端…</small></header><div id="offline"></div><div id="tiles"></div><article id="terminal">
+button,select{background:#192c3c;color:#bdd0dd;border:0;border-radius:7px;padding:8px 12px;font:inherit;cursor:pointer}button.on,button:hover{background:#174541;color:#75edcf}nav,#period{display:flex;gap:5px;flex-wrap:wrap}nav{margin:14px 0 17px}canvas{display:block;width:100%;height:355px}#terminal{margin:14px 0}#last{font-size:19px;font-weight:600;white-space:pre}#values,#mas{line-height:1.7}#offline:not(:empty)~article{opacity:.45}header{margin-bottom:12px}#pace{margin-left:8px}@media(max-width:800px){button{padding:6px 8px;font-size:13px}canvas{height:305px}main{padding:16px 3%}} #tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}#tiles button{text-align:left;background:#121f2c;border:1px solid #2d3f51;border-radius:14px;padding:16px}#tiles strong{display:block;font-size:26px;margin:8px 0}#tiles .chosen{border-color:#52cfb3}#tiles em{font-size:15px;font-style:normal}#tiles small{display:block;line-height:1.7}#terminal{padding:18px}#offline{font-size:13px}#offline:not(:empty)~article,#offline:not(:empty)~#app{opacity:1} @media(max-width:650px){#tiles{gap:4px}#tiles button{padding:9px 5px;font-size:12px}#tiles strong{font-size:18px}#tiles em{display:block;font-size:13px}#tiles small{font-size:11px}#terminal{padding:10px}header{gap:8px}nav button{font-size:12px;padding:6px}main{padding-top:14px}} .panel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.panel article{padding:17px}.nav{font-size:25px;font-weight:600;color:#8ce8d9}.trade{padding:8px 0;line-height:1.7}#advice p{font-size:16px;margin:16px 0}details{padding:10px 6px;border-bottom:1px solid #273644;color:#b8cddc;line-height:1.75}summary{cursor:pointer;color:#a4e5d7}input{border:1px solid #345062;border-radius:8px;background:#101d28;color:white;padding:11px;width:min(100%,320px);margin:6px}.orders{overflow:auto;max-height:230px;white-space:nowrap} @media(max-width:760px){.panel{grid-template-columns:1fr;gap:7px}.panel article{padding:12px}.panel article b{font-size:15px}#balance .row{font-size:12px;gap:6px}} #days{margin:10px 0}#days>*{font-size:13px;padding:7px}#scroll{width:98%;accent-color:#55dabe}button:disabled{opacity:.4;cursor:default}#period{flex-wrap:wrap;margin:12px 0}#period button{padding:8px 10px}#period button:nth-child(-n+3){order:2}#canvas{touch-action:pan-y}#mas{color:#ffce72}@media(max-width:650px){#days>*{padding:6px 4px;font-size:12px}#period button{padding:7px 8px;font-size:12px}} #paper{margin:16px 0;line-height:1.6}#recent,#metrics,#paperTabs{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0}#recent>div{background:#0c1824;border-radius:10px;padding:10px 12px}#recent small,#metrics b,#records small{display:block}#metrics{grid-template-columns:repeat(6,1fr)}#paperTabs{display:flex;gap:4px}#paperTabs button{padding:8px 2px;flex:auto}#records{max-height:255px;overflow:auto;border-block:1px solid #293b49;padding:10px 0;margin-bottom:8px}#records>div+div{border-top:1px solid #293b49;margin-top:8px;padding-top:8px}@media(max-width:850px){#metrics{grid-template-columns:repeat(3,1fr)}#metrics b{font-size:15px}#recent small{font-size:12px}}@media(max-width:430px){#metrics{grid-template-columns:repeat(2,1fr)}#paperTabs button{font-size:13px}} </style>
+<main><header><b><i>∿</i>　潮汐　<small>ETF 云看盘　/　公开行情 · 只读</small></b><label>盘中刷新　<select id="speed"><option value="1">1 秒</option><option selected value="2">2 秒</option><option value="3">3 秒</option></select><small id="pace"></small></label><small id="tm">正在连接云端…</small></header><article id="paper">
+<div class="row"><b><i>V24-B</i>　50 万模拟盘</b><button id="reloadPaper">更新记录</button></div>
+<small id="paperTime" role="status">正在读取模拟账本…</small>
+<div id="recent"></div><div id="metrics"></div>
+<div id="paperTabs"><button class="on">买卖信号</button><button>持仓</button><button>模拟成交</button><button>每日净值</button></div>
+<div id="records"></div>
+<small id="paperNote"></small>
+</article>
+<script>
+(()=>{
+const el=id=>document.getElementById(id),names={'159205':'创业板ETF东财','589850':'科创50ETF东财','513180':'恒生科技ETF华夏'},codes=['159205','589850','513180']
+const fmt=(n,d=2)=>n.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d})
+function add(parent,tag,value='',cls=''){
+ const t=document.createElement(tag);t.textContent=value;t.className=cls;parent.append(t);return t
+}
+let tab=0,a
+const buttons=[...el('paperTabs').children]
+buttons.forEach((b,i)=>b.onclick=()=>{tab=i;buttons.forEach(x=>x.classList.toggle('on',x===b));if(a)draw()})
+function draw(){
+ const recent=el('recent'),metrics=el('metrics'),records=el('records')
+ for(const box of [recent,metrics,records])box.replaceChildren()
+ const latest=a.days.at(-1),eq=latest?.[5]??a.initial,day=a.sync.slice(0,10)
+ const moves=a.signals.flatMap(s=>s.changes.map(c=>[s.at,...c]))
+ const state=day<a.start?'尚未开始':day>a.end?'模拟期已结束':a.signals.find(s=>s.at.startsWith(day))?.changes.length===0?'当日无需调仓':moves.some(m=>m[0].startsWith(day))?'当日有调仓信号':'快照中暂无当日调仓记录'
+ el('paperTime').textContent=state+' · 北京时间 '+a.sync+' 同步'
+ for(const side of [1,-1]){
+  const box=add(recent,'div'),m=moves.find(x=>x[2]*side>0)
+  add(box,'b',side>0?'最近买入':'最近卖出',side>0?'red':'green')
+  add(box,'small',m?m[0]:'暂无信号')
+  if(m)for(const [t,k,n] of moves.filter(x=>x[0]===m[0]&&x[2]*side>0))add(box,'div',k+' · '+fmt(Math.abs(n),0)+' 份')
+ }
+ let peak=a.initial,dd=0
+ for(const r of a.days){peak=Math.max(peak,r[5]);dd=Math.min(dd,r[5]/peak-1)}
+ for(const [name,v] of [['总资产 / 元',fmt(eq)],['可用现金',fmt(a.cash)],['累计盈亏',fmt(eq-a.initial)],['累计收益',fmt((eq/a.initial-1)*100)+'%'],['最大回撤',fmt(dd*100)+'%'],['持仓占比',fmt((1-a.cash/eq)*100,1)+'%']]){
+ const box=add(metrics,'div');add(box,'small',name);add(box,'b',v)}
+ function row(title,detail,cls=''){const box=add(records,'div');add(box,'div',title,cls);add(box,'small',detail)}
+ function trade(t,k,n,p,extra){
+ row(t+'　'+(n>0?'买入':'卖出')+' '+k+' '+names[k],fmt(Math.abs(n),0)+' 份 · '+(tab===0?'开盘参考价 ':'模拟价 ')+fmt(p,3)+' · '+extra,n>0?'red':'green')}
+ if(tab===0)for(const s of a.signals){
+ if(!s.changes.length)row(s.at,'已检查，无需调仓')
+ for(const [k,n,p,w] of s.changes)trade(s.at,k,n,p,'目标仓位 '+fmt(w*100,1)+'%')}
+ if(tab===1)codes.forEach((k,i)=>row(k+'　'+names[k],fmt(a.units[i],0)+' 份'))
+ if(tab===2)for(const [d,k,n,p,f] of [...a.orders].reverse())trade(d,k,n,p,'费用 '+fmt(f)+' 元')
+ if(tab===3)for(const r of [...a.days].reverse())row(r[0]+'　净值 '+fmt(r[5]/a.initial,4),'资产 '+fmt(r[5])+' 元 · 累计收益 '+fmt((r[5]/a.initial-1)*100)+'%')
+ if(!records.childElementCount)add(records,'small',[day<a.start?a.start+' 开始模拟，尚无买卖信号。':'暂无已记录信号，不能据此判断是否持有。','','暂无模拟成交。','尚无收盘净值。'][tab])
+ el('paperNote').textContent=['信号时间为模型记录时间，盘中 MA20 观察不计入调仓。','持仓按模拟账本列示。','盘后按开盘价、滑点和费用重算，仅列成交日期。','每日按收盘估值，初始净值 1.0000。'][tab]+' 账本截至 '+(latest?.[0]||a.ledger)+' · 分时同步，不自动下单。'
+}
+async function refresh(){
+ const b=el('reloadPaper');if(b.disabled)return;b.disabled=true
+ const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),12000)
+ try{
+ const r=await fetch('./report.json?t='+Math.floor(Date.now()/60000),{cache:'no-store',signal:ac.signal})
+ if(!r.ok)throw Error()
+ const x=await r.json()
+ if(x.version!==1||x.model!=='V24-B'||x.initial!==500000||!Array.isArray(x.signals)||!Array.isArray(x.days)||!Array.isArray(x.orders)||x.units.length!==3||a&&x.sync<a.sync)throw Error()
+ a=x;draw()
+ }catch{el('paperTime').textContent='模拟记录更新失败，'+(a?'上次同步 '+a.sync:'请稍后重试')+'，请勿据此交易。'}
+ finally{clearTimeout(timer);b.disabled=false}
+}
+el('reloadPaper').onclick=refresh;refresh();setInterval(()=>{if(!document.hidden)refresh()},60000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
+})()
+</script>
+<div id="offline"></div><div id="tiles"></div><article id="terminal">
 <div class="row"><div><b id="focus"></b>　<span id="last"></span></div><small>标题显示最近报价 · 回看以图中日期为准</small></div>
 <nav id="watchlist"></nav>
 <div id="period"><button>日 K</button><button>周 K</button><button>月 K</button><button>分时</button><button>1 分</button><button>5 分</button><button>10 分</button><button>15 分</button><button>30 分</button><button>60 分</button><button>2 小时</button></div>
