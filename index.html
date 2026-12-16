@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>潮汐 · 自选云看盘 4.0</title>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>潮汐 · 自选云看盘 4.1</title>
 <meta name="theme-color" content="#f4f7fb"><script>
 const rootEl=document.documentElement,systemTheme=matchMedia('(prefers-color-scheme:dark)')
 function pref(k,d){try{return localStorage.getItem('tide31-'+k)||d}catch{return d}}
@@ -228,21 +228,29 @@ body.personal #home #pulse{display:flex}
 #myAccount>article{margin-top:14px}
 #labChoice{padding:6px}
 @media(max-width:400px){#whoBar{gap:4px}#whoBar button,#whoBar select{font-size:12px}#whoBar #who{max-width:33%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#myIdeas article{padding:13px}#myOverview .row{gap:4px}}
+#cloudPanel{max-width:640px;margin:12px auto}#cloudPanel input:not([type=checkbox]){display:block;width:100%;font-size:16px;margin:5px 0 12px}#cloudPanel .row{justify-content:flex-start}
+#cloudPanel .guestConsent{display:flex;align-items:center;gap:6px;font-size:13px}
+#cloudPanel .guestConsent input{width:18px;flex-shrink:0}
+#cloudLogin,#toCloud{background:var(--sel);color:var(--accent)}
+#cloudJoin{background:var(--accent);color:var(--surface)}
+#cloudNotice,#syncInfo{color:var(--accent)}
+#whoBar #syncInfo{font-size:12px}#editList>.row:first-child{gap:3px}
+@media(max-width:360px){#editList>.row:first-child{font-size:12px}#watchTitle{font-size:15px}#editList #toCloud{font-size:12px;padding:5px}}
 </style><dialog id="editList" aria-labelledby="watchTitle">
-<div class="row"><h2 id="watchTitle">管理自选</h2><button id="finish">完成</button></div>
+<div class="row"><h2 id="watchTitle">管理自选</h2><button id="toCloud">登录 / 注册</button><button id="finish">完成</button></div>
 <div class="row grp"><select id="whichList" aria-label="当前分组"></select><button id="renameGroup">改名</button><button id="newGroup">新建分组</button></div>
 <form id="addForm"><input id="symbolInput" autocomplete="off" maxlength="20" aria-label="股票、ETF 或指数代码" placeholder="股票、ETF 或指数代码" required><button id="lookup">查询</button></form>
 <small>沪深北填 6 位，港股填 1～5 位。支持 601888.SH、00700.HK、SZ159915。指数可填 399006、SH000688、HSI、HSTECH，或从行情图点加入。</small>
 <div id="suggest"></div><div id="matchLine" role="status"></div>
 <div class="row"><b id="watchCount"></b><small>点击名称看图，↑ 置顶</small></div>
 <div id="watchRows"></div>
-<p><small>个人策略、模拟记录和自选保存在本浏览器。报价服务会收到查询代码。不同设备各自保存，同一浏览器的分组可互相切换。清除网站数据会丢失自选。</small></p>
+<p><small>访客记录只保存在当前浏览器。登录云账户后，个人策略、模拟记录和自选加密同步。行情服务会收到查询代码。</small></p>
 <label id="showBox"><input type="checkbox" id="selfOnly">首页只看自选与市场，隐藏公共模拟盘</label><button id="removeGroup">删除当前分组</button> <button id="shareBlank">复制看盘链接</button>
 <small id="shareStatus" role="status"></small>
 </dialog>
 
-<main><div id="shell"><div class="row"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#76eed2"/><path stroke="#093332" stroke-width="3.2" d="M6 21Q11 23 15 15T23 15T30 13M7 27Q13 28 17 21T24 21T30 20" fill="none"/></svg>潮汐 <small> 云看盘　/　4.0</small></div><div id="nav"></div><select id="theme" aria-label="切换外观"><option value="light">浅色</option><option value="dark">深色</option><option value="auto">跟随系统</option></select></div><small id="tm"></small></div>
-<div id="whoBar"><select aria-label="策略视图" id="labChoice"><option value="personal">我的自选策略</option><option value="public">V24-B 公共示范</option></select><span id="who">游客</span><button id="openWho">本机账户</button></div><div id="bad" role="status"></div><div id="home" class="page">
+<main><div id="shell"><div class="row"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#76eed2"/><path stroke="#093332" stroke-width="3.2" d="M6 21Q11 23 15 15T23 15T30 13M7 27Q13 28 17 21T24 21T30 20" fill="none"/></svg>潮汐 <small> 云看盘　/　4.1</small></div><div id="nav"></div><select id="theme" aria-label="切换外观"><option value="light">浅色</option><option value="dark">深色</option><option value="auto">跟随系统</option></select></div><small id="tm"></small></div>
+<div id="whoBar"><select aria-label="策略视图" id="labChoice"><option value="personal">我的自选策略</option><option value="public">V24-B 公共示范</option></select><span id="who">游客</span><small id="syncInfo" hidden></small><button id="openWho">登录 / 注册</button></div><div id="bad" role="status"></div><div id="home" class="page">
 <div class="row title"><h1>今日概览</h1><button onclick="refreshAll()">↻　刷新</button></div>
 <div id="pulse"><span id="feedState"></span><select id="person" aria-label="切换自选分组" hidden></select><button class="selfPane" id="myDispatch" onclick="go(3)">个人模拟 ↗</button><button id="dispatch">等待账本</button></div><div id="hero" class="hero"><article>读取云端账本…</article></div>
 <article class="selfPane" id="myOverview"></article><div class="row title" id="watchHome"><h2 id="watchHeading">我的自选</h2><button id="manage">＋ 管理自选</button><button onclick="go(1)">行情 ↗</button></div><small class="risk" id="persist"></small>
@@ -296,7 +304,21 @@ body.personal #home #pulse{display:flex}
 <div class="twins"><article><div class="row"><b>周期复盘</b><select id="freq" aria-label="复盘周期"><option value="week">周度 · 按周一</option><option value="month">月度</option></select></div><div id="digest"></div></article><article><b>上涨、下跌和空仓表现</b><div id="diag"></div></article></div>
 <div class="twins"><article><b>与指数及 ETF 对比</b><div id="bench"></div></article><article><b>成交后高点 / 低点</b><p>成交起最多 10 个交易日，比较最高价、最低价与模拟成交价。包含已卖出后的走势，非实际持有盈亏。</p><div id="moves"></div></article></div>
 <div class="twins"><article><b>按建仓时趋势复盘</b><div id="regimes"></div></article><article><b>每轮最高 / 最低盈亏比例</b><div id="rounds"></div><small>按开盘模拟成交后份额和当日高低价估算，包含已实现盈亏，分母为整轮累计买入金额含费用。</small></article></div><article><b>月度复盘与收益贡献</b><div id="review"></div></article></div>
-</div><div id="mine" class="page" hidden><h1>我的</h1><article id="profiles">
+</div><div id="mine" class="page" hidden><h1>我的</h1><article id="cloudPanel">
+<h2>个人云账户</h2>
+<p>同一个网址，手机和电脑登录同一账户即可同步。游客无需注册。</p>
+<div id="cloudForm">
+<label>用户名<input id="cloudName" autocomplete="off" maxlength="24" placeholder="3～24 位中文、字母、数字或下划线"></label>
+<label>独立加密口令<input id="cloudPassword" type="password" autocomplete="off" maxlength="160" placeholder="至少 12 位，不要使用券商密码"></label>
+<label>注册时再输入一次<input id="cloudConfirm" type="password" autocomplete="off" placeholder="登录时留空"></label>
+<label class="guestConsent"><input id="copyGuest" type="checkbox">创建空白云账户时，复制当前游客的全部分组和模拟记录</label>
+<div class="row"><button id="cloudLogin">登录</button><button id="cloudJoin">注册云账户</button></div>
+</div>
+<div id="cloudActions" hidden><button id="retrySave">重试同步</button> <button id="pull">加载云端</button> <button id="cloudOut">退出云账户</button></div>
+<p id="cloudNotice" role="status"></p>
+<small>自选、关注价与个人模拟记录在本机加密后同步至新加坡区。用户名按小写识别，不用邮箱，无找回功能。请妥善保存专用口令。登录仅在当前页面有效，刷新后需重新登录。修改后请等「已同步」再关闭。云端不保存真实券商持仓。</small>
+</article>
+<details id="localAccess"><summary>仅本机账户 · 独立于云账户</summary><article id="profiles">
 <h2>本机账户</h2>
 <p id="profileState"></p>
 <div id="credentials"><label>本机用户名<input autocomplete="off" maxlength="24" id="alias" placeholder="使用昵称即可"></label>
@@ -305,12 +327,12 @@ body.personal #home #pulse{display:flex}
 <div id="sessionActions" hidden><button id="logout">锁定并返回游客</button></div>
 <p id="profileNotice" role="status"></p>
 <small>仅当前浏览器。新账户从空白自选开始，游客内容保持独立。口令只在本机加解密，无法找回，清除浏览器数据会丢失账户。共用设备使用后请锁定。行情服务会收到查询代码。</small>
-</article>
+</article></details>
 <div class="twins"><article><b>公共示范状态</b><div id="health"></div><p><a href="https://github.com/llf7017/tide-etf-engine/actions" target="_blank" rel="noopener">查看 GitHub 运行与失败日志 ↗</a></p><small>后台定时抽查，可能延迟。行情刷新频率只影响打开的网页。513180 的波段入场缺少同刻 IOPV，只观察。</small></article>
 <article><b>站点管理员的微信通知</b><p>仅站点管理员可用，个人自选不会发送到微信。点击下方链接，登录仓库后将相应分类改为 true 开启或 false 关闭，提交后下次检查生效。</p><a class="link" href="https://github.com/llf7017/tide-etf-engine/edit/main/tide/preferences.json" target="_blank" rel="noopener">设置微信分类 ↗</a><p>盘前简报 · 开盘调仓 · 盘中风险 · 入场与均线 · 接近 20 日高点 · 异常放量 · 日内跌幅 · 收盘复盘 · 成交与周报 · 数据异常</p><small>执行故障另行告警。不会在此页面索取密钥。</small></article></div>
 <article><b>个人持仓计算器</b><p>在独立页面手动录入持仓。数据仅在当前设备计算，可用口令加密保存，不同步到云端。请勿输入券商账号和密码。</p><a class="link" href="./vault.html" rel="noopener" target="_blank">打开独立本机持仓工具 ↗</a></article>
 <article><b>关于数据</b><p>盘中行情来自腾讯，盘后快照来自新浪、东方财富及 Yahoo Finance。后台以北京时间运行。开盘信号、盘中观察和盘后模拟成交各自记录。网页只读，不连接券商。</p><p><a href="https://github.com/llf7017/tide-etf-engine" target="_blank" rel="noopener">私有策略仓库 ↗</a></p></article></div>
-<footer>潮汐 4.0　/　北京时间　·　V24-B 仅模拟，不自动下单。行情可能延迟。</footer></main>
+<footer>潮汐 4.1　/　北京时间　·　V24-B 仅模拟，不自动下单。行情可能延迟。</footer></main>
 <script>
 const $=id=>document.getElementById(id),fmt=(v,d=2)=>v==null?'—':v.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d}),color=q=>q.pct>0?'red':q.pct<0?'green':'',pct=q=>q.pct==null?'—':(q.pct>0?'+':'')+fmt(q.pct)+'%',price=(q,d=3)=>fmt(q.price,d)
 let all={},snap,selected=0,period=0,count=56,hover=null,initialized=false
@@ -847,7 +869,7 @@ function dashboard(a){
  $('hero').innerHTML='<article><div class="row">模拟总资产 · 元 <small>'+(a.days.length?a.days.at(-1)[0]+' 结算':'初始资金')+'</small> '+tag('V24-B')+'</div><strong>'+fmt(eq)+'</strong><div class="numbers">'+stat('累计盈亏',fmt(eq-a.initial),ink(eq-a.initial))+stat('累计收益',pc((eq/a.initial-1)*100),ink(eq-a.initial))+stat('收盘仓位',fmt(positions*100,1)+'%')+'</div></article><article><div class="row"><b>市场温度</b><small>'+lab.asof+' 收盘</small></div><div class="row"><b class="big">'+(power??'—')+' / 100</b>'+tag(power==null?'待更新':power>=70?'普遍走强':power<=30?'普遍走弱':'涨跌分化')+'</div><div class="gauge"><i style="left:'+(power||0)+'%"></i></div>'+hint('行业样本上涨占比 · '+rise+' 涨 / '+rows.length+' 个样本，非全市场')+hint('南向近 5 日 '+(lab.flow[2]>0?'净买入':lab.flow[2]<0?'净卖出':'持平')+' · '+lab.flow[0])+'</article>'
  $('events').innerHTML='<div class="row"><b>信号动态</b><button onclick="go(3)">账户 ↗</button></div>'+tag(check)+a.signals.slice(0,3).map(s=>line(s.at,s.changes.map(([c,n])=>c+(n>0?' 买 ':' 卖 ')+Math.abs(n)+'份').join('<br>')||'无需调仓')).join('')+hint('上次检查 '+a.checked+'<br>正式信号以开盘检查为准。盘中风险单独记录。')+'<button style="margin-top:12px" onclick="go(2)">查看评分与观察 →</button>'
  $('sync').textContent='板块样本当日涨跌前三与后三 · '+lab.asof+'　|　最近同步 '+a.sync
- $('health').innerHTML=line('看板同步',a.sync)+line('最近监控',a.checked)+line('模拟结算',a.ledger)+line('开盘检查',check)+line('模拟期间',a.start+' 至 '+a.end)+line('版本','4.0 · V24-B')+hint('截至最近成功同步。开盘后若超过 90 分钟未更新，请查看任务日志。')
+ $('health').innerHTML=line('看板同步',a.sync)+line('最近监控',a.checked)+line('模拟结算',a.ledger)+line('开盘检查',check)+line('模拟期间',a.start+' 至 '+a.end)+line('版本','4.1 · V24-B')+hint('截至最近成功同步。开盘后若超过 90 分钟未更新，请查看任务日志。')
  quick(snap);statusBar();heat();decisions(eq);portfolio();audit();if(active===1)draw();if(snap)tiles(snap)
 }
 function portfolio(){
@@ -1202,7 +1224,7 @@ function slot(k){
  return i
 }
 function saveLists(){
- if(client)return storeEncrypted()
+ if(client)return client.cloud?cloudSave():storeEncrypted()
  try{localStorage.setItem(listKey,JSON.stringify(lists));noSave=false}catch{noSave=true}
  $('persist').textContent=noSave?'本浏览器禁止保存，关闭页面后可能丢失自选。':''
 }
@@ -1310,7 +1332,9 @@ function paintList(){
  $('watchRows').append(row)
  })
 }
+$('toCloud').onclick=()=>{$('editList').close();$('openWho').click()}
 function manage(){
+ $('toCloud').hidden=!!client
  $('matchLine').replaceChildren();$('shareStatus').textContent='';paintList();$('editList').showModal()
 }
 $('manage').onclick=$('manageMarket').onclick=manage
@@ -1600,13 +1624,145 @@ function storeEncrypted(){
  }).catch(()=>{$('persist').textContent='本机保存冲突或存储不足，请关闭其他页面后重新登录。';$('profileNotice').textContent=$('persist').textContent})
  return persistChain
 }
+const cloudRoot='https://dlylwjxlpfuvlivpemns.supabase.co',publicKey='sb_publishable_AVNwFIn-Bn4rDjIOaaLabw_LUW_dyEh'
+let cloudWork=false
+const hex=bytes=>Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('')
+const base64of=a=>{let s='';for(let i=0;i<a.length;i+=16000)s+=String.fromCharCode(...a.subarray(i,i+16000));return btoa(s)}
+function cloudMsg(t){
+ $('syncInfo').textContent=t
+ $('cloudNotice').textContent=t
+}
+async function callCloud(path,body,session,method,prefer){
+ const headers={apikey:publicKey,'Content-Type':'application/json'}
+ if(session)headers.Authorization='Bearer '+session.token
+ if(prefer)headers.Prefer='return=representation'
+ let res
+ try{res=await fetch(cloudRoot+path,{method:method||(body?'POST':'GET'),headers,body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(45000),referrerPolicy:'no-referrer',cache:'no-store'})}catch{throw Error('云端未响应，请检查网络后重试。')}
+ const data=await res.json().catch(()=>null)
+ if(!res.ok){
+  if(res.status===429)throw Error('注册较频繁，请稍后再试。')
+  if(path.includes('tide-register'))throw Error('未完成注册，用户名可能已使用。若刚创建过请直接登录。')
+  if(path.includes('token'))throw Error('未能登录，请核对用户名和口令。')
+  throw Error('云端操作失败（'+res.status+'），请重试。')
+ }
+ return data
+}
+async function refreshCloud(c){
+ if(Date.now()<c.until)return
+ const auth=await callCloud('/auth/v1/token?grant_type=refresh_token',{refresh_token:c.refresh})
+ c.token=auth.access_token;c.refresh=auth.refresh_token;c.until=Date.now()+Math.max(30,auth.expires_in-120)*1000
+}
+async function getCloud(c){
+ await refreshCloud(c)
+ const a=await callCloud('/rest/v1/tide_sync?select=revision,payload&limit=1',null,c)
+ if(!Array.isArray(a))throw Error('云端查询异常。')
+ if(!a.length)return null
+ let row=a[0]
+ if(c.rev===row.revision)return {same:true}
+ let v=Uint8Array.from(atob(row.payload),x=>x.charCodeAt(0))
+ const data=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:v.slice(0,12)},c.key,v.slice(12)))
+ const parsed=JSON.parse(data)
+ if(!parsed.groups?.[parsed.active]||!parsed.groups.every(g=>g.items.every(x=>codeOK(x.k)&&typeof x.n==='string')))throw Error('云端记录无法核验。')
+ return {data,rev:row.revision,parsed}
+}
+function cloudSave(){
+ const c=client,s=JSON.stringify(lists)
+ if(s===c.queued)return persistChain
+ c.queued=s
+ cloudMsg('同步中…')
+ persistChain=persistChain.then(async()=>{
+  if(client!==c)return;if(c.conflict){cloudMsg('版本冲突，请先加载云端。');return}
+  if(s!==c.saved){
+   await refreshCloud(c)
+   const iv=rnd(12),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},c.key,encode(s)))
+   const bytes=new Uint8Array(12+ct.length);bytes.set(iv);bytes.set(ct,12)
+   const payload=base64of(bytes)
+   if(payload.length>768000)throw Error('记录过大，云端未保存。')
+   const row=c.rev?await callCloud('/rest/v1/tide_sync?revision=eq.'+c.rev+'&select=revision',{revision:c.rev+1,payload},c,'PATCH',true):await callCloud('/rest/v1/tide_sync?select=revision',{payload},c,'POST',true)
+   if(!row?.[0]||row[0].revision!==c.rev+1){c.conflict=true;throw Error('其他设备已有更新，已暂停写入。请点「加载云端」。')}
+   c.rev=row[0].revision;c.saved=s
+  }
+  if(c.queued===s)cloudMsg('已同步 · '+clock().slice(11))
+ }).catch(e=>{c.queued=null;cloudMsg('未同步 · '+e.message)})
+ return persistChain
+}
+async function pullCloud(force=false){
+ const c=client
+ if(!c?.cloud||cloudWork)return
+ if(force&&JSON.stringify(lists)!==c.saved&&!confirm('加载云端会放弃此页面尚未同步的修改，确认继续？'))return
+ if(!force&&(c.conflict||JSON.stringify(lists)!==c.saved))return
+ cloudWork=true
+ try{
+ await persistChain
+ const local=JSON.stringify(lists)
+ let fresh=await getCloud(c)
+ if(client!==c||local!==JSON.stringify(lists))return
+ if(!fresh||fresh.same){if(force)cloudMsg('没有更新的版本。');return}
+ c.rev=fresh.rev;c.saved=c.queued=fresh.data;c.conflict=false
+ lists=fresh.parsed;changeList(true);research();cloudMsg('已加载云端 · '+clock().slice(11))
+ }catch(e){cloudMsg('读取失败 · '+e.message)}
+ finally{cloudWork=false}
+}
+function updateAuth(){
+ const c=!!client?.cloud
+ $('cloudForm').hidden=!!client;$('cloudActions').hidden=!c;$('localAccess').hidden=c
+ $('openWho').textContent=client?'账户':'登录 / 注册'
+ $('syncInfo').hidden=!c
+ if(c)$('who').textContent=client.name
+}
+async function cloudEnter(join){
+ if(client||cloudWork)return
+ const name=$('cloudName').value.normalize('NFKC').trim().toLowerCase(),secret=$('cloudPassword').value
+ if(!/^[a-z0-9_\u4e00-\u9fff]{3,24}$/.test(name)||secret.length<12||secret.length>160){cloudMsg('用户名 3～24 位，可用中文、字母、数字和下划线。口令至少 12 位。');return}
+ if(join&&secret!==$('cloudConfirm').value){cloudMsg('两次口令不一致。');return}
+ cloudWork=true;$('cloudJoin').disabled=$('cloudLogin').disabled=true
+ $('cloudPassword').value=$('cloudConfirm').value=''
+ try{
+ cloudMsg('正在验证…')
+ const id=hex(await crypto.subtle.digest('SHA-256',encode('tide-user-v1/'+name))).slice(0,48)
+ const raw=await crypto.subtle.importKey('raw',encode(secret),'PBKDF2',false,['deriveBits'])
+ const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:encode('tide-cloud-v1/'+id),iterations:600000,hash:'SHA-256'},raw,512))
+ const key=await crypto.subtle.importKey('raw',bits.slice(32),'AES-GCM',false,['encrypt','decrypt'])
+ const proof=hex(bits.slice(0,32))
+ bits.fill(0)
+ if(join)await callCloud('/functions/v1/tide-register',{id,proof})
+ const auth=await callCloud('/auth/v1/token?grant_type=password',{email:'u'+id+'@login.tide.invalid',password:proof})
+ const c={name,cloud:true,key,token:auth.access_token,refresh:auth.refresh_token,until:Date.now()+Math.max(30,auth.expires_in-120)*1000,rev:0}
+ const fresh=await getCloud(c)
+ const take=!fresh&&$('copyGuest').checked
+ c.rev=fresh?.rev||0;c.saved=c.queued=fresh?.data||''
+ lists=fresh?.parsed||(take?JSON.parse(JSON.stringify(lists)):{active:0,groups:[{title:'我的自选',items:[]}]})
+ client=c;$('cloudName').value='';$('copyGuest').checked=false
+ stable.clear();keys.length=40;captions.length=40;ideas.clear();profileView();switchMode(true);changeList(true);research();go(0)
+ if(fresh&&JSON.stringify(lists)===fresh.data)cloudMsg('已登录 · 云端数据已加载')
+ if(!stocks().length)manage()
+ }catch(e){cloudMsg(e.message||'无法完成登录。')}
+ finally{cloudWork=false;$('cloudJoin').disabled=$('cloudLogin').disabled=false}
+}
+$('cloudLogin').onclick=()=>cloudEnter(false)
+$('cloudJoin').onclick=()=>cloudEnter(true)
+$('pull').onclick=()=>pullCloud(true)
+$('retrySave').onclick=()=>{if(client?.cloud){if(client.conflict)return cloudMsg('版本冲突，请先加载云端。');client.queued=null;cloudSave()}}
+$('cloudOut').onclick=async()=>{
+ const c=client
+ if(!c?.cloud)return
+ await persistChain
+ if(JSON.stringify(lists)!==c.saved&&!confirm('仍有修改未同步，退出后将丢失。确定退出？'))return
+ try{await callCloud('/auth/v1/logout?scope=local',{},c)}catch{}
+ location.reload()
+}
+setInterval(()=>{if(!document.hidden)pullCloud()},60000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullCloud()})
+window.addEventListener('beforeunload',e=>{if(client?.cloud&&client.saved!==JSON.stringify(lists)){e.preventDefault();e.returnValue=''}})
+
 function profileView(){
+ updateAuth()
  $('who').textContent=client?client.name:'游客'
  $('credentials').hidden=!!client;$('sessionActions').hidden=!client
  $('profileState').textContent=client?'已解锁 · '+client.name:'游客可直接选股。同机多人可各建一个加密账户。'
 }
 async function unlock(create){
- let name=cleanName($('alias').value).slice(0,24),pass=$('phrase').value
+ if(client||cloudWork)return;let name=cleanName($('alias').value).slice(0,24),pass=$('phrase').value
  const notice=$('profileNotice')
  if(!name||pass.length<10){notice.textContent='请填写昵称及至少 10 位的独立口令。';return}
  $('phrase').value='';$('login').disabled=$('register').disabled=true
@@ -1629,7 +1785,7 @@ async function unlock(create){
 $('register').onclick=()=>unlock(true)
 $('login').onclick=()=>unlock(false)
 $('logout').onclick=async()=>{await persistChain;location.replace(location.pathname+'?v=4#mine');location.reload()}
-$('openWho').onclick=()=>{go(4);$('profiles').scrollIntoView()}
+$('openWho').onclick=()=>{go(4);$(client&&!client.cloud?'profiles':'cloudPanel').scrollIntoView()}
 window.addEventListener('pageshow',e=>{if(e.persisted&&client)location.reload()})
 function switchMode(on){
  personal=on;document.body.classList.toggle('personal',on)
