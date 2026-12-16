@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none';form-action 'none';base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>潮汐 · 本机持仓</title>
+<style>
+*{box-sizing:border-box}body{background:#0b121b;color:#e6f1fd;font:15px/1.65 system-ui;max-width:860px;margin:auto;padding:20px}section,article{background:#131f2c;padding:16px;border:1px solid #253849;border-radius:16px;margin:12px 0}h1{margin:8px 0;font-size:24px}strong{font-size:22px}p,label,small{color:#adc0d1}input,button{background:#0b121b;color:inherit;font:inherit;font-size:16px;padding:9px;border:1px solid #304455;border-radius:9px;min-width:0}input{display:block;width:100%}button{margin:8px 4px 0 0;cursor:pointer}button:first-of-type{background:#79e5cb;color:#0e2631;font-weight:700}b,output,#msg{color:#79e5cb}div{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}label{min-width:0;font-size:13px}output{display:block;font-variant-numeric:tabular-nums}#msg{position:sticky;top:0;background:#0b121b} @media(max-width:620px){div{grid-template-columns:1fr 1fr}}
+</style>
+<b>潮汐　/　仅本机</b><h1>个人持仓计算器</h1>
+<p>手动填写人民币价格，不读取券商或行情，不下单。与模拟账户分开。请勿输入券商密码。</p>
+<p id="msg" role="status"></p>
+<main id="panel" hidden><section><label>可用现金（元）<input type="number" id="cash" min="0" step="any" autocomplete="off"></label><strong id="total"></strong></section><aside></aside>
+<small>持仓盈亏按手填成本计算，不含另计费用。目标差额为目标市值减当前市值，正值代表低于目标。空白目标不参与计算。</small></main>
+<section><label>本机加密口令（至少 8 位）<input type="password" id="pw" autocomplete="off"></label>
+<button id="save">加密保存</button><button id="unlock">解锁</button><button id="lock">锁定</button><button id="del">清除本机记录</button>
+<p>仅当前设备、当前浏览器可读。请使用独立长口令，忘记口令或清除浏览器数据后无法恢复。保存会覆盖本机旧记录，离开页面会清空未保存输入。</p></section>
+<script>
+const $=id=>document.getElementById(id),K='tide-personal-v1',enc=new TextEncoder(),say=t=>$('msg').textContent=t
+document.querySelector('aside').innerHTML=['159205　创业板','589850　科创50','513180　恒生科技'].map(n=>'<article><b>'+n+'</b><div>'+['持仓份额','每份成本','最新价','目标仓位 %'].map(t=>'<label>'+t+'<input autocomplete="off" type="number" min="0" step="any"></label>').join('')+'</div><output></output></article>').join('')
+const inputs=[...document.querySelectorAll('main input')],outs=[...document.querySelectorAll('output')],money=n=>n.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})
+function calc(){
+ const v=inputs.map(x=>+x.value),rows=outs.map((_,i)=>v.slice(1+i*4,5+i*4))
+ outs.forEach(o=>o.textContent='')
+ if(inputs.some(x=>!x.validity.valid||+x.value>1e12)||rows.some(([n,c,p])=>!Number.isSafeInteger(n)||n&&(!c||!p))||rows.reduce((a,r)=>a+r[3],0)>100.00000001){$('total').textContent='请填写非负整数份额、正成本和现价，合计目标不超过 100%';return false}
+ const sum=rows.reduce((a,[n,c,p])=>a+n*p,v[0]),gain=rows.reduce((a,[n,c,p])=>a+n*(p-c),0)
+ $('total').textContent='总资产 '+money(sum)+'　浮盈亏 '+money(gain)
+ rows.forEach(([n,c,p,t],i)=>outs[i].textContent='市值 '+money(n*p)+'　盈亏 '+money(n*(p-c))+'　占比 '+money(sum?n*p*100/sum:0)+'%'+(inputs[i*4+4].value!==''?'　目标差额 '+money(sum*t/100-n*p):''))
+ return true
+}
+let epoch=0
+function reset(){
+ epoch++;inputs.forEach(x=>x.value='');$('pw').value='';calc()
+ let has=true;try{has=!!localStorage.getItem(K)}catch{say('本机存储不可用');has=false}
+ $('panel').hidden=$('save').hidden=$('lock').hidden=has;$('unlock').hidden=$('del').hidden=!has
+ say(has?'已锁定，请输入本机口令。':'未保存，数据只在当前页面计算。')
+}
+async function handle(save){
+ const id=epoch,pass=$('pw').value
+ if(pass.length<8)return say('请填写至少 8 位独立口令。')
+ if(save&&!calc())return say('请检查持仓输入。')
+ try{
+ const rnd=n=>crypto.getRandomValues(new Uint8Array(n)),data=save?{salt:[...rnd(16)],iv:[...rnd(12)]}:JSON.parse(localStorage.getItem(K)),algo={name:'AES-GCM',iv:new Uint8Array(data.iv)}
+ const k=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']),key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:new Uint8Array(data.salt),iterations:310000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+ if(id!==epoch)return
+ if(save){
+ const plain=JSON.stringify(inputs.map(x=>x.value))
+ data.ct=[...new Uint8Array(await crypto.subtle.encrypt(algo,key,enc.encode(plain)))]
+ if(epoch!==id)return
+ localStorage.setItem(K,JSON.stringify(data));$('del').hidden=false;say('已在本机加密保存。')
+ }else{
+ const values=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt(algo,key,new Uint8Array(data.ct))))
+ if(epoch!==id)return
+ inputs.forEach((x,i)=>x.value=values[i]);$('panel').hidden=$('save').hidden=$('lock').hidden=false;$('unlock').hidden=true;calc();say('已解锁，修改后请重新输入口令保存。')
+ }
+ }catch{if(id===epoch)say(save?'保存失败，请检查浏览器存储权限。':'无法解锁，请核对口令和本机数据。')}
+ finally{if(epoch===id)$('pw').value=''}
+}
+$('panel').oninput=()=>{calc();say('修改尚未保存。')}
+$('save').onclick=()=>handle(true);$('unlock').onclick=()=>handle(false);$('lock').onclick=reset
+$('del').onclick=()=>{if(confirm('永久清除本机持仓和当前输入？')){localStorage.removeItem(K);reset()}}
+window.addEventListener('pagehide',reset);reset()
+</script></html>
