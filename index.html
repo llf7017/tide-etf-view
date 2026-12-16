@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>潮汐 · 个人看盘 3.7</title>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>潮汐 · 个人看盘 3.7.1</title>
 <meta name="theme-color" content="#f4f7fb"><script>
 const rootEl=document.documentElement,systemTheme=matchMedia('(prefers-color-scheme:dark)')
 function pref(k,d){try{return localStorage.getItem('tide31-'+k)||d}catch{return d}}
@@ -200,13 +200,13 @@ body:has(#editList[open]){overflow:hidden}
 #personalMsg{color:var(--muted);font-size:12px;line-height:1.55;margin-top:4px}
 #editList #removeGroup{color:var(--alert);font-size:13px}
 #manageMarket{margin-left:0}
-</style><main><div id="shell"><div class="row"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#76eed2"/><path stroke="#093332" stroke-width="3.2" d="M6 21Q11 23 15 15T23 15T30 13M7 27Q13 28 17 21T24 21T30 20" fill="none"/></svg>潮汐 <small> 个人版　/　3.7</small></div><div id="nav"></div><select id="theme" aria-label="切换外观"><option value="light">浅色</option><option value="dark">深色</option><option value="auto">跟随系统</option></select></div><small id="tm"></small></div>
+</style><main><div id="shell"><div class="row"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#76eed2"/><path stroke="#093332" stroke-width="3.2" d="M6 21Q11 23 15 15T23 15T30 13M7 27Q13 28 17 21T24 21T30 20" fill="none"/></svg>潮汐 <small> 个人版　/　3.7.1</small></div><div id="nav"></div><select id="theme" aria-label="切换外观"><option value="light">浅色</option><option value="dark">深色</option><option value="auto">跟随系统</option></select></div><small id="tm"></small></div>
 <div id="bad" role="status"></div><div id="home" class="page">
 <div class="row title"><h1>今日概览</h1><button onclick="refreshAll()">↻　刷新</button></div>
 <div id="pulse"><span id="feedState"></span><button id="dispatch">等待账本</button></div><div id="hero" class="hero"><article>读取云端账本…</article></div>
 <div class="row title" id="watchHome"><h2 id="watchHeading">我的自选</h2><button onclick="go(1)">行情 ↗</button></div><small class="risk" id="persist"></small>
 <div id="quick" class="grid"></div>
-<article><div class="row"><b>中国中免 · 601888</b><button onclick="go(2)">策略详情 ↗</button></div><div id="cdfBrief">等待收盘数据</div><small>V13 · 模拟接入状态以云端账本为准</small></article>
+<article><div class="row"><b>中国中免 · 601888</b><button onclick="go(2)">策略详情 ↗</button></div><div id="cdfBrief">等待收盘数据</div><small>V13 · 与三只 ETF 共用模拟资金，先计算 ETF 再使用剩余现金</small></article>
 <small>点击自选看 K 线 · 小图为最近 25 个交易日。<span id="aboutModel">三只 ETF 保留 V24-B。</span></small>
 <div class="twins"><article id="plan">正在核对计划…</article><article id="events">读取记录中…</article></div>
 <div class="row title"><h2>板块强弱</h2><button onclick="go(1);$('sector').scrollIntoView()">查看热力图 →</button></div>
@@ -246,10 +246,10 @@ body:has(#editList[open]){overflow:hidden}
 <div class="twins"><article><b>与指数及 ETF 对比</b><div id="bench"></div></article><article><b>成交后高点 / 低点</b><p>成交起最多 10 个交易日，比较最高价、最低价与模拟成交价。包含已卖出后的走势，非实际持有盈亏。</p><div id="moves"></div></article></div>
 <div class="twins"><article><b>按建仓时趋势复盘</b><div id="regimes"></div></article><article><b>每轮最高 / 最低盈亏比例</b><div id="rounds"></div><small>按开盘模拟成交后份额和当日高低价估算，包含已实现盈亏，分母为整轮累计买入金额含费用。</small></article></div><article><b>月度复盘与收益贡献</b><div id="review"></div></article></div>
 <div id="mine" class="page" hidden><h1>我的</h1><div class="twins"><article><b>系统状态</b><div id="health"></div><p><a href="https://github.com/llf7017/tide-etf-engine/actions" target="_blank" rel="noopener">查看 GitHub 运行与失败日志 ↗</a></p><small>后台定时抽查，可能延迟。行情刷新频率只影响打开的网页。513180 的波段入场缺少同刻 IOPV，只观察。</small></article>
-<article><b>微信通知</b><p>仅跟踪原 ETF 组合的通知。点击下方链接，登录仓库后将相应分类改为 true 开启或 false 关闭，提交后下次检查生效。</p><a class="link" href="https://github.com/llf7017/tide-etf-engine/edit/main/tide/preferences.json" target="_blank" rel="noopener">设置微信分类 ↗</a><p>盘前简报 · 开盘调仓 · 盘中风险 · 入场与均线 · 接近 20 日高点 · 异常放量 · 日内跌幅 · 收盘复盘 · 成交与周报 · 数据异常</p><small>执行故障另行告警。不会在此页面索取密钥。</small></article></div>
+<article><b>微信通知</b><p>三只 ETF 与中国中免 V13 沿用原微信通道。中免按开盘模拟调仓、收盘复盘及成交等原有分类发送。点击下方链接，登录仓库后将相应分类改为 true 开启或 false 关闭，提交后下次检查生效。</p><a class="link" href="https://github.com/llf7017/tide-etf-engine/edit/main/tide/preferences.json" target="_blank" rel="noopener">设置微信分类 ↗</a><p>盘前简报 · 开盘调仓 · 盘中风险 · 入场与均线 · 接近 20 日高点 · 异常放量 · 日内跌幅 · 收盘复盘 · 成交与周报 · 数据异常</p><small>执行故障另行告警。不会在此页面索取密钥。</small></article></div>
 <article><b>个人持仓计算器</b><p>在独立页面手动录入持仓。数据仅在当前设备计算，可用口令加密保存，不同步到云端。请勿输入券商账号和密码。</p><a class="link" href="./vault.html" rel="noopener" target="_blank">打开本机持仓工具 ↗</a></article>
 <article><b>关于数据</b><p>盘中行情来自腾讯，盘后快照来自新浪、东方财富及 Yahoo Finance。后台以北京时间运行。开盘信号、盘中观察和盘后模拟成交各自记录。网页只读，不连接券商。</p><p><a href="https://github.com/llf7017/tide-etf-engine" target="_blank" rel="noopener">私有策略仓库 ↗</a></p></article></div>
-<footer>潮汐 3.7　/　北京时间　·　V24-B / V13 仅模拟，不自动下单。行情可能延迟。</footer></main>
+<footer>潮汐 3.7.1　/　北京时间　·　V24-B / V13 仅模拟，不自动下单。行情可能延迟。</footer></main>
 <script>
 const $=id=>document.getElementById(id),fmt=(v,d=2)=>v==null?'—':v.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d}),color=q=>q.pct>0?'red':q.pct<0?'green':'',pct=q=>q.pct==null?'—':(q.pct>0?'+':'')+fmt(q.pct)+'%',price=(q,d=3)=>fmt(q.price,d)
 let all={},snap,selected=0,period=0,count=56,hover=null,initialized=false
@@ -635,14 +635,14 @@ async function get(path){
 }
 function cdfShow(b){
  const ok=b?.model==='V13',p=b?.plan
- $("models").textContent=ok?'V24-B / V13':'V24-B'
+ $("models").textContent='V24-B / V13'
  const label={buy:'拟买入',sell:'拟减持',wait:'空仓等待',hold:'持有'}
  const why={first:'第一档止盈',second:'第二档止盈',half:'反弹减半',guard:'仓位控制',exit:'退出',trend:'趋势回调',bounce:'深跌反弹',small:'缩量低收'}
- const desc=!ok?'等待云端接入 V13':!p?'等待首次收盘评估':(p.action==='sell'&&p.ratio===1?'拟清仓':label[p.action])+(p.ratio?' '+fmt(100*p.ratio,1)+'%'+(p.action==='buy'?' 账户比例':' 持股比例'):'')+(why[p.reason]?' · '+why[p.reason]:'')
+ const desc=!ok?'V13 已配置，等待云端首次结算':!p?'等待首次收盘评估':(p.action==='sell'&&p.ratio===1?'拟清仓':label[p.action])+(p.ratio?' '+fmt(100*p.ratio,1)+'%'+(p.action==='buy'?' 账户比例':' 持股比例'):'')+(why[p.reason]?' · '+why[p.reason]:'')
  const line=ok?b.asof+' 结算 · '+b.shares+' 股 · '+desc:desc
  $('cdfBrief').textContent=line
  $('cdfDetail').textContent=line+(ok?'。'+b.start+' 起纳入模拟。计划依据上次结算，实际模拟成交请看账户记录。':'')+(b?.missing?' 最近一次未取得开盘报价 '+b.missing:'')
- $('cdfPosition').textContent=ok?'中免 601888 · V13　'+b.shares+' 股　市值 '+fmt(b.shares*b.close)+' 元':'中免 V13 等待账本同步'
+ $('cdfPosition').textContent=ok?'中免 601888 · V13　'+b.shares+' 股　市值 '+fmt(b.shares*b.close)+' 元':'中免 V13 · 12 月 17 日起模拟，等待首份结算数据'
 }
 async function bars(){
  const pending=[...new Set([...codes.slice(3),...stocks().map(x=>x.k)])].filter(k=>!inFlight.has(k))
@@ -809,7 +809,7 @@ function dashboard(a){
  $('hero').innerHTML='<article><div class="row">模拟总资产 · 元 <small>'+(a.days.length?a.days.at(-1)[0]+' 结算':'初始资金')+'</small> '+tag('V24-B')+'</div><strong>'+fmt(eq)+'</strong><div class="numbers">'+stat('累计盈亏',fmt(eq-a.initial),ink(eq-a.initial))+stat('累计收益',pc((eq/a.initial-1)*100),ink(eq-a.initial))+stat('收盘仓位',fmt(positions*100,1)+'%')+'</div></article><article><div class="row"><b>市场温度</b><small>'+lab.asof+' 收盘</small></div><div class="row"><b class="big">'+(power??'—')+' / 100</b>'+tag(power==null?'待更新':power>=70?'普遍走强':power<=30?'普遍走弱':'涨跌分化')+'</div><div class="gauge"><i style="left:'+(power||0)+'%"></i></div>'+hint('行业样本上涨占比 · '+rise+' 涨 / '+rows.length+' 个样本，非全市场')+hint('南向近 5 日 '+(lab.flow[2]>0?'净买入':lab.flow[2]<0?'净卖出':'持平')+' · '+lab.flow[0])+'</article>'
  $('events').innerHTML='<div class="row"><b>信号动态</b><button onclick="go(3)">账户 ↗</button></div>'+tag(check)+a.signals.slice(0,3).map(s=>line(s.at,s.changes.map(([c,n])=>c+(n>0?' 买 ':' 卖 ')+Math.abs(n)+'份').join('<br>')||'无需调仓')).join('')+hint('上次检查 '+a.checked+'<br>正式信号以开盘检查为准。盘中风险单独记录。')+'<button style="margin-top:12px" onclick="go(2)">查看评分与观察 →</button>'
  $('sync').textContent='板块样本当日涨跌前三与后三 · '+lab.asof+'　|　最近同步 '+a.sync
- $('health').innerHTML=line('看板同步',a.sync)+line('最近监控',a.checked)+line('模拟结算',a.ledger)+line('开盘检查',check)+line('模拟期间',a.start+' 至 '+a.end)+line('版本','3.7 个人版 · V24-B / V13')+hint('截至最近成功同步。开盘后若超过 90 分钟未更新，请查看任务日志。')
+ $('health').innerHTML=line('看板同步',a.sync)+line('最近监控',a.checked)+line('模拟结算',a.ledger)+line('开盘检查',check)+line('模拟期间',a.start+' 至 '+a.end)+line('版本','3.7.1 个人版 · V24-B / V13')+hint('截至最近成功同步。开盘后若超过 90 分钟未更新，请查看任务日志。')
  quick(snap);statusBar();heat();decisions(eq);portfolio();audit();if(active===1)draw();if(snap)tiles(snap)
 }
 function portfolio(){
