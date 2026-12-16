@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>潮汐 · 个人看盘 4.6</title>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>潮汐 · 个人看盘 4.7</title>
 <meta name="theme-color" content="#f4f7fb"><script>
 const rootEl=document.documentElement,systemTheme=matchMedia('(prefers-color-scheme:dark)')
 function pref(k,d){try{return localStorage.getItem('tide31-'+k)||d}catch{return d}}
@@ -249,7 +249,7 @@ details.fold38{margin:12px 0;border:1px solid var(--edge);border-radius:14px;pad
 .grid45 span{padding:6px 0;border-bottom:1px solid var(--edge)}.grid45 span:nth-child(5n+1){text-align:left}
 #totals45 .line{flex-wrap:wrap}#totals45 .line b{margin-left:auto}
 @media(max-width:410px){.grid45{font-size:11px}.study45{overflow-x:auto}}
-</style><main><div id="shell"><div class="row"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#76eed2"/><path stroke="#093332" stroke-width="3.2" d="M6 21Q11 23 15 15T23 15T30 13M7 27Q13 28 17 21T24 21T30 20" fill="none"/></svg>潮汐 <small> 个人版　/　4.6</small></div><div id="nav"></div><select id="theme" aria-label="切换外观"><option value="light">浅色</option><option value="dark">深色</option><option value="auto">跟随系统</option></select></div><small id="tm"></small></div>
+</style><main><div id="shell"><div class="row"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#76eed2"/><path stroke="#093332" stroke-width="3.2" d="M6 21Q11 23 15 15T23 15T30 13M7 27Q13 28 17 21T24 21T30 20" fill="none"/></svg>潮汐 <small> 个人版　/　4.7</small></div><div id="nav"></div><select id="theme" aria-label="切换外观"><option value="light">浅色</option><option value="dark">深色</option><option value="auto">跟随系统</option></select></div><small id="tm"></small></div>
 <div id="bad" role="status"></div><div id="home" class="page">
 <div class="row title"><h1>今日概览</h1><button onclick="refreshAll()">↻　刷新</button></div>
 <div id="pulse"><span id="feedState"></span><button id="dispatch">等待账本</button></div><div id="hero" class="hero"><article>读取云端账本…</article></div>
@@ -292,7 +292,7 @@ details.fold38{margin:12px 0;border:1px solid var(--edge);border-radius:14px;pad
 <details id="method40"><summary>预测与验证方法</summary>
 <p>点各标的查看近 100 次滚动预测。比较下一根日线与当天未复权收盘，平盘计未中，除息也可能引起价格下跌。分值绝对值达到 0.12 才入选观察，分值不代表概率。对照组每天猜此前 100 个有效样本中较多的方向，平手猜涨。</p>
 <p>各自使用过去 100 个已知结果训练，固定主模型占 75%，其余按近 40 次误差与方向表现调整量价线性、多因子线性和浅层提升树的权重。因子含收益、均线、量比、振幅、行业涨跌面、沪深 300、VIX 和美债收益率变化。港美数据仅取当地日期早于信号日的日线，未解析新闻。数据不足会跳过。</p>
-<p>回撤试算独立于账户。入选且偏涨时次日开盘持有，否则空仓，单边扣 0.1%，按开盘至下次开盘计，仅统计最近 100 个完整开盘区间，期末扣清仓成本。未模拟分红、涨跌停和最低佣金，实际可能无法成交。</p>
+<p>回撤试算独立于账户。入选且偏涨时次日开盘持有，否则空仓，单边扣 0.1%，按开盘至下次开盘计，仅统计最近 100 个完整开盘区间，期末扣清仓成本。相似筛选要求 15 个相似日中至少 9 个次日上涨。延迟试算将所有成交推至同日收盘。双倍成本按单边 0.2% 单独试算。随机对照在相同区间内随机安排 1000 组入场日期，逐轮保持持仓天数和费用率。回撤按成交前后和各期开盘计，不含盘中波动。20 轮为提示门槛，不代表统计显著。未模拟分红、涨跌停和最低佣金，实际可能无法成交。</p>
 <p>云端按计划自动记录，任务可能延迟。下方本机统计仅在本页打开并同步后更新。只在结算当天记录本浏览器首次预测，最近五条已验证记录按预测日和结果日展示。清除本地数据会丢失记录，历史回测可能随日线修订变化。</p></details></details></div>
 <div id="account" class="page" hidden><h1>模拟账户</h1><article id="paper">
 <div class="row"><b><i id="models">V24-B</i>　50 万模拟盘</b><button id="reloadPaper">更新记录</button></div>
@@ -333,7 +333,7 @@ details.fold38{margin:12px 0;border:1px solid var(--edge);border-radius:14px;pad
 <article><b>微信通知</b><p>三只 ETF 与中国中免 V13 沿用原微信通道。中免按开盘模拟调仓、收盘复盘及成交等原有分类发送。点击下方链接，登录仓库后将相应分类改为 true 开启或 false 关闭，提交后下次检查生效。</p><a class="link" href="https://github.com/llf7017/tide-etf-engine/edit/main/tide/preferences.json" target="_blank" rel="noopener">设置微信分类 ↗</a><p>盘前简报 · 开盘调仓 · 盘中风险 · 入场与均线 · 接近 20 日高点 · 异常放量 · 日内跌幅 · 收盘复盘 · 成交与周报 · 数据异常</p><small>执行故障另行告警。不会在此页面索取密钥。</small></article></div>
 <article><b>个人持仓计算器</b><p>在独立页面手动录入持仓。数据仅在当前设备计算，可用口令加密保存，不同步到云端。请勿输入券商账号和密码。</p><a class="link" href="./vault.html" rel="noopener" target="_blank">打开本机持仓工具 ↗</a></article>
 <article><b>关于数据</b><p>盘中行情来自腾讯，盘后快照来自新浪、东方财富及 Yahoo Finance。后台以北京时间运行。开盘信号、盘中观察和盘后模拟成交各自记录。网页只读，不连接券商。</p><p><a href="https://github.com/llf7017/tide-etf-engine" target="_blank" rel="noopener">私有策略仓库 ↗</a></p></article></div>
-<footer>潮汐 4.6　/　北京时间　·　V24-B / V13 仅模拟，不自动下单。行情可能延迟。</footer></main>
+<footer>潮汐 4.7　/　北京时间　·　V24-B / V13 仅模拟，不自动下单。行情可能延迟。</footer></main>
 <script>
 const $=id=>document.getElementById(id),fmt=(v,d=2)=>v==null?'—':v.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d}),color=q=>q.pct>0?'red':q.pct<0?'green':'',pct=q=>q.pct==null?'—':(q.pct>0?'+':'')+fmt(q.pct)+'%',price=(q,d=3)=>fmt(q.price,d)
 let all={},snap,selected=0,period=0,count=56,hover=null,initialized=false
@@ -1110,7 +1110,9 @@ function plans46(){
  if(!report?.lab)return
  const msg=check46(report,data40,clock())
  paintBrief(report,msg)
- $('focus46').textContent=lab.asof+' 收盘 · '+(msg||'四只收盘价与账本一致，以下为模拟计划')
+ const eq=report.days.at(-1)?.[5],risk=eq<=.95*Math.max(report.initial,...report.days.map(r=>r[5]))
+ $('focus46').className=risk?'risk':'muted'
+ $('focus46').textContent=(risk?'模拟仓较峰值回撤已达 5%，请复核持仓。':'')+lab.asof+' 收盘 · '+(msg||'四只收盘价与账本一致，以下为模拟计划')
  $('orders').hidden=!!msg
  $('cdfDetail').parentElement.hidden=!!msg
  decisions(report.days.at(-1)?.[5]??report.initial)
@@ -1253,23 +1255,104 @@ function forecast40(data,end,key){
  }
  return results
 }
-function metrics40(rows,j,cut=0){
- let n=0,hit=0,up=0,prior=0,loss=0,nav=1,peak=1,dd=0,flat=0,held=false
- for(const {p,y,r,base} of rows){
-  const score=p[j]
-  if(y==null)continue
-  const long=score>0&&Math.abs(score)>=cut
-  if(held!==long)nav*=.999
-  held=long
-  if(long)nav*=1+r
-  peak=Math.max(peak,nav);dd=Math.min(dd,nav/peak-1)
-  if(Math.abs(score)<cut)continue
-  n++;hit+=Math.sign(score)===y&&y!==0?1:0;up+=y===1?1:0;prior+=base===y?1:0;flat+=y===0?1:0
-  loss+=(score-y)**2
-
+function similar46(bars,i,count=15){
+ if(i<141)return null
+ const avg=a=>a.reduce((x,y)=>x+y,0)/a.length
+ const features=j=>{
+  const z=bars.slice(j-20,j+1),[d,o,h,l,c,v]=z[20]
+  const pct=n=>c/z[20-n][4]-1,r=z.slice(1).map((b,t)=>Math.abs(b[4]/z[t][4]-1))
+  return [pct(1),pct(5),pct(20),c/avg(z.slice(1).map(b=>b[4]))-1,Math.log(v/avg(z.slice(0,-1).map(b=>b[5]))),avg(r),(c-o)/o,h>l?(c-l)/(h-l):.5]
  }
- if(held)dd=Math.min(dd,nav*.999/peak-1)
- return {n,hit,up,prior,flat,dd,mse:loss/n}
+ const x=features(i),hist=[]
+ for(let j=Math.max(20,i-180);j<=i-5;j++){
+  const f=features(j)
+  if(f.every(Number.isFinite))hist.push({j,f})
+ }
+ if(!x.every(Number.isFinite)||hist.length<100)return null
+ const sd=x.map((_,m)=>{const mu=avg(hist.map(t=>t.f[m]));return Math.sqrt(avg(hist.map(t=>(t.f[m]-mu)**2)))||1})
+ for(const t of hist)t.dist=x.reduce((s,z,m)=>s+Math.min(9,((z-t.f[m])/sd[m])**2),0)
+ const ix=[]
+ for(const t of hist.sort((a,b)=>a.dist-b.dist)){
+  if(ix.every(v=>Math.abs(v-t.j)>=5))ix.push(t.j)
+  if(ix.length===count)break
+ }
+ if(ix.length<count)return null
+ const y=ix.map(j=>Math.sign(bars[j+1][4]-bars[j][4]))
+ return {up:y.filter(z=>z>0).length,down:y.filter(z=>z<0).length,n:y.length,ix}
+}
+function trades47(rows,bars,end,mask,fee=.001){
+ const h=bars.filter(b=>b[0]<=end),start=h.findIndex(b=>b[0]===rows[0]?.d)
+ if(start<0||rows.length!==mask.length||!rows.length||!h[start+rows.length+1]||rows.some((r,i)=>r.d!==h[start+i][0]))return null
+ const runs=[]
+ mask.forEach((v,i)=>{if(v){if(mask[i-1])runs[runs.length-1]++;else runs.push(1)}})
+ const days=runs.reduce((s,x)=>s+x,0)
+ function calc(pos,col,cost){
+  let v=1,peak=1,dd=0,buy=1,wins=0
+  for(let i=0;i<=pos.length;i++){
+   if(pos[i]&&!pos[i-1]){buy=v;v*=1-cost}
+   if(!pos[i]&&pos[i-1]){v*=1-cost;if(v>buy)wins++}
+   peak=Math.max(peak,v);dd=Math.min(dd,v/peak-1)
+   if(pos[i])v*=h[start+i+2][col]/h[start+i+1][col]
+   peak=Math.max(peak,v);dd=Math.min(dd,v/peak-1)
+  }
+  return {net:v-1,dd,wins}
+ }
+ const base=calc(mask,1,fee),late=calc(mask,4,fee),stress=calc(mask,1,fee*2)
+ if(!runs.length)return {days:0,rounds:0,...base,late,stress}
+ let seed=47123
+ const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+ const nets=[],dds=[]
+ for(let j=0;j<1000;j++){
+  const len=mask.length-days+1,stops=Array.from({length:len},(_,i)=>i)
+  for(let i=0;i<runs.length;i++){
+   const r=i+Math.floor(rand()*(len-i));[stops[i],stops[r]]=[stops[r],stops[i]]
+  }
+  let used=0
+  const p=Array(mask.length).fill(false)
+  stops.slice(0,runs.length).sort((a,b)=>a-b).forEach((x,i)=>{
+   p.fill(true,x+used,x+used+runs[i]);used+=runs[i]
+  })
+  const z=calc(p,1,fee)
+  nets.push(z.net);dds.push(z.dd)
+ }
+ const median=a=>{a.sort((x,y)=>x-y);return (a[499]+a[500])/2}
+ return {days,rounds:runs.length,...base,late,stress,ref:median(nets),risk:median(dds)}
+}
+function compare47(rows,h,end){
+ if(!rows||rows.length<102||rows.at(-1).d!==end)return null
+ const test=rows.slice(-102,-2)
+ if(test[0].d!==h.filter(r=>r[0]<=end).at(-102)?.[0])return null
+ const m=test.map(r=>r.p[5]>=.12)
+ const original=trades47(test,h,end,m)
+ if(!original)return null
+ const held=m.map((v,i)=>v?similar46(h,h.findIndex(r=>r[0]===test[i].d)):false)
+ const peer=held.includes(null)?null:trades47(test,h,end,held.map(z=>!!z&&z.up>=9))
+ return {original,peer}
+}
+function verdict47(z){
+ if(!z)return '区间不完整'
+ if(!z.rounds)return '没有买入样本'
+ if(z.net<=0)return '扣费后亏损或持平'
+ if(z.late.net<=0)return '延迟成交后无盈利'
+ if(z.stress.net<=0)return '成本翻倍后无盈利'
+ if(z.rounds<20)return '交易样本少于 20 轮'
+ if(z.net<=z.ref||z.dd<z.risk)return '未同时通过收益和回撤对照'
+ return '历史试算通过，待前向验证'
+}
+function detail47(a){
+ const p=x=>fmt(x*100,2)+'%'
+ const pair=(a,b)=>p(a)+' / '+p(b)
+ return [['原预测',a.original],['相似行情筛选',a.peer]].map(([name,z])=>
+  '<p><b>'+name+'</b> · '+verdict47(z)+'</p>'+(!z?.rounds?'':line('扣费收益 / 最大回撤',pair(z.net,z.dd))+line('盈利轮次 / 总轮次',z.wins+' / '+z.rounds+' · 持仓 '+z.days+' 天')+line('延迟成交 / 双倍成本',pair(z.late.net,z.stress.net))+line('随机收益 / 回撤中位数',pair(z.ref,z.risk)))
+ ).join('')
+}
+function metrics40(rows,j,cut=0){
+ let n=0,hit=0,up=0,prior=0,flat=0
+ for(const {p,y,base} of rows){
+  if(y==null||Math.abs(p[j])<cut)continue
+  n++;hit+=Math.sign(p[j])===y&&y!==0?1:0;up+=y===1?1:0;prior+=base===y?1:0;flat+=y===0?1:0
+ }
+ return {n,hit,up,prior,flat}
 }
 const targets40=['sz159205','sh589850','sh513180','sh601888'],names40=['创业板 ETF','科创 50 ETF','恒生科技 ETF','中国中免']
 let job40=null,seen40='',seq40=0,data40=null
@@ -1530,6 +1613,10 @@ function refresh40(){
  paint42()
  watch41()
  if(!lab||!data40)return
+ const reason47=check46(report,data40,clock())
+ if(reason47&&!reason47.startsWith('开盘已过')&&reason47!=='无下一开盘日期'){
+  seen40='';job40?.terminate();$('panel40').textContent=reason47+'，本机试算暂停';return
+ }
  const end=lab.asof,stamp=clock(),now=stamp.slice(0,10),box=$('panel40'),sig=end+now+seq40
  if(sig===seen40)return
  seen40=sig
@@ -1539,13 +1626,13 @@ function refresh40(){
  box.dataset.day=end
  const onFail=()=>{box.textContent='预测暂不可用，请刷新重试。';seen40=''}
  try{
- const url=URL.createObjectURL(new Blob([forecast40.toString(),'\nonmessage=({data:[data,end,keys]})=>postMessage(keys.map(k=>forecast40(data,end,k)))'],{type:'text/javascript'}))
+ const url=URL.createObjectURL(new Blob([[forecast40,similar46,trades47,compare47].map(f=>f.toString()).join('\n'),'\nonmessage=({data:[data,end,keys]})=>postMessage(keys.map(k=>{const rows=forecast40(data,end,k);return {rows,eval47:compare47(rows,data[k],end)}}))'],{type:'text/javascript'}))
  const worker=job40=new Worker(url)
  URL.revokeObjectURL(url)
  worker.onerror=onFail
  worker.onmessage=({data})=>{
   worker.terminate()
-  if(sig!==seen40)return
+  if(sig!==seen40||lab.asof!==end)return
   try{paint40(data,end,now,stamp)}catch(e){console.warn(e);onFail()}
  }
  worker.postMessage([data40,end,targets40])
@@ -1556,19 +1643,19 @@ function paint40(data,end,now,stamp){
  const titles=['量价与创业板指、人工智能、纳指 100','量价为主，辅以科创 50、半导体 ETF 和费城半导体','量价与恒生科技、恒指波幅、纳指 100','提升树为主，参考上证消费、中免 H 股和标普 500']
  const box=$('panel40'),opened=[...box.querySelectorAll('details')].map(d=>d.open)
  const active=end===now
- const head=active?'本机 · 次日收盘方向':'历史预测 · 结算日与今天不同'
- box.innerHTML='<small>'+txt(end)+' 收盘 · '+head+'</small>'+data.map((rows,i)=>{
+ const head='本机 · 原预测买入试算，不影响模拟仓'
+ box.innerHTML='<small>'+txt(end)+' 收盘 · '+head+'</small>'+data.map(({rows,eval47},i)=>{
   const k=targets40[i],name=names40[i]
-  if(!rows||rows.length<102)return line(name,'日线不足或未对齐')
-  const pred=rows.at(-1),test=rows.slice(-102,-2),m=metrics40(test,5),sel=metrics40(test,5,.12)
-  const strong=Math.abs(pred.p[5])>=.12
+  if(!rows||!eval47)return line(name,'区间不完整，暂停试算')
+  const pred=rows.at(-1),test=rows.slice(-102,-2),sel=metrics40(test,5,.12)
+
  
   const storeKey='tide40.v1.'+k
   let log=[],saved=true
   try{
    log=JSON.parse(localStorage.getItem(storeKey)||'[]')
    if(!Array.isArray(log))throw Error()
-   if(active&&!log.some(z=>z.d===end)){
+   if(active&&!ledgerFailed46&&!marketFailed46&&!check46(report,data40,clock())&&!log.some(z=>z.d===end)){
     log.push({d:end,t:stamp,s:pred.p[5]})
     localStorage.setItem(storeKey,JSON.stringify(log))
    }
@@ -1583,16 +1670,16 @@ function paint40(data,end,now,stamp){
   const old=log.find(z=>z.d===end)
   const recent=checked.slice(-5).reverse().map(({z,y,d,hit})=>line(txt(z.d.slice(5))+' → '+txt(d.slice(5)),dir(z.s)+' / '+(y>0?'涨':y<0?'跌':'平')+' · '+(hit?'命中':'未中'))).join('')
   const passed=sel.n>=30&&sel.hit>Math.max(sel.prior,sel.up,sel.n-sel.up-sel.flat)&&sel.hit/sel.n>=.55
-  const tag=!strong?'未入选':!passed?'证据不足':!active?'历史记录':dir(pred.p[5])
+  const tag=verdict47(eval47.original)
   return '<details '+(opened[i]?'open':'')+'><summary>'+name+'　'+tag+'<small>回测 ›</small></summary>'+
   hint(titles[i]+'。'+(passed?'近期入选日领先简单基准，仍需前向检验。':'尚未证明有稳定优势。'))+
   line('回测信号日',test[0].d.slice(5)+' 至 '+test.at(-1).d.slice(5))+
-  line('全部方向命中',m.hit+' / 100 · '+m.hit+'%')+
-  line('入选命中 / 覆盖',sel.hit+' / '+sel.n+' · '+pct40(sel.hit,sel.n))+
+  detail47(eval47)+
+  line('原预测方向命中',sel.hit+' / '+sel.n+' · '+pct40(sel.hit,sel.n))+
   line('同日多数方向基准',sel.prior+' / '+sel.n+' · '+pct40(sel.prior,sel.n))+
-  line('入选模拟最大回撤',sel.n?pc(sel.dd*100):'—')+
-  line('本机已验证',saved?(checked.length?hits+' / '+checked.length+' · '+pct40(hits,checked.length):'等待次日结算'):'未能保存')+
-  (old?line('本机首次记录 · '+txt(old.t.slice(11,16)),dir(old.s)):'')+recent+'</details>'
+
+  line('本机全部方向核对',saved?(checked.length?hits+' / '+checked.length+' · '+pct40(hits,checked.length):'等待次日结算'):'未能保存')+
+  (old?line('首次记录 · '+txt(old.t.slice(11,16)),dir(old.s)):'')+recent+'</details>'
  }).join('')
 }
 
@@ -1676,7 +1763,7 @@ function dashboard(a){
  plans46();compare38();ledger39(a)
 
 
- $('health').innerHTML=line('看板同步',a.sync)+line('最近监控',a.checked)+line('模拟结算',a.ledger)+line('开盘检查',check)+line('模拟期间',a.start+' 至 '+a.end)+line('版本','4.6 个人版 · V24-B / V13')+hint('截至最近成功同步。若行情领先账本，可能仍在等待盘后结算。')
+ $('health').innerHTML=line('看板同步',a.sync)+line('最近监控',a.checked)+line('模拟结算',a.ledger)+line('开盘检查',check)+line('模拟期间',a.start+' 至 '+a.end)+line('版本','4.7 个人版 · V24-B / V13')+hint('截至最近成功同步。若行情领先账本，可能仍在等待盘后结算。')
  quick(snap);statusBar();heat();portfolio();audit();if(active===1)draw();if(snap)tiles(snap)
 }
 function portfolio(){
@@ -2144,7 +2231,7 @@ async function refresh(){
  if(x.version!==1||x.model!=='V24-B'||x.initial!==500000||!Array.isArray(x.signals)||!Array.isArray(x.days)||!Array.isArray(x.orders)||x.units.length!==3||a&&x.sync<a.sync)throw Error()
  if(!x.lab||!Array.isArray(x.lab.history)||x.lab.history.length!==3)throw Error('分析数据缺失')
  a=x;ledgerFailed46=false;draw();dashboard(x);$('bad').textContent=![0,6].includes(new Date(clock().slice(0,10)).getUTCDay())&&clock().slice(0,10)>=x.start&&clock().slice(0,10)<=x.end&&clock().slice(11,16)>='09:40'&&!x.signals.some(q=>q.at.startsWith(clock().slice(0,10)))&&x.lab.asof<clock().slice(0,10)?'尚无今日开盘记录，请勿按旧计划操作。':''
- }catch(err){console.warn(err);ledgerFailed46=true;plans46();$('bad').textContent='账本同步失败，'+(a?'保留 '+a.sync+' 的记录。':'暂时无法核验调仓。');$('sync').textContent='账本读取失败，暂时无法核验信号';if(!report)$('hero').innerHTML='<article>云端记录暂时不可用，请刷新重试。</article>';el('paperTime').textContent='模拟记录更新失败，'+(a?'上次同步 '+a.sync:'请稍后重试')+'，请勿据此交易。'}
+ }catch(err){console.warn(err);ledgerFailed46=true;plans46();if(report)refresh40();$('bad').textContent='账本同步失败，'+(a?'保留 '+a.sync+' 的记录。':'暂时无法核验调仓。');$('sync').textContent='账本读取失败，暂时无法核验信号';if(!report)$('hero').innerHTML='<article>云端记录暂时不可用，请刷新重试。</article>';el('paperTime').textContent='模拟记录更新失败，'+(a?'上次同步 '+a.sync:'请稍后重试')+'，请勿据此交易。'}
  finally{clearTimeout(timer);b.disabled=false}
 }
 el('reloadPaper').onclick=refresh;refresh();setInterval(()=>{if(!document.hidden)refresh()},60000)
