@@ -614,7 +614,7 @@ function render(s){
  setup(s);tiles(s);quick(s);statusBar()
  $('tm').textContent=s.status+'时段 · 北京时间 '+s.time.slice(5)
  $('offline').textContent=s.quotes.some(q=>!q.price)?'部分报价不可用，请核对图表截至日期':s.quotes.some(q=>q.stale)?'含非实时报价，盘外仅供回看':''
- $('app').innerHTML='<section>'+s.quotes.slice(3).map((q,i)=>`<div style="cursor:pointer" onclick="jump(${i+3})">${q.name}<strong class="${color(q)}">${price(q,2)}</strong><span class="${color(q)}">${pct(q)}</span> <small>${q.source||''} ${q.stamp||'未取得'}</small></div>`).join('')+'</section>'
+ $('app').innerHTML='<section>'+s.quotes.slice(3).map((q,i)=>quoteView(q,i+3)).map((q,i)=>`<button style="text-align:left;padding:6px;background:var(--soft)" onclick="jump(${i+3})">${q.name}<strong class="${color(q)}">${price(q,2)}</strong><span class="${color(q)}">${pct(q)}</span> <small>${q.archived?'历史收盘':q.source||''} ${q.stamp||'未取得'}</small></button>`).join('')+'</section>'
 }
 function backup(s,arr){
  s.quotes.forEach((q,i)=>{
@@ -690,7 +690,7 @@ function markers(a,j,X,Y,width,bottom){
 function quick(s){
  if(!s)return
  $('quick').innerHTML=s.quotes.slice(0,3).map((q,i)=>{
- let l=lab?.history[i]||[],v=l.slice(-25).map(x=>x[4]),max=Math.max(...v),min=Math.min(...v),end=l.at(-1)
+ let l=lab?.history[i]||historyFor(i),v=l.slice(-25).map(x=>x[4]),max=Math.max(...v),min=Math.min(...v),end=l.at(-1)
  let priceNow=q.price&&(!end||q.stamp.slice(0,10)>=end[0]),p=priceNow?q.price:end?.[4],n=priceNow?q.pct:v.length>1?(p/v.at(-2)-1)*100:null,
  stamp=priceNow?(q.stamp.slice(0,10)===s.time.slice(0,10)?q.stamp.slice(11):q.stamp.slice(5,10))+(q.stale?' 快照':''):end?end[0].slice(5)+' 收盘':'暂无报价'
  return '<button class="quick" onclick="jump('+i+')"><div class="row"><b>'+shNames[i]+'</b><small>'+tickers[i]+'</small></div><div class="row"><strong>'+fmt(p,3)+'</strong><span class="'+ink(n)+'">'+pc(n)+'</span></div><svg viewBox="0 0 200 44" preserveAspectRatio="none"><polyline fill="none" stroke="'+(v.at(-1)>=v[0]?(lightMode()?'#d23550':'#fd888f'):(lightMode()?'#008460':'#44caaa'))+'" stroke-width="2" vector-effect="non-scaling-stroke" points="'+v.map((x,j)=>j*200/Math.max(1,v.length-1)+','+(40-36*(x-min)/(max-min||1))).join(' ')+'"/></svg><small class="stamp">'+stamp+'</small></button>'
@@ -796,7 +796,7 @@ async function histories(){
  const z=data[k]
  if(Array.isArray(z)&&z.length&&z.every((r,i)=>Array.isArray(r)&&r.length===6&&/^\d{4}-\d\d-\d\d$/.test(r[0])&&(!i||r[0]>z[i-1][0])&&r.slice(1,5).every(v=>Number.isFinite(v)&&v>0)&&(r[5]===null||Number.isFinite(r[5]))))db[k]=z
  }
- }catch{}finally{fetching=false;loaded=true;plotCache=null;if(active===1)draw();if(lab){heat();audit()}}
+ }catch{}finally{fetching=false;loaded=true;plotCache=null;if(snap)render(snap);if(lab){heat();audit()}}
 }
 function jump(i){
  openK(i);$('terminal').scrollIntoView({block:'start'})
