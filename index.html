@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>潮汐 · 个人看盘 4.1</title>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>潮汐 · 个人看盘 4.2</title>
 <meta name="theme-color" content="#f4f7fb"><script>
 const rootEl=document.documentElement,systemTheme=matchMedia('(prefers-color-scheme:dark)')
 function pref(k,d){try{return localStorage.getItem('tide31-'+k)||d}catch{return d}}
@@ -235,7 +235,8 @@ details.fold38{margin:12px 0;border:1px solid var(--edge);border-radius:14px;pad
 #gap41 .line{flex-wrap:wrap;font-size:14px}#gap41 .line b{margin-left:auto}
 #overnight41{margin:12px 0;border:1px solid var(--edge);padding:12px;border-radius:12px;font-size:14px;line-height:1.7}
 #overnight41>summary{font-weight:600;cursor:pointer}#date41{display:block;font-weight:400}
-</style><main><div id="shell"><div class="row"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#76eed2"/><path stroke="#093332" stroke-width="3.2" d="M6 21Q11 23 15 15T23 15T30 13M7 27Q13 28 17 21T24 21T30 20" fill="none"/></svg>潮汐 <small> 个人版　/　4.1</small></div><div id="nav"></div><select id="theme" aria-label="切换外观"><option value="light">浅色</option><option value="dark">深色</option><option value="auto">跟随系统</option></select></div><small id="tm"></small></div>
+#cloud42{border-radius:10px;background:var(--sel);padding:10px 12px;margin:12px 0;font-size:14px}#cloud42 summary{cursor:pointer;line-height:1.65}#status42{display:block}#history42 .line{flex-wrap:wrap;font-size:13px}#history42 .line b{margin-left:auto}
+</style><main><div id="shell"><div class="row"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#76eed2"/><path stroke="#093332" stroke-width="3.2" d="M6 21Q11 23 15 15T23 15T30 13M7 27Q13 28 17 21T24 21T30 20" fill="none"/></svg>潮汐 <small> 个人版　/　4.2</small></div><div id="nav"></div><select id="theme" aria-label="切换外观"><option value="light">浅色</option><option value="dark">深色</option><option value="auto">跟随系统</option></select></div><small id="tm"></small></div>
 <div id="bad" role="status"></div><div id="home" class="page">
 <div class="row title"><h1>今日概览</h1><button onclick="refreshAll()">↻　刷新</button></div>
 <div id="pulse"><span id="feedState"></span><button id="dispatch">等待账本</button></div><div id="hero" class="hero"><article>读取云端账本…</article></div>
@@ -260,20 +261,21 @@ details.fold38{margin:12px 0;border:1px solid var(--edge);border-radius:14px;pad
 <article id="sector"><div class="row"><b>板块热力图 · 点选看图</b><select id="horizon"><option value="2">1 日</option><option value="3">5 日</option><option value="4">20 日</option><option value="5">60 日</option></select></div><div id="heat" class="heat"></div><small id="heatNote"></small></article>
 <article><b>全球与港股</b><div id="world"></div><small>海外图表为 Yahoo Finance 当地日期日线，摘要缺图时采用北京时间快照。港股为新浪日线。缺项不参与计算。</small></article></div>
 <div id="decision" class="page" hidden><h1>交易决策</h1>
-<article><div class="row"><b>次日收盘方向</b><small>实验 · 不调仓</small></div>
+<article><div class="row"><b>预测研究</b><small>实验 · 不调仓</small></div>
+<details id="cloud42"><summary>云端预测记录 <small id="status42">正在同步</small></summary><div id="history42"></div></details>
 <div id="panel40">等候结算与日线同步…</div>
 <details id="overnight41"><summary>高低开与买入后收益 <small id="date41">等待同步</small></summary>
 <div id="gap41">等待市场日线…</div>
 <small>¹ 比较收盘与开盘，平盘不计命中。高低开只比较开盘与前收，不预测全天收益。</small>
 <details><summary>盘前记录和试算方法</summary>
-<p>仅创业板和科创 50。按联合计划日北京时间 07:00 至 09:15 前打开页面，五组美国日线对齐后，在本浏览器保留第一次结果。错过不补写，历史回放假设数据及时可用。海外休市或日线延迟可能没有记录。</p>
+<p>仅创业板和科创 50。联合计划日北京时间 07:00 至 09:15 前，云端检查五组美国日线并独立记录。以下本机统计需在此期间打开网页，另存首次结果。错过不补写，历史回放假设数据及时可用。海外休市或日线延迟可能没有记录。</p>
 <p>分别用前 100 个有效样本训练岭回归，输入量价、沪深 300、十行业平均涨跌和隔夜美股、波动率、美债收益率变化。绝对分值至少 0.12，且与对应美股指数同向才入选。基准按过去 100 日多数高低开方向，平手猜高开。</p>
-<p>两种独立试算都只做多。盘前符合对应方向才在开盘持有，未入选或方向改变则在开盘退出。全仓按相邻开盘价计算，期末清仓，单边成本 0.1%，不计分红和成交限制。回撤按开盘估值，不含盘中波动。最大三日按持有期间正收益排序，置零后仍扣费。未接入模拟仓。</p></details></details>
+<p>两种独立试算都只做多。盘前符合对应方向才在开盘持有，未入选或方向改变则在开盘退出。全仓按相邻开盘价计算，期末清仓，单边成本 0.1%，不计分红和成交限制。回撤按开盘估值，不含盘中波动。最大三日按持有期间正收益排序，置零后仍扣费。六组压力测试在低开组分别采用 0.08、0.12、0.16 阈值与 0.1%、0.2% 单边费用，每组均将最大的三个盈利日置零。未接入模拟仓。</p></details></details>
 <details id="method40"><summary>预测与验证方法</summary>
 <p>点各标的查看近 100 次滚动预测。比较下一根日线与当天未复权收盘，平盘计未中，除息也可能引起价格下跌。分值绝对值达到 0.12 才入选观察，分值不代表概率。对照组每天猜此前 100 个有效样本中较多的方向，平手猜涨。</p>
 <p>各自使用过去 100 个已知结果训练，固定主模型占 75%，其余按近 40 次误差与方向表现调整量价线性、多因子线性和浅层提升树的权重。因子含收益、均线、量比、振幅、行业涨跌面、沪深 300、VIX 和美债收益率变化。港美数据仅取当地日期早于信号日的日线，未解析新闻。数据不足会跳过。</p>
 <p>回撤试算独立于账户。入选且偏涨时次日开盘持有，否则空仓，单边扣 0.1%，按开盘至下次开盘计，最后一期按收盘估值。未模拟分红、涨跌停和最低佣金，实际可能无法成交。</p>
-<p>页面打开并同步后重算。只在结算当天记录本浏览器首次预测，最近五条已验证记录按预测日和结果日展示。清除本地数据会丢失记录，历史回测可能随日线修订变化。</p></details></article><p class="muted">下列计划由收盘数据生成，实际模拟成交见账户。关注价和评分不参与调仓。</p><article><div class="row"><b>中国中免 · V13</b><button onclick="jump(slot('sh601888'))">日线行情 ↗</button></div>
+<p>云端按计划自动记录，任务可能延迟。下方本机统计仅在本页打开并同步后更新。只在结算当天记录本浏览器首次预测，最近五条已验证记录按预测日和结果日展示。清除本地数据会丢失记录，历史回测可能随日线修订变化。</p></details></article><p class="muted">下列计划由收盘数据生成，实际模拟成交见账户。关注价和评分不参与调仓。</p><article><div class="row"><b>中国中免 · V13</b><button onclick="jump(slot('sh601888'))">日线行情 ↗</button></div>
 <p id="cdfDetail">等待完整日线</p>
 <details><summary>中免价格条件核对</summary><div id="stock39"></div></details><details><summary>规则与模拟成交</summary><p>收盘后评估，下一交易日开盘模拟。趋势回调与反弹使用不同的退出条件。按 20 日波动控制开仓，最高 55%，只用 ETF 调整后的可用现金。超限时次日减仓。</p><p>反弹看 8 至 12 日均线最低值，首日触及减半，满两日触及或满三日退出。趋势持仓上涨 6% 减持四分之一，17% 卖出剩余的八成。全退优先。按百股及单边千分之一、最低 5 元估算，模拟结果与研究回测可能不同。</p></details></article><div id="orders"></div><details class="fold38"><summary>模型表现监测 <span id="badge39"></span></summary><div id="health39"></div></details><details class="fold38"><summary>仓位风险与压力测试</summary><article id="riskPanel"><div class="row"><b>模拟组合风险</b><select aria-label="风险回看天数" id="lookback"><option value="60">近 60 日</option><option value="20">近 20 日</option></select></div><div class="twins"><div id="exposure"></div><div id="corr"></div></div><details><summary>压力测试 · 调整四只标的的假设涨跌幅</summary><div id="shock"></div><div id="testLoss"></div></details></article></details>
 <details class="fold38"><summary>ETF 观察评分与关键位 · 不触发调仓</summary><div class="row title"><small id="scoreDate"></small></div><div class="grid" id="ratings"></div><details><summary>评分怎么算？</summary><p>每项都是 0 或该项满分，逐项相加。指数龙头宽度采用上一完整交易日有效样本，低位事件按对应指数最近三个当地交易日计算。均线、涨幅、量比按 ETF 日线计算。分数仅用于复盘，未经过独立样本外验证，不代表胜率，不改变 V24-B 调仓计划。</p></details></details><details class="fold38"><summary>板块轮动与海外市场</summary><div class="twins" id="environment"><article><b>行业轮动</b><div id="rotation"></div></article><article><b>海外与港股 · 五日变化</b><div id="macro"></div></article></div></details><details class="fold38"><summary>盘中与收盘观察记录</summary><article id="flags"></article></details></div>
@@ -297,7 +299,7 @@ details.fold38{margin:12px 0;border:1px solid var(--edge);border-radius:14px;pad
 <article><b>微信通知</b><p>三只 ETF 与中国中免 V13 沿用原微信通道。中免按开盘模拟调仓、收盘复盘及成交等原有分类发送。点击下方链接，登录仓库后将相应分类改为 true 开启或 false 关闭，提交后下次检查生效。</p><a class="link" href="https://github.com/llf7017/tide-etf-engine/edit/main/tide/preferences.json" target="_blank" rel="noopener">设置微信分类 ↗</a><p>盘前简报 · 开盘调仓 · 盘中风险 · 入场与均线 · 接近 20 日高点 · 异常放量 · 日内跌幅 · 收盘复盘 · 成交与周报 · 数据异常</p><small>执行故障另行告警。不会在此页面索取密钥。</small></article></div>
 <article><b>个人持仓计算器</b><p>在独立页面手动录入持仓。数据仅在当前设备计算，可用口令加密保存，不同步到云端。请勿输入券商账号和密码。</p><a class="link" href="./vault.html" rel="noopener" target="_blank">打开本机持仓工具 ↗</a></article>
 <article><b>关于数据</b><p>盘中行情来自腾讯，盘后快照来自新浪、东方财富及 Yahoo Finance。后台以北京时间运行。开盘信号、盘中观察和盘后模拟成交各自记录。网页只读，不连接券商。</p><p><a href="https://github.com/llf7017/tide-etf-engine" target="_blank" rel="noopener">私有策略仓库 ↗</a></p></article></div>
-<footer>潮汐 4.1　/　北京时间　·　V24-B / V13 仅模拟，不自动下单。行情可能延迟。</footer></main>
+<footer>潮汐 4.2　/　北京时间　·　V24-B / V13 仅模拟，不自动下单。行情可能延迟。</footer></main>
 <script>
 const $=id=>document.getElementById(id),fmt=(v,d=2)=>v==null?'—':v.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d}),color=q=>q.pct>0?'red':q.pct<0?'green':'',pct=q=>q.pct==null?'—':(q.pct>0?'+':'')+fmt(q.pct)+'%',price=(q,d=3)=>fmt(q.price,d)
 let all={},snap,selected=0,period=0,count=56,hover=null,initialized=false
@@ -805,7 +807,7 @@ function go(i,save=true){
 function enter(){go(Math.max(0,pages.indexOf(location.hash.slice(1))),false)}
 window.addEventListener('popstate',enter)
 function openK(i){selected=i;period=0;count=56;hover=null;go(1)}
-function refreshAll(){histories();$('reloadPaper').click();update();bars()}
+function refreshAll(){sync42();histories();$('reloadPaper').click();update();bars()}
 const later=(i,d,p,n)=>{let a=(lab.history[i]||[]).filter(r=>r[0]>d);return a.length<n?'待满 '+n+' 日':pc((a[n-1][4]/p-1)*100)}
 function actions(i,d){
  let k=tickers[i],list=[],held=0
@@ -1043,7 +1045,7 @@ function gap41(data,k,end,next){
    const s=score(train.slice(-100),x),ref=u[k==='sh589850'?1:0]
    const tag=Math.abs(s)>=.12&&Math.sign(s)===Math.sign(ref)?Math.sign(s):0
    const base=Math.sign(h.slice(i-99,i+1).reduce((sum,r,j)=>sum+Math.sign(r[1]-h[i-100+j][4]),0)+.01)
-   if(future)history.push({d,target,s,tag,base,y,day:Math.sign(future[4]-future[1]),r:h[i+2]?h[i+2][1]/future[1]-1:null})
+   if(future)history.push({d,target,s,ref,tag,base,y,day:Math.sign(future[4]-future[1]),r:h[i+2]?h[i+2][1]/future[1]-1:null})
    else if(b.every(r=>r[0]===b[0][0]&&r[0]>=d)&&a.every(r=>r[0]===a[0][0])&&Date.parse(target)-Date.parse(b[0][0])<=3*86400000&&new Date(b[0][0]+'T00:00Z').getUTCDay()===(new Date(target+'T00:00Z').getUTCDay()===1?5:new Date(target+'T00:00Z').getUTCDay()-1))live={tag,s,ref,date:b[0][0]}
   }
   if(future)train.push({x,y})
@@ -1099,6 +1101,8 @@ function watch41(){
   const test=obj.history.slice(-100),sel=test.filter(r=>r.tag),n=sel.length
   const count=f=>n?sel.filter(f).length+' / '+n:'无样本'
   const runs=obj.history.filter(r=>r.r!=null).slice(-100)
+  const grid=[.08,.12,.16].flatMap(t=>[.001,.002].map(f=>cost41(runs.map(r=>({...r,tag:r.s<=-t&&r.ref<0?-1:0})),-1,f,3).net))
+  const robust=grid.filter(v=>v>0).length
   const rise=cost41(runs,1),dip=cost41(runs,-1),stress=cost41(runs,-1,.002),omit=cost41(runs,-1,.001,3)
   const contiguous=runs.every((r,j)=>!j||runs[j-1].target===r.d)&&runs.at(-1).target===test.at(-1).d
   return '<details '+(opened[i]?'open':'')+'><summary>'+name+'　'+live+'</summary>'+
@@ -1109,16 +1113,63 @@ function watch41(){
    (contiguous?hint('买入试算 · '+runs[0].target+' 起最近 100 个完整开盘区间。')+
    line('预判高开时持有',pct(rise.net))+line('预判低开时持有',pct(dip.net))+
    line('低开组开仓 / 最大回撤',dip.trades+' 轮 / '+pct(dip.dd))+
-   line('低开组费用加倍',pct(stress.net))+line('低开组最大三日收益置零',pct(omit.net)):hint('交易日期不连续，暂停收益试算。'))+'</details>'
+   line('低开组费用加倍',pct(stress.net))+line('低开组最大三日收益置零',pct(omit.net))+line('压力测试仍盈利',robust+' / 6 组')+hint(robust<4?'结果对阈值、费用或少数盈利日敏感。':'仍需检验成交延迟和未来表现。'):hint('交易日期不连续，暂停收益试算。'))+'</details>'
  }).join('')
- $('date41').textContent=next?next+' · 盘前实验':'待结算'
+ $('date41').textContent=next?next+' · 本机盘前实验':'待结算'
  shown41=state
  }catch(e){box.textContent='盘前研究数据异常，暂停显示。';console.warn(e)}
 }
 setInterval(()=>{if(!document.hidden)watch41()},10000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)watch41()})
 
+let archive42=[],busy42=false,offline42=false,view42=''
+function paint42(){
+ if(!lab)return
+ const fresh=archive42.filter(x=>x.d===lab.asof&&x.kind==='close')
+ const gap=archive42.filter(x=>x.d===lab.asof&&x.kind==='gap'&&x.target===lab.next)
+ const signature=JSON.stringify([lab.asof,lab.next,offline42,archive42.length,archive42.filter(r=>r.result).length,fresh.length,gap.length,clock().slice(0,16)])
+ if(signature===view42)return
+ view42=signature
+ const now=clock(),late=lab.next&&now>=lab.next+' 09:15'
+ const name=x=>names40[targets40.indexOf(x.k)]
+ const result=x=>x.sign===0?'未入选':x.kind==='gap'?x.sign>0?'偏高开':'偏低开':x.sign>0?'偏涨':'偏跌'
+ const summary=offline42?'同步失败 · 上次记录':lab.asof.slice(5)+' 盘后 '+fresh.length+'/4 · '+(gap.length||late?'盘前 '+gap.length+'/2':'盘前待记录')
+ $('status42').textContent=summary
+ let body=hint('北京时间 · 自动留存首次预测，不补录。仅计算实际入选且已有结果的记录，平盘计未中。')
+ for(const kind of ['close','gap']){
+  const list=kind==='close'?fresh:gap
+  const heading=kind==='close'?'次日收盘':'高低开'
+  const verified=archive42.filter(x=>x.kind===kind&&x.result)
+  const scored=verified.filter(x=>x.sign)
+  const hits=scored.filter(x=>x.sign===x.result.y).length,baseline=scored.filter(x=>x.base===x.result.y).length
+  const status=!scored.length?'暂无入选结果':scored.length<30?'样本不足':hits<=baseline?'未领先基准':'领先基准，仍需验证'
+  body+='<p><b>'+heading+'</b> · '+status+'</p>'
+  for(const x of list)body+=line(name(x),result(x)+' · '+txt(x.at.slice(5,16)))
+  if(!list.length)body+=hint(kind==='gap'?(late?'已过窗口，未读到云端记录。':'等待联合计划日盘前数据。'):'尚无当日盘后记录。')
+  if(verified.length)body+=line('入选 / 已核对',scored.length+' / '+verified.length)
+  if(scored.length)body+=line('命中 / 同日基准',hits+' / '+baseline+'（共 '+scored.length+' 次）')
+  for(const x of scored.slice(-3).reverse())body+=line(txt(x.result.d.slice(5))+' '+name(x),result(x)+' · '+(x.sign===x.result.y?'命中':'未中'))
+ }
+ $('history42').innerHTML=body+hint('基准取此前 100 日多数方向。30 次是提示门槛。数据来自独立云端任务，与本机记录和历史回测分开统计。')
+}
+async function sync42(){
+ if(busy42)return
+ busy42=true
+ try{
+  const res=await fetch('./predictions.json?v='+Math.floor(Date.now()/60000),{cache:'no-store',signal:AbortSignal.timeout(12000)})
+  if(!res.ok)throw Error()
+  const log=await res.json()
+  if(log.version!==1||!Array.isArray(log.rows)||!log.rows.every(x=>targets40.includes(x.k)&&['gap','close'].includes(x.kind)&&[-1,0,1].includes(x.sign)&&typeof x.at==='string'&&(!x.result||typeof x.result.d==='string')))throw Error()
+  archive42=log.rows;offline42=false
+ }catch{offline42=true}
+ finally{busy42=false;view42='';paint42()}
+}
+setInterval(()=>{if(!document.hidden)sync42()},180000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync42()})
+sync42()
+
 function refresh40(){
+ paint42()
  watch41()
  if(!lab||!data40)return
  const end=lab.asof,stamp=clock(),now=stamp.slice(0,10),box=$('panel40'),sig=end+now+seq40
@@ -1147,13 +1198,13 @@ function paint40(data,end,now,stamp){
  const titles=['量价与创业板指、人工智能、纳指 100','量价为主，辅以科创 50、半导体 ETF 和费城半导体','量价与恒生科技、恒指波幅、纳指 100','提升树为主，参考上证消费、中免 H 股和标普 500']
  const box=$('panel40'),opened=[...box.querySelectorAll('details')].map(d=>d.open)
  const active=end===now
- const head=active?'预测下一交易日收盘相对本日涨跌':'历史预测 · 结算日与今天不同'
+ const head=active?'本机 · 次日收盘方向':'历史预测 · 结算日与今天不同'
  box.innerHTML='<small>'+txt(end)+' 收盘 · '+head+'</small>'+data.map((rows,i)=>{
   const k=targets40[i],name=names40[i]
   if(!rows||rows.length<101)return line(name,'日线不足或未对齐')
   const pred=rows.at(-1),test=rows.slice(-101,-1),m=metrics40(test,5),sel=metrics40(test,5,.12)
   const strong=Math.abs(pred.p[5])>=.12
-  const tag=strong?'入选观察':'信号弱'
+  const tag=strong?dir(pred.p[5]):'未入选'
   const storeKey='tide40.v1.'+k
   let log=[],saved=true
   try{
@@ -1174,7 +1225,7 @@ function paint40(data,end,now,stamp){
   const old=log.find(z=>z.d===end)
   const recent=checked.slice(-5).reverse().map(({z,y,d,hit})=>line(txt(z.d.slice(5))+' → '+txt(d.slice(5)),dir(z.s)+' / '+(y>0?'涨':y<0?'跌':'平')+' · '+(hit?'命中':'未中'))).join('')
   const passed=sel.n>=30&&sel.hit>Math.max(sel.prior,sel.up,sel.n-sel.up-sel.flat)&&sel.hit/sel.n>=.55
-  return '<details '+(opened[i]?'open':'')+'><summary>'+name+'　'+dir(pred.p[5])+' <small>'+tag+'</small></summary>'+
+  return '<details '+(opened[i]?'open':'')+'><summary>'+name+'　'+tag+'<small>回测 ›</small></summary>'+
   hint(titles[i]+'。'+(passed?'近期入选日领先简单基准，仍需前向检验。':'尚未证明有稳定优势。'))+
   line('回测信号日',test[0].d.slice(5)+' 至 '+test.at(-1).d.slice(5))+
   line('全部方向命中',m.hit+' / 100 · '+m.hit+'%')+
@@ -1265,7 +1316,7 @@ function dashboard(a){
  paintBrief(a);compare38();ledger39(a)
 
 
- $('health').innerHTML=line('看板同步',a.sync)+line('最近监控',a.checked)+line('模拟结算',a.ledger)+line('开盘检查',check)+line('模拟期间',a.start+' 至 '+a.end)+line('版本','4.1 个人版 · V24-B / V13')+hint('截至最近成功同步。若行情领先账本，可能仍在等待盘后结算。')
+ $('health').innerHTML=line('看板同步',a.sync)+line('最近监控',a.checked)+line('模拟结算',a.ledger)+line('开盘检查',check)+line('模拟期间',a.start+' 至 '+a.end)+line('版本','4.2 个人版 · V24-B / V13')+hint('截至最近成功同步。若行情领先账本，可能仍在等待盘后结算。')
  quick(snap);statusBar();heat();decisions(eq);portfolio();audit();if(active===1)draw();if(snap)tiles(snap)
 }
 function portfolio(){
