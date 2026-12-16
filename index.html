@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>潮汐 · 个人看盘 4.3</title>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>潮汐 · 个人看盘 4.4</title>
 <meta name="theme-color" content="#f4f7fb"><script>
 const rootEl=document.documentElement,systemTheme=matchMedia('(prefers-color-scheme:dark)')
 function pref(k,d){try{return localStorage.getItem('tide31-'+k)||d}catch{return d}}
@@ -237,13 +237,20 @@ details.fold38{margin:12px 0;border:1px solid var(--edge);border-radius:14px;pad
 #overnight41>summary{font-weight:600;cursor:pointer}#date41{display:block;font-weight:400}
 #cloud42{border-radius:10px;background:var(--sel);padding:10px 12px;margin:12px 0;font-size:14px}#cloud42 summary{cursor:pointer;line-height:1.65}#status42{display:block}#history42 .line{flex-wrap:wrap;font-size:13px}#history42 .line b{margin-left:auto}
 #report43 small,#compare43 small{display:block;line-height:1.7;font-weight:400}#compare43,#report43{font-size:14px;line-height:1.7}#compare43 summary,#report43 summary{cursor:pointer}#compare43 select,#report43 select{margin:10px 0}#compare43 a{color:var(--accent)}#compare43 .line,#report43 .line{flex-wrap:wrap}#compare43 .line b,#report43 .line b{margin-left:auto}
-</style><main><div id="shell"><div class="row"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#76eed2"/><path stroke="#093332" stroke-width="3.2" d="M6 21Q11 23 15 15T23 15T30 13M7 27Q13 28 17 21T24 21T30 20" fill="none"/></svg>潮汐 <small> 个人版　/　4.3</small></div><div id="nav"></div><select id="theme" aria-label="切换外观"><option value="light">浅色</option><option value="dark">深色</option><option value="auto">跟随系统</option></select></div><small id="tm"></small></div>
+#tabs44,.links44{display:flex;gap:5px;align-items:center;justify-content:space-between}#tabs44 button{padding:6px 4px;font-size:14px;flex:1;white-space:nowrap}#tabs44 button:nth-child(2){flex:1.5}
+#moves44{font-size:13px;padding:12px;background:var(--sel);color:var(--accent);margin:14px 0;line-height:1.65;border-radius:10px}
+#query44{display:block;width:100%;margin:12px 0;border-radius:10px;border:1px solid var(--edge);padding:10px;font:inherit;background:var(--surface);color:var(--fg)}
+#news article{margin:12px 0;line-height:1.7}#news .line{flex-wrap:wrap;font-size:14px}
+#news .title44{display:block;font-size:17px;font-weight:650;color:var(--fg);text-decoration:none;line-height:1.55;margin:7px 0}
+#news .sum44,#news .note44{font-size:14px}#news .tag44{display:block;font-size:13px;color:var(--accent);margin:12px 0 3px}#news .links44{margin-top:10px;font-size:13px}#news .links44 a{text-decoration:none}#more44{width:100%}
+@media(max-width:920px){#nav{gap:2px}#nav button{padding:7px 3px}}@media(max-width:360px){#tabs44 button{font-size:12px}}
+</style><main><div id="shell"><div class="row"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#76eed2"/><path stroke="#093332" stroke-width="3.2" d="M6 21Q11 23 15 15T23 15T30 13M7 27Q13 28 17 21T24 21T30 20" fill="none"/></svg>潮汐 <small> 个人版　/　4.4</small></div><div id="nav"></div><select id="theme" aria-label="切换外观"><option value="light">浅色</option><option value="dark">深色</option><option value="auto">跟随系统</option></select></div><small id="tm"></small></div>
 <div id="bad" role="status"></div><div id="home" class="page">
 <div class="row title"><h1>今日概览</h1><button onclick="refreshAll()">↻　刷新</button></div>
 <div id="pulse"><span id="feedState"></span><button id="dispatch">等待账本</button></div><div id="hero" class="hero"><article>读取云端账本…</article></div>
 <div id="changes39"></div><div class="row title" id="watchHome"><h2 id="watchHeading">我的自选</h2><button onclick="go(1)">行情 ↗</button></div><small class="risk" id="persist"></small>
 <div id="quick" class="grid"></div>
-<div id="daycheck"><small id="sync">核对行情和结算日期…</small><button onclick="go(4)">数据状态 ›</button></div>
+<div id="daycheck"><small id="sync">核对行情和结算日期…</small><button onclick="go(5)">数据状态 ›</button></div>
 <article id="compare38"><div class="row"><b>四只标的 · 区间表现</b><select aria-label="区间交易日" id="range38"><option value="5">近 5 日</option><option value="20">近 20 日</option><option value="60">近 60 日</option></select></div><div id="barList"></div><small id="barNote"></small></article>
 </div>
 <div id="market" class="page" hidden>
@@ -302,11 +309,22 @@ details.fold38{margin:12px 0;border:1px solid var(--edge);border-radius:14px;pad
 <div class="twins"><article><div class="row"><b>周期复盘</b><select id="freq" aria-label="复盘周期"><option value="week">周度 · 按周一</option><option value="month">月度</option></select></div><div id="digest"></div></article><article><b>上涨、下跌和空仓表现</b><div id="diag"></div></article></div>
 </details><details class="fold38"><summary>基准对比与 ETF 成交分析</summary><div class="twins"><article><b>与指数及 ETF 对比</b><div id="bench"></div></article><article><b>成交后高点 / 低点</b><p>成交起最多 10 个交易日，比较最高价、最低价与模拟成交价。包含已卖出后的走势，非实际持有盈亏。</p><div id="moves"></div></article></div>
 <div class="twins"><article><b>按建仓时趋势复盘</b><div id="regimes"></div></article><article><b>每轮最高 / 最低盈亏比例</b><div id="rounds"></div><small>按开盘模拟成交后份额和当日高低价估算，包含已实现盈亏，分母为整轮累计买入金额含费用。</small></article></div><article><b>月度复盘与 ETF 成交跟踪</b><div id="review"></div></article></details></div>
+<div id="news" class="page" hidden>
+<div class="row title"><h1>市场资讯</h1><button id="refresh44">↻ 刷新</button></div>
+<small id="state44" role="status">读取中…</small>
+<div id="moves44">等待收盘日线…</div>
+<div id="tabs44"><button class="on">精选</button><button>自选公告</button><button>A股</button><button>港股</button><button>全部</button></div>
+<input id="query44" type="search" placeholder="搜索标的、代码、来源或关键词" aria-label="搜索资讯">
+<details class="fold38"><summary>采集状态与筛选范围</summary>
+<p>计划北京时间工作日 08:12 至 20:12 每两小时采集，周末 11:12、19:12。可能延迟，刷新只读取上次云端结果。保留近 60 日内的部分条目。公告聚合页仅作线索，具体条款以正式文件为准。</p>
+<div id="sources44"></div>
+<p>精选包含逐篇点评和关键词筛出的重点。标题提示由规则生成。异动比较最近收盘涨跌幅与此前 20 日均值，偏离达两倍标准差，或成交量达此前 20 日均量两倍时显示。未复权，异动不代表由消息引起。</p></details>
+<div id="list44"></div><button id="more44" hidden>更多</button></div>
 <div id="mine" class="page" hidden><h1>我的</h1><div class="twins"><article><b>行情与结算核对</b><div id="dates38"></div><div id="health"></div><p><a href="https://github.com/llf7017/tide-etf-engine/actions" target="_blank" rel="noopener">查看 GitHub 运行与失败日志 ↗</a></p><small>后台定时抽查，可能延迟。行情刷新频率只影响打开的网页。513180 的波段入场缺少同刻 IOPV，只观察。</small></article>
 <article><b>微信通知</b><p>三只 ETF 与中国中免 V13 沿用原微信通道。中免按开盘模拟调仓、收盘复盘及成交等原有分类发送。点击下方链接，登录仓库后将相应分类改为 true 开启或 false 关闭，提交后下次检查生效。</p><a class="link" href="https://github.com/llf7017/tide-etf-engine/edit/main/tide/preferences.json" target="_blank" rel="noopener">设置微信分类 ↗</a><p>盘前简报 · 开盘调仓 · 盘中风险 · 入场与均线 · 接近 20 日高点 · 异常放量 · 日内跌幅 · 收盘复盘 · 成交与周报 · 数据异常</p><small>执行故障另行告警。不会在此页面索取密钥。</small></article></div>
 <article><b>个人持仓计算器</b><p>在独立页面手动录入持仓。数据仅在当前设备计算，可用口令加密保存，不同步到云端。请勿输入券商账号和密码。</p><a class="link" href="./vault.html" rel="noopener" target="_blank">打开本机持仓工具 ↗</a></article>
 <article><b>关于数据</b><p>盘中行情来自腾讯，盘后快照来自新浪、东方财富及 Yahoo Finance。后台以北京时间运行。开盘信号、盘中观察和盘后模拟成交各自记录。网页只读，不连接券商。</p><p><a href="https://github.com/llf7017/tide-etf-engine" target="_blank" rel="noopener">私有策略仓库 ↗</a></p></article></div>
-<footer>潮汐 4.3　/　北京时间　·　V24-B / V13 仅模拟，不自动下单。行情可能延迟。</footer></main>
+<footer>潮汐 4.4　/　北京时间　·　V24-B / V13 仅模拟，不自动下单。行情可能延迟。</footer></main>
 <script>
 const $=id=>document.getElementById(id),fmt=(v,d=2)=>v==null?'—':v.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d}),color=q=>q.pct>0?'red':q.pct<0?'green':'',pct=q=>q.pct==null?'—':(q.pct>0?'+':'')+fmt(q.pct)+'%',price=(q,d=3)=>fmt(q.price,d)
 let all={},snap,selected=0,period=0,count=56,hover=null,initialized=false
@@ -801,7 +819,7 @@ async function update(){
  }finally{busy=false;if(changed){changed=false;update();return}timer=setTimeout(update,Math.max(failures?Math.min(30000,2000*2**failures):0,['集合竞价','开盘待市','盘中'].includes(snap?.status)||snap?.time.slice(11,16)==='09:14'||(snap?.status==='午休'&&snap.time.slice(11,16)<'12:00'&&stocks().some(x=>x.k.startsWith('hk')))||snap?.time.slice(11,16)==='09:29'||snap?.time.slice(11,16)==='12:59'||snap?.time.slice(11,16)==='15:00'||(snap?.status==='盘后'&&snap.time.slice(11,16)<'16:01')?Math.max(500,Number(speed.value)*1000-(Date.now()-t)):30000))}
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){failures=0;update();if(active===1&&period>=3&&!targetDate)refreshMin(activeCode)}})
-const pages=['home','market','decision','account','mine'],labels=['首页','行情','决策','账户','我的'],icons=['M3 10 L12 3 21 10 V21 H15 V14 H9 V21 H3 Z','M5 5V20 M2 9H8V15H2Z M16 2V19 M13 5H19V13H13Z','M3 12A9 9 0 1 0 12 3A9 9 0 0 0 3 12 M12 12L21 3 M7 12A5 5 0 1 0 12 7','M3 6L18 3V7M3 7H21V20H3Z M21 11H15V16H21','M12 12A4 4 0 1 1 12.01 12 M4 21Q4 15 12 15T20 21']
+const pages=['home','market','decision','account','news','mine'],labels=['首页','行情','决策','账户','资讯','我的'],icons=['M3 10 L12 3 21 10 V21 H15 V14 H9 V21 H3 Z','M5 5V20 M2 9H8V15H2Z M16 2V19 M13 5H19V13H13Z','M3 12A9 9 0 1 0 12 3A9 9 0 0 0 3 12 M12 12L21 3 M7 12A5 5 0 1 0 12 7','M3 6L18 3V7M3 7H21V20H3Z M21 11H15V16H21','M4 3H20V21H4Z M8 8H16 M8 12H16 M8 16H13','M12 12A4 4 0 1 1 12.01 12 M4 21Q4 15 12 15T20 21']
 let report,lab,month='',active=0
 const shNames=['创业板','科创50','恒生科技'],tickers=codes.slice(0,3).map(k=>k.slice(2)),sectorNames='上证能源 上证材料 上证工业 上证可选 上证消费 上证医药 上证金融 上证信息 上证电信 上证公用 上证红利 中证银行 中证煤炭 中证白酒 中证军工 证券公司 沪深300 半导体ETF 人工智能ETF 机器人ETF 新能源ETF 生物医药ETF 通信ETF'.split(' ')
 const pc=n=>pct({pct:n}),ink=n=>color({pct:n}),txt=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),line=(a,b,c='')=>'<div class="line"><div>'+a+'</div><b class="'+c+'">'+b+'</b></div>',stat=(a,b,c='')=>'<div><small>'+a+'</small><b class="'+c+'">'+b+'</b></div>',hint=t=>'<div class="hint">'+t+'</div>',tag=t=>'<span class="tag">'+t+'</span>'
@@ -809,8 +827,108 @@ $('nav').innerHTML=labels.map((n,i)=>'<button onclick="go('+i+')"><svg viewBox="
 function go(i,save=true){
  if(i!==1)full(false);active=i;pages.forEach((p,k)=>{$(p).hidden=i!==k;$('nav').children[k].classList.toggle('on',i===k);$('nav').children[k].setAttribute('aria-pressed',String(i===k))})
  if(save&&location.hash!=='#'+pages[i])history.pushState({},'','#'+pages[i])
- window.scrollTo(0,0);if(i===1&&snap)choose()
+ window.scrollTo(0,0);if(i===4){refresh44();moves44()}if(i===1&&snap)choose()
 }
+const briefs44={
+ db6afed1d6568f94:['科创 50','上交所提到深化科创板改革、再融资与并购重组，并继续发展指数产品。','我会分开跟踪融资规则和指数产品。前者可能改变成份公司的融资条件，后者要等份额和成交数据才能判断是否带来增量资金。'],
+ '547add871c3846ef':['创业板','深交所提到用好创业板改革政策，支持科技、新型消费和现代服务业企业融资上市。','上市供给变化和现有成份股盈利是两件事。对 159205，先看指数样本调整，再看新增成份股权重。'],
+ '05390f30d45981a2':['香港市场','港交所与香港金管局公布衍生产品收市后交易时段的数码支付安排。','先区分衍生品结算和股票现货交易。不能据此推断 513180 延长交易时间，跨市场价差仍应对照两地交易时段。'],
+ c9e72efb36ded378:['市场流动性','人民银行披露 11 月末 M2 同比增长 7.1%，M1 同比增长 4.2%。','两者增速相差 2.9 个百分点。货币余额不能直接换算成股票净买入额。对成长类 ETF，后续更值得核对成交额和基金份额是否同步增加。'],
+ '8e5104fec8edbb6a':['A 股政策','证监会提到稳市工具、逆周期调节和引导上市公司分红、回购及增持。','多家机构就同一会议表态，只算一次政策背景。对中免，实际分红以公司实施公告为准，会议表态不计入现金流预测。'],
+ '215274d7a0bcacd0':['香港市场','联交所就 GEM 并入主板和新交易机制征求意见。','这是咨询阶段。先核对最终规则和生效日期，再看指数公司是否调整选样标准，目前不足以推断恒生科技 ETF 持仓发生变化。'],
+ f45463eb7b068a69:['恒生科技','香港金管局 12 月 10 日按公式将基本利率定为 4.5%。','基本利率与实际融资成本之间还有传导过程。对 513180，我会核对港元同业拆息和科技股相对恒指的表现，避免把已定价的信息重复计算。']
+}
+function topic44(x){
+ const t=x.title
+ if(briefs44[x.id])return briefs44[x.id]
+ if(/月报表|月報表/.test(t))return ['股本披露','','先看股份数和回购注销变化。月报表通常不能用来推算免税销售额。']
+ if(/招募说明书|基金合同|产品资料概要/.test(t))return ['基金文件','','对照上版的跟踪指数、管理费和申赎限制。文件更新本身不代表这些条款一定变化。']
+ if(/权益分派|利润分配|分红/.test(t))return ['分红','','先确认是方案还是实施公告。核对登记日和除权除息日后，再解读未复权价格跳空。']
+ if(/业绩说明会|投资者开放日/.test(t))return ['投资者活动','','目前是活动通知。关注问答纪要中的客流、客单价和毛利率，不能从通知判断业绩。']
+ if(/季度报告|年度报告|半年度报告/.test(t))return ['财务披露','','对比收入、毛利率和经营现金流。若利润改善但现金流走弱，需复核库存和回款。']
+ if(/停牌|暂停申购|暂停赎回|溢价风险/.test(t))return ['交易安排','','核对涉及的代码、交易日期和申赎状态。场内交易与基金申赎可能并不同步。']
+ if(/征求意见|諮詢|拟发布/.test(t))return ['规则草案','','先看适用范围和征求意见截止时间，最终条文和生效时间仍需另行确认。']
+ if(/人民币|人民幣|港元|離岸/.test(t))return ['跨境市场','','先确认涉及的币种和产品。判断对恒生科技 ETF 的影响还需要同期汇率、成份股表现和折溢价。']
+ if(/创业板|科创板|ETF|指数/.test(t))return ['指数与基金','','核对是否点名跟踪指数或具体基金代码，同类产品公告不直接套用到自选 ETF。']
+ return ['市场动态','','']
+}
+let feed44=null,filter44='精选',busy44=false,limit44=8,err44=false,last44=0
+const fund44={'159205':'创业板','589850':'科创 50','513180':'恒生科技','601888':'中国中免'}
+function show44(){
+ const box=$('list44'),state=$('state44')
+ if(!feed44){state.textContent=err44?'暂时无法获取资讯，请稍后刷新。':'读取中…';return}
+ const src=feed44.sources,all=feed44.items,fail=Object.values(src).filter(x=>!x.ok).length
+ const old=Date.parse(clock().replace(' ','T')+'+08:00')-Date.parse(feed44.at.replace(' ','T')+':00+08:00')>14*3600000
+ state.textContent=feed44.at+' · 北京时间'+(err44?' · 刷新失败，显示上次结果':old?' · 更新延迟':'')+(fail?' · '+fail+' 栏未更新':'')
+ state.className=(err44||old||fail)?'risk':'muted'
+ $('sources44').innerHTML=Object.entries(src).map(([k,v])=>line(txt((fund44[k]?fund44[k]+' · ':'')+v.name),v.ok?(all.filter(x=>x.source===k).length+' 条'):(v.at?'缓存 '+txt(v.at.slice(5)):'连接失败'),v.ok?'':'risk')).join('')
+ const q=$('query44').value.trim().toLowerCase()
+ const rows=all.filter(x=>{
+  if(q&&![x.title,x.ticker,fund44[x.ticker],src[x.source].name,...topic44(x)].join(' ').toLowerCase().includes(q))return false
+  if(filter44==='精选')return !!briefs44[x.id]||!!x.ticker&&/招募说明书|风险|分红|季度报告|权益分派|申购|停牌/.test(x.title)||/降准|降息|基本利率|交易安排|利率调整|暂停交易|指数调整|调整交易|重大资产/.test(x.title)
+  if(filter44==='自选公告')return !!x.ticker
+  return filter44==='全部'||x.market===filter44
+ })
+ box.replaceChildren()
+ for(const x of rows.slice(0,limit44)){
+  const [tag,summary,note]=topic44(x),card=document.createElement('article')
+  const srcInfo=src[x.source]
+  const make=(type,t,cl='')=>{const e=document.createElement(type);e.className=cl;e.textContent=t;card.append(e);return e}
+  make('small',[x.date,srcInfo.name,srcInfo.ok?'':'上次缓存'].filter(Boolean).join(' · '))
+  const a=make('a',x.title,'title44')
+  a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';a.referrerPolicy='no-referrer'
+  if(summary)make('div',summary,'sum44')
+  if(note){
+   make('b',(summary?'潮汐点评':'标题提示')+'  /  '+(fund44[x.ticker]||tag),'tag44')
+   make('div',note,'note44')
+  }
+  const nav=make('div','','links44')
+  const link=a.cloneNode(false);link.textContent='查看原文 ↗';link.className='';nav.append(link)
+  if(x.ticker){let b=document.createElement('button');b.textContent=fund44[x.ticker]+' 行情';b.onclick=()=>jump(slot((x.ticker==='159205'?'sz':'sh')+x.ticker));nav.append(b)}
+  box.append(card)
+ }
+ if(!rows.length)box.textContent=fail||err44?'可用数据中暂无匹配内容，部分来源未更新。':'本次筛选没有匹配内容。'
+ $('more44').hidden=rows.length<=limit44
+ $('more44').textContent='再看 '+Math.min(8,Math.max(0,rows.length-limit44))+' 条'
+}
+async function refresh44(force=false){
+ if(busy44||(!force&&Date.now()-last44<180000))return
+ busy44=true;$('refresh44').disabled=true
+ try{
+  const r=await fetch('./news.json?t='+Math.floor(Date.now()/60000),{cache:'no-store',signal:AbortSignal.timeout(15000)})
+  if(!r.ok)throw Error()
+  const f=await r.json()
+  if(f.v!==1||!Array.isArray(f.items)||!f.sources||typeof f.at!=='string'||feed44&&f.at<feed44.at)throw Error()
+  const hosts=['www.sse.com.cn','www.szse.cn','www.csrc.gov.cn','www.pbc.gov.cn','www.hkex.com.hk','www.hkma.gov.hk','fund.eastmoney.com','data.eastmoney.com']
+  f.items=f.items.filter(x=>{try{const u=new URL(x.url);return /^[a-f0-9]{16}$/.test(x.id)&&u.protocol==='https:'&&hosts.includes(u.host)&&!u.username&&!u.password&&Object.hasOwn(f.sources,x.source)&&typeof x.title==='string'&&(!x.ticker||Object.hasOwn(fund44,x.ticker))}catch{return false}})
+  if(!f.items.length)throw Error()
+  feed44=f;err44=false;last44=Date.now()
+ }catch{err44=true}finally{busy44=false;$('refresh44').disabled=false;show44()}
+}
+$('refresh44').onclick=()=>refresh44(true)
+$('query44').oninput=()=>{limit44=8;show44()}
+$('tabs44').onclick=e=>{
+ if(e.target.tagName!=='BUTTON')return
+ filter44=e.target.textContent;limit44=8
+ for(const b of $('tabs44').children)b.classList.toggle('on',b===e.target)
+ show44()
+}
+$('more44').onclick=()=>{limit44+=8;show44()}
+function moves44(){
+ if(!data40||!lab)return
+ const events=[]
+ for(const [i,k] of targets40.entries()){
+  const h=(data40[k]||[]).filter(r=>r[0]<=lab.asof).slice(-22)
+  if(h.length!==22||h[21][0]!==lab.asof){events.push(names40[i]+' 日线不足');continue}
+  const changes=h.slice(1).map((r,j)=>r[4]/h[j][4]-1),move=changes.pop(),avg=average(changes),sd=Math.sqrt(average(changes.map(y=>(y-avg)**2)))
+  const v=average(h.slice(1,21).map(r=>r[5])),multiple=v>0?h[21][5]/v:0
+  if((sd>0&&Math.abs(move-avg)>=2*sd)||multiple>=2)events.push(names40[i]+' '+pc(move*100)+' · 量比 '+fmt(multiple,2))
+ }
+ $('moves44').textContent=lab.asof+' 收盘 · '+(events.join(' ｜ ')||'四只自选均未触发量价异动')
+}
+setInterval(()=>{if(active===4&&!document.hidden)refresh44()},300000)
+document.addEventListener('visibilitychange',()=>{if(active===4&&!document.hidden)refresh44()})
+
 function enter(){go(Math.max(0,pages.indexOf(location.hash.slice(1))),false)}
 window.addEventListener('popstate',enter)
 function openK(i){selected=i;period=0;count=56;hover=null;go(1)}
@@ -1384,6 +1502,7 @@ function steps39(eq){
 }
 
 function compare38(){
+ if(active===4)moves44()
  if(!lab)return
  snapshot39()
  const list=stocks().map(({k,n})=>{let i=slot(k),h=historyFor(i);return {k,i,n:i<3?shNames[i]:n,h,d:h.at(-1)?.[0]}})
@@ -1412,7 +1531,7 @@ function dashboard(a){
  paintBrief(a);compare38();ledger39(a)
 
 
- $('health').innerHTML=line('看板同步',a.sync)+line('最近监控',a.checked)+line('模拟结算',a.ledger)+line('开盘检查',check)+line('模拟期间',a.start+' 至 '+a.end)+line('版本','4.3 个人版 · V24-B / V13')+hint('截至最近成功同步。若行情领先账本，可能仍在等待盘后结算。')
+ $('health').innerHTML=line('看板同步',a.sync)+line('最近监控',a.checked)+line('模拟结算',a.ledger)+line('开盘检查',check)+line('模拟期间',a.start+' 至 '+a.end)+line('版本','4.4 个人版 · V24-B / V13')+hint('截至最近成功同步。若行情领先账本，可能仍在等待盘后结算。')
  quick(snap);statusBar();heat();decisions(eq);portfolio();audit();if(active===1)draw();if(snap)tiles(snap)
 }
 function portfolio(){
