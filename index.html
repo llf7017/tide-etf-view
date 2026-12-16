@@ -529,7 +529,7 @@ function heat(){
  $('heat').innerHTML=a.sort((x,y)=>y[1][h]-x[1][h]).map(x=>cell(x,h)).join('')
  $('heatNote').textContent=lab.asof+' 收盘 · '+a.length+' 个指数及 ETF 样本，按区间收盘涨跌排序，缺失或过期跳过。'
  a.sort((x,y)=>y[1][2]-x[1][2]);$('tops').innerHTML=[...a.slice(0,3),...a.slice(-3)].map(x=>cell(x,2)).join('')
- $('world').innerHTML=[...lab.sectors.slice(23),...lab.world].map((r,i)=>line(['恒生指数','国企指数','恒生中资企业','恒指波幅','纳斯达克100','费城半导体','VIX','美债10年收益率','美元 / 离岸人民币','标普500'][i]+'<small>'+(r?.[0]||'暂无数据')+'</small>',r?fmt(r[1],i===8?4:2)+(i===7?'%':'')+'　'+pc(r[2]):'—',ink(r?.[2]))).join('')
+ $('world').innerHTML=[...lab.sectors.slice(23),...lab.world].map((r,i)=>line(['恒生指数','国企指数','恒指波幅','纳斯达克100','费城半导体','VIX','美债10年收益率','美元 / 离岸人民币','标普500'][i]+'<small>'+(r?.[0]||'暂无数据')+'</small>',r?fmt(r[1],i===7?4:2)+(i===6?'%':'')+'　'+pc(r[2]):'—',ink(r?.[2]))).join('')
 }
 $('horizon').onchange=heat
 function decisions(eq){
