@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>潮汐 · 个人看盘 4.4</title>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>潮汐 · 个人看盘 4.5</title>
 <meta name="theme-color" content="#f4f7fb"><script>
 const rootEl=document.documentElement,systemTheme=matchMedia('(prefers-color-scheme:dark)')
 function pref(k,d){try{return localStorage.getItem('tide31-'+k)||d}catch{return d}}
@@ -244,7 +244,12 @@ details.fold38{margin:12px 0;border:1px solid var(--edge);border-radius:14px;pad
 #news .title44{display:block;font-size:17px;font-weight:650;color:var(--fg);text-decoration:none;line-height:1.55;margin:7px 0}
 #news .sum44,#news .note44{font-size:14px}#news .tag44{display:block;font-size:13px;color:var(--accent);margin:12px 0 3px}#news .links44{margin-top:10px;font-size:13px}#news .links44 a{text-decoration:none}#more44{width:100%}
 @media(max-width:920px){#nav{gap:2px}#nav button{padding:7px 3px}}@media(max-width:360px){#tabs44 button{font-size:12px}}
-</style><main><div id="shell"><div class="row"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#76eed2"/><path stroke="#093332" stroke-width="3.2" d="M6 21Q11 23 15 15T23 15T30 13M7 27Q13 28 17 21T24 21T30 20" fill="none"/></svg>潮汐 <small> 个人版　/　4.4</small></div><div id="nav"></div><select id="theme" aria-label="切换外观"><option value="light">浅色</option><option value="dark">深色</option><option value="auto">跟随系统</option></select></div><small id="tm"></small></div>
+#summary45,#basisRow45,.study45{font-size:14px;line-height:1.65}#basisRow45{margin:10px 0}.study45 summary{cursor:pointer;color:var(--accent)}.study45{border-top:1px solid var(--edge);padding-top:10px;margin-top:10px}
+.grid45{display:grid;grid-template-columns:1.18fr repeat(4,1fr);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.grid45 span{padding:6px 0;border-bottom:1px solid var(--edge)}.grid45 span:nth-child(5n+1){text-align:left}
+#totals45 .line{flex-wrap:wrap}#totals45 .line b{margin-left:auto}
+@media(max-width:410px){.grid45{font-size:11px}.study45{overflow-x:auto}}
+</style><main><div id="shell"><div class="row"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#76eed2"/><path stroke="#093332" stroke-width="3.2" d="M6 21Q11 23 15 15T23 15T30 13M7 27Q13 28 17 21T24 21T30 20" fill="none"/></svg>潮汐 <small> 个人版　/　4.5</small></div><div id="nav"></div><select id="theme" aria-label="切换外观"><option value="light">浅色</option><option value="dark">深色</option><option value="auto">跟随系统</option></select></div><small id="tm"></small></div>
 <div id="bad" role="status"></div><div id="home" class="page">
 <div class="row title"><h1>今日概览</h1><button onclick="refreshAll()">↻　刷新</button></div>
 <div id="pulse"><span id="feedState"></span><button id="dispatch">等待账本</button></div><div id="hero" class="hero"><article>读取云端账本…</article></div>
@@ -315,6 +320,10 @@ details.fold38{margin:12px 0;border:1px solid var(--edge);border-radius:14px;pad
 <div id="moves44">等待收盘日线…</div>
 <div id="tabs44"><button class="on">精选</button><button>自选公告</button><button>A股</button><button>港股</button><button>全部</button></div>
 <input id="query44" type="search" placeholder="搜索标的、代码、来源或关键词" aria-label="搜索资讯">
+<div class="row" id="basisRow45"><label for="basis45">资讯复盘起点</label><select id="basis45"><option value="date">发布日之后</option><option value="seen">首次收录日之后</option></select></div>
+<details class="fold38" id="summary45"><summary>当前筛选 · 区间复盘</summary>
+<p>从所选日期之后的首个 A 股交易日开盘算起，到第 N 个交易日收盘。首次收录按北京时间最早可核验的云端记录计算。历史补录可能晚于发布日。</p>
+<select id="span45" aria-label="观察交易日数"><option value="1">1 日</option><option value="3">3 日</option><option value="5" selected>5 日</option><option value="10">10 日</option></select><div id="totals45"></div></details>
 <details class="fold38"><summary>采集状态与筛选范围</summary>
 <p>计划北京时间工作日 08:12 至 20:12 每两小时采集，周末 11:12、19:12。可能延迟，刷新只读取上次云端结果。保留近 60 日内的部分条目。公告聚合页仅作线索，具体条款以正式文件为准。</p>
 <div id="sources44"></div>
@@ -324,7 +333,7 @@ details.fold38{margin:12px 0;border:1px solid var(--edge);border-radius:14px;pad
 <article><b>微信通知</b><p>三只 ETF 与中国中免 V13 沿用原微信通道。中免按开盘模拟调仓、收盘复盘及成交等原有分类发送。点击下方链接，登录仓库后将相应分类改为 true 开启或 false 关闭，提交后下次检查生效。</p><a class="link" href="https://github.com/llf7017/tide-etf-engine/edit/main/tide/preferences.json" target="_blank" rel="noopener">设置微信分类 ↗</a><p>盘前简报 · 开盘调仓 · 盘中风险 · 入场与均线 · 接近 20 日高点 · 异常放量 · 日内跌幅 · 收盘复盘 · 成交与周报 · 数据异常</p><small>执行故障另行告警。不会在此页面索取密钥。</small></article></div>
 <article><b>个人持仓计算器</b><p>在独立页面手动录入持仓。数据仅在当前设备计算，可用口令加密保存，不同步到云端。请勿输入券商账号和密码。</p><a class="link" href="./vault.html" rel="noopener" target="_blank">打开本机持仓工具 ↗</a></article>
 <article><b>关于数据</b><p>盘中行情来自腾讯，盘后快照来自新浪、东方财富及 Yahoo Finance。后台以北京时间运行。开盘信号、盘中观察和盘后模拟成交各自记录。网页只读，不连接券商。</p><p><a href="https://github.com/llf7017/tide-etf-engine" target="_blank" rel="noopener">私有策略仓库 ↗</a></p></article></div>
-<footer>潮汐 4.4　/　北京时间　·　V24-B / V13 仅模拟，不自动下单。行情可能延迟。</footer></main>
+<footer>潮汐 4.5　/　北京时间　·　V24-B / V13 仅模拟，不自动下单。行情可能延迟。</footer></main>
 <script>
 const $=id=>document.getElementById(id),fmt=(v,d=2)=>v==null?'—':v.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d}),color=q=>q.pct>0?'red':q.pct<0?'green':'',pct=q=>q.pct==null?'—':(q.pct>0?'+':'')+fmt(q.pct)+'%',price=(q,d=3)=>fmt(q.price,d)
 let all={},snap,selected=0,period=0,count=56,hover=null,initialized=false
@@ -854,6 +863,98 @@ function topic44(x){
 }
 let feed44=null,filter44='精选',busy44=false,limit44=8,err44=false,last44=0
 const fund44={'159205':'创业板','589850':'科创 50','513180':'恒生科技','601888':'中国中免'}
+const days45=[1,3,5,10]
+let filtered45=[],key45=''
+function context45(data,end){
+ if(!data||!end||!data.sh000300)return null
+ const series=data.sh000300.filter(r=>r[0]<=end)
+ if(series.at(-1)?.[0]!==end||series.length<11)return null
+ const stocks=targets40.map(k=>new Map((data[k]||[]).filter(r=>r[0]<=end).map(r=>[r[0],r])))
+ return {series,stocks,end}
+}
+function observe45(ctx,day,n){
+ if(!ctx||!/^\d{4}-\d\d-\d\d$/.test(day))return {error:'缺少日期或日线'}
+ const {series:h,stocks}=ctx
+ if(day<h[0][0])return {error:'超出行情范围'}
+ const start=h.findIndex(r=>r[0]>day)
+ if(start<0||start+n>h.length)return {error:'待满 '+n+' 日'}
+ const slice=h.slice(start,start+n),begin=slice[0][0],finish=slice.at(-1)[0]
+ const bench=100*(slice.at(-1)[4]/slice[0][1]-1)
+ const returns=stocks.map(m=>slice.every(b=>m.has(b[0]))?100*(m.get(finish)[4]/m.get(begin)[1]-1):null)
+ return {begin,finish,bench,returns}
+}
+function stamp45(r){return $('basis45').value==='seen'?r.first?.slice(0,10):r.date}
+function print45(ctx,x,box){
+ const when=stamp45(x),obs=days45.map(n=>observe45(ctx,when,n))
+ const info='发布 '+x.date+' · 最早记录 '+(x.first||'未知')+(x.retained?' · 最近核实 '+(x.last||'未知'):'')
+ const lines=[hint(txt(info))]
+ if(obs[0].error){box.innerHTML=lines[0]+hint(ctx&&when&&when>=ctx.end?'尚无此日期之后的完整交易日。':obs[0].error);return}
+ lines.push(hint('起点 '+obs[0].begin+' 开盘 · 截至 '+ctx.end+' 已结算'))
+ const cell=(s,c='')=>'<span class="'+c+'">'+s+'</span>'
+ let grid=cell('交易日')+days45.map(n=>cell(n+' 日')).join('')
+ const names=['创业板','科创50','恒生科技','中国中免','沪深300']
+ names.forEach((name,i)=>{
+  grid+=cell(name)+obs.map(r=>{
+   if(r.error)return cell('待满')
+   const v=i===4?r.bench:r.returns[i]
+   return v==null?cell('缺失'):cell((v>0?'+':'')+v.toFixed(2)+'%',ink(v))
+  }).join('')
+ })
+ lines.push('<div class="grid45">'+grid+'</div>')
+ const last=obs.filter(r=>!r.error).at(-1)
+ const valid=last.returns.map((v,i)=>v==null?null:{i,d:v-last.bench}).filter(Boolean).sort((a,b)=>b.d-a.d)
+ if(valid.length===4){
+  const u=valid[0],l=valid.at(-1)
+  lines.push(hint('到 '+last.finish+' 收盘，'+names[u.i]+' 相对沪深300 '+(u.d>=0?'+':'')+u.d.toFixed(2)+' 个百分点，'+names[l.i]+' '+(l.d>=0?'+':'')+l.d.toFixed(2)+' 个百分点。'))
+ }
+ lines.push(hint('未复权价格，不计分红和费用。同期涨跌不能证明由该新闻引起。'))
+ box.innerHTML=lines.join('')
+}
+function aggregate45(ctx,rows,n){
+ const dates=[...new Set(rows.map(stamp45).filter(Boolean))].sort(),selected=[]
+ let until='',skip=0,pending=0
+ for(const d of dates){
+  const ob=observe45(ctx,d,n)
+  if(ob.error||ob.returns.some(z=>z===null)){pending++;continue}
+  if(ob.begin<=until){skip++;continue}
+  selected.push(ob);until=ob.finish
+ }
+ return {selected,skip,pending,dates}
+}
+function summary45(ctx){
+ const n=+$('span45').value,box=$('totals45')
+ if(!feed44||!ctx){box.textContent='等待资讯和行情同步。';return}
+ const {selected,skip,pending,dates}=aggregate45(ctx,filtered45,n)
+ const m=selected.length
+ let html=hint('筛选 '+filtered45.length+' 条 · 有日期 '+dates.length+' 天 · 区间重叠 '+skip+' 天 · 待满或缺失 '+pending+' 天')
+ if(m){
+  html+=line('有效区间 '+m+' 个','跑赢次数 / 平均差值')
+  ;['创业板','科创50','恒生科技','中国中免'].forEach((s,i)=>{
+   const d=selected.map(r=>r.returns[i]-r.bench),v=average(d)
+   html+=line(s,d.filter(z=>z>0).length+' / '+m+'　'+(v>0?'+':'')+v.toFixed(2)+' 个百分点')
+  })
+  html+=hint('对照沪深300，同日起算。同日多条合并，按时间保留最早的非重叠区间。只统计四只标的日线都齐全的区间。')
+ }else html+=hint('暂无完整可比区间。')
+ box.innerHTML=html+hint('这是历史描述，不是新闻预测胜率。可先切换到“全部”，再搜索政策或公告关键词。')
+}
+function draw45(force=false){
+ const k=[lab?.asof,seq40,feed44?.at,$('basis45').value,$('span45').value].join('|')
+ if(!force&&k===key45)return
+ key45=k
+ const ctx=context45(data40,lab?.asof)
+ summary45(ctx)
+ for(const el of document.querySelectorAll('.study45[open]'))print45(ctx,el.item45,el.lastElementChild)
+}
+function card45(x,card,opened){
+ const el=document.createElement('details')
+ el.item45=x;el.className='study45'
+ el.innerHTML='<summary>查看四只自选后续表现</summary><div></div>'
+ el.ontoggle=()=>{if(el.open)draw45(true)}
+ card.append(el)
+ if(opened.has(x.id))el.open=true
+}
+$('basis45').onchange=$('span45').onchange=()=>draw45(true)
+
 function show44(){
  const box=$('list44'),state=$('state44')
  if(!feed44){state.textContent=err44?'暂时无法获取资讯，请稍后刷新。':'读取中…';return}
@@ -869,12 +970,14 @@ function show44(){
   if(filter44==='自选公告')return !!x.ticker
   return filter44==='全部'||x.market===filter44
  })
+ filtered45=rows
+ const opened=new Set([...box.querySelectorAll('.study45[open]')].map(d=>d.item45.id))
  box.replaceChildren()
  for(const x of rows.slice(0,limit44)){
   const [tag,summary,note]=topic44(x),card=document.createElement('article')
   const srcInfo=src[x.source]
   const make=(type,t,cl='')=>{const e=document.createElement(type);e.className=cl;e.textContent=t;card.append(e);return e}
-  make('small',[x.date,srcInfo.name,srcInfo.ok?'':'上次缓存'].filter(Boolean).join(' · '))
+  make('small',[x.date,srcInfo.name,!srcInfo.ok?'上次缓存':x.retained?'历史留存':''].filter(Boolean).join(' · '))
   const a=make('a',x.title,'title44')
   a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';a.referrerPolicy='no-referrer'
   if(summary)make('div',summary,'sum44')
@@ -885,8 +988,10 @@ function show44(){
   const nav=make('div','','links44')
   const link=a.cloneNode(false);link.textContent='查看原文 ↗';link.className='';nav.append(link)
   if(x.ticker){let b=document.createElement('button');b.textContent=fund44[x.ticker]+' 行情';b.onclick=()=>jump(slot((x.ticker==='159205'?'sz':'sh')+x.ticker));nav.append(b)}
+  card45(x,card,opened)
   box.append(card)
  }
+ draw45(true)
  if(!rows.length)box.textContent=fail||err44?'可用数据中暂无匹配内容，部分来源未更新。':'本次筛选没有匹配内容。'
  $('more44').hidden=rows.length<=limit44
  $('more44').textContent='再看 '+Math.min(8,Math.max(0,rows.length-limit44))+' 条'
@@ -915,6 +1020,7 @@ $('tabs44').onclick=e=>{
 }
 $('more44').onclick=()=>{limit44+=8;show44()}
 function moves44(){
+ draw45()
  if(!data40||!lab)return
  const events=[]
  for(const [i,k] of targets40.entries()){
@@ -1531,7 +1637,7 @@ function dashboard(a){
  paintBrief(a);compare38();ledger39(a)
 
 
- $('health').innerHTML=line('看板同步',a.sync)+line('最近监控',a.checked)+line('模拟结算',a.ledger)+line('开盘检查',check)+line('模拟期间',a.start+' 至 '+a.end)+line('版本','4.4 个人版 · V24-B / V13')+hint('截至最近成功同步。若行情领先账本，可能仍在等待盘后结算。')
+ $('health').innerHTML=line('看板同步',a.sync)+line('最近监控',a.checked)+line('模拟结算',a.ledger)+line('开盘检查',check)+line('模拟期间',a.start+' 至 '+a.end)+line('版本','4.5 个人版 · V24-B / V13')+hint('截至最近成功同步。若行情领先账本，可能仍在等待盘后结算。')
  quick(snap);statusBar();heat();decisions(eq);portfolio();audit();if(active===1)draw();if(snap)tiles(snap)
 }
 function portfolio(){
