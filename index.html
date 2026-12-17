@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>潮汐 · 个人看盘 5.0</title>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>潮汐 · 个人看盘 5.1</title>
 <meta name="theme-color" content="#f4f7fb"><script>
 const rootEl=document.documentElement,systemTheme=matchMedia('(prefers-color-scheme:dark)')
 function pref(k,d){try{return localStorage.getItem('tide31-'+k)||d}catch{return d}}
@@ -300,17 +300,36 @@ details.fold38{margin:12px 0;border:1px solid var(--edge);border-radius:14px;pad
 #paperTime{display:block;font-size:12px;margin-top:6px}
 @media(max-width:520px){#paper{padding:13px}#valuation50{padding:13px}.hero50 b{font-size:20px}.pos50 b{font-size:13px}.hero50 small{font-size:12px}#paper .pos50 small{font-size:11px}#paperTabs button{font-size:13px}}
 @media(max-width:370px){#paper #metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.hero50 b{font-size:18px}#paper .pos50{font-size:12px}.hero50>div:last-child{text-align:left}}
-</style><main><div id="shell"><div class="row"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#76eed2"/><path stroke="#093332" stroke-width="3.2" d="M6 21Q11 23 15 15T23 15T30 13M7 27Q13 28 17 21T24 21T30 20" fill="none"/></svg>潮汐 <small> 个人版　/　5.0</small></div><div id="nav"></div><select id="theme" aria-label="切换外观"><option value="light">浅色</option><option value="dark">深色</option><option value="auto">跟随系统</option></select></div><small id="tm"></small></div>
+#pulse #monitor51{font-size:inherit;padding:5px 9px;min-height:32px;background:var(--soft);color:var(--muted)}
+#pulse #monitor51.live51{background:var(--sel);color:var(--accent)}
+#pulse #monitor51.risk,#observations51 .risk{color:var(--alert)}
+#cross51,#observations51{border-radius:12px;background:var(--surface);border:1px solid var(--edge);padding:10px 13px;margin-top:10px;font-size:13px}
+#observations51 b{display:block;margin-top:3px;font-size:14px}
+#observations51 details{padding:5px 0 0;border:0;margin:0}
+#observations51 summary{font-size:12px}
+#events51{max-height:210px;overflow:auto}
+#events51 div{padding:4px 0;border-top:1px solid var(--edge)}
+#cross51{border-inline-start:4px solid var(--accent)}
+#cross51.risk{border-inline-start-color:var(--alert)}
+#cross51 b{display:block;font-size:15px}
+#cross51 small{display:block;margin-top:4px;font-size:12px}
+#cross51 .result51{margin-top:4px;font-weight:600}
+#pulseDetail51{margin:9px 0 4px;line-height:1.7;white-space:pre-line;font-size:13px}
+</style><main><div id="shell"><div class="row"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#76eed2"/><path stroke="#093332" stroke-width="3.2" d="M6 21Q11 23 15 15T23 15T30 13M7 27Q13 28 17 21T24 21T30 20" fill="none"/></svg>潮汐 <small> 个人版　/　5.1</small></div><div id="nav"></div><select id="theme" aria-label="切换外观"><option value="light">浅色</option><option value="dark">深色</option><option value="auto">跟随系统</option></select></div><small id="tm"></small></div>
 <div id="bad" role="status"></div><div id="home" class="page">
 <div class="row title"><h1>今日概览</h1><button onclick="refreshAll()">↻　刷新</button></div>
-<div id="pulse"><span id="feedState"></span></div><div id="hero" class="hero"><article>读取云端账本…</article></div>
+<div id="pulse"><span id="feedState"></span><button id="monitor51" onclick="go(5);document.getElementById('pulseDetail51').scrollIntoView({block:'center'})">核对云端监控…</button></div><div id="hero" class="hero"><article>读取云端账本…</article></div>
+<div id="cross51" hidden role="status" aria-live="polite"></div>
+<div id="observations51" hidden><small>今日盘中观察 · 不触发调仓</small><b id="lastEvent51" aria-live="polite"></b><details id="more51" hidden><summary id="count51"></summary><div id="events51"></div></details></div>
 <button id="risk49" hidden onclick="open49(4)"></button>
 <details id="guide49"><summary>查看买卖提醒示例与微信说明</summary>
 <p><b>盘前看计划</b>　“拟买 / 拟卖”按上次收盘估算，开盘时可能变化。</p>
 <p><b>开盘看信号</b>　红色买入、绿色卖出。蓝色等待检查，青色对勾表示已检查无需调仓。黄色感叹号表示数据待核实。标有“补查”时，系统错过了 09:30 至 09:40 的开盘检查，只核对已存计划和可用行情，不补发指令。</p>
 <div style="padding:9px 12px;border-radius:12px;background:#333463;color:white">示例演示 · 非今日信号<div class="item49"><strong class="buy">买入</strong>示例 ETF A<span>1,000 份 × ¥1.200</span></div><div class="item49"><strong class="sell">卖出</strong>示例 ETF B<span>500 份 × ¥2.100</span></div></div>
+<p><b>独立开盘核验</b>　保持网页在前台可按原规则核对开盘，结果单独展示，不写入账本。同日账本信号到达后，以账本为准。若结果有差异，页面会提醒核对。</p>
+<p><b>盘中看观察</b>　09:30 至 09:40 是开盘检查窗口。09:40 起，按原规则观察三只 ETF，午休暂停。盘中风险、入场观察等只作提醒。中国中免按原计划在开盘和盘后核对。</p>
 <p><b>盘后看成交</b>　点“模拟成交”核对股数、价格和费用。页面只记录模拟交易，预测涨跌和均线变化不会自动下单。</p>
-<p><b>微信通知</b>　页面没有发送回执，请在微信内核对。没收到消息时，以当日开盘检查记录判断有无信号。</p>
+<p><b>微信通知</b>　网页核验只在本页显示。微信沿用 GitHub 定时检查，可能延迟。通道受理后仍需在微信核对是否收到。</p>
 <button onclick="go(5);document.getElementById('notify49').scrollIntoView()">查看通知设置 ›</button></details>
 <div id="changes39"></div><div class="row title" id="watchHome"><h2 id="watchHeading">我的自选</h2><button onclick="go(1)">行情 ↗</button></div><small class="risk" id="persist"></small>
 <div id="quick" class="grid"></div>
@@ -388,11 +407,11 @@ details.fold38{margin:12px 0;border:1px solid var(--edge);border-radius:14px;pad
 <div id="sources44"></div>
 <p>精选包含逐篇点评和关键词筛出的重点。标题提示由规则生成。异动比较最近收盘涨跌幅与此前 20 日均值，偏离达两倍标准差，或成交量达此前 20 日均量两倍时显示。未复权，异动不代表由消息引起。</p></details>
 <div id="list44"></div><button id="more44" hidden>更多</button></div>
-<div id="mine" class="page" hidden><h1>我的</h1><div class="twins"><article><b>行情与结算核对</b><div id="dates38"></div><div id="health"></div><p><a href="https://github.com/llf7017/tide-etf-engine/actions" target="_blank" rel="noopener">查看 GitHub 运行与失败日志 ↗</a></p><small>后台定时抽查，可能延迟。行情刷新频率只影响打开的网页。513180 的波段入场缺少同刻 IOPV，只观察。</small></article>
-<article id="notify49"><b>微信通知</b><p>三只 ETF 与中国中免 V13 沿用原微信通道。中免按开盘模拟调仓、收盘复盘及成交等原有分类发送。点击下方链接，登录仓库后将相应分类改为 true 开启或 false 关闭，提交后下次检查生效。</p><a class="link" href="https://github.com/llf7017/tide-etf-engine/edit/main/tide/preferences.json" target="_blank" rel="noopener">设置微信分类 ↗</a><p>盘前简报 · 开盘调仓 · 盘中风险 · 入场与均线 · 接近 20 日高点 · 异常放量 · 日内跌幅 · 收盘复盘 · 成交与周报 · 数据异常</p><small>执行故障另行告警。不会在此页面索取密钥。</small></article></div>
+<div id="mine" class="page" hidden><h1>我的</h1><div class="twins"><article><b>行情与结算核对</b><div id="dates38"></div><div id="pulseDetail51">核对云端监控…</div><div id="health"></div><p><a href="https://github.com/llf7017/tide-etf-engine/actions" target="_blank" rel="noopener">查看 GitHub 运行与失败日志 ↗</a></p><small>盘中每 5 秒读取一次云端状态。若检查超过 20 秒或报价超过 30 秒，页面提示延迟。自选报价频率仅影响当前网页。513180 的波段入场缺少同刻 IOPV，只观察。</small></article>
+<article id="notify49"><b>微信通知</b><p>本页核验不会发送微信。GitHub 微信提醒独立运行，仍按下方分类设置。中免按开盘模拟调仓、收盘复盘及成交等原有分类发送。点击下方链接，登录仓库后将相应分类改为 true 开启或 false 关闭，提交后下次检查生效。</p><a class="link" href="https://github.com/llf7017/tide-etf-engine/edit/main/tide/preferences.json" target="_blank" rel="noopener">设置微信分类 ↗</a><p>盘前简报 · 开盘调仓 · 盘中风险 · 入场与均线 · 接近 20 日高点 · 异常放量 · 日内跌幅 · 收盘复盘 · 成交与周报 · 数据异常</p><small>执行故障另行告警。不会在此页面索取密钥。</small></article></div>
 <article><b>个人持仓计算器</b><p>在独立页面手动录入持仓。数据仅在当前设备计算，可用口令加密保存，不同步到云端。请勿输入券商账号和密码。</p><a class="link" href="./vault.html" rel="noopener" target="_blank">打开本机持仓工具 ↗</a></article>
-<article><b>关于数据</b><p>盘中行情来自腾讯，盘后快照来自新浪、东方财富及 Yahoo Finance。后台以北京时间运行。开盘信号、盘中观察和盘后模拟成交各自记录。网页只读，不连接券商。</p><p><a href="https://github.com/llf7017/tide-etf-engine" target="_blank" rel="noopener">私有策略仓库 ↗</a></p></article></div>
-<footer>潮汐 5.0　/　北京时间　·　V24-B / V13 仅模拟，不自动下单。行情可能延迟。</footer></main>
+<article><b>关于数据</b><p>网页报价来自腾讯，盘后快照来自新浪、东方财富及 Yahoo Finance。后台以北京时间运行。开盘信号、盘中观察和盘后模拟成交各自记录。网页只读，不连接券商。</p><p><a href="https://github.com/llf7017/tide-etf-engine" target="_blank" rel="noopener">私有策略仓库 ↗</a></p></article></div>
+<footer>潮汐 5.1　/　北京时间　·　V24-B / V13 仅模拟，不自动下单。行情可能延迟。</footer></main>
 <script>
 const $=id=>document.getElementById(id),fmt=(v,d=2)=>v==null?'—':v.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d}),color=q=>q.pct>0?'red':q.pct<0?'green':'',pct=q=>q.pct==null?'—':(q.pct>0?'+':'')+fmt(q.pct)+'%',price=(q,d=3)=>fmt(q.price,d)
 let all={},snap,selected=0,period=0,count=56,hover=null,initialized=false
@@ -909,6 +928,7 @@ function tick50(){
 
 function render(s){
  try{setup(s)}catch(err){console.warn('图表刷新异常',err);$('info').textContent='图表暂不可用'}
+ window.dispatchEvent(new Event('tide-fresh-quote'))
  tick50()
  tiles(s);quick(s);statusBar()
  $('tm').textContent=s.status+'时段 · 北京时间 '+s.time.slice(5)
@@ -953,7 +973,7 @@ async function update(){
  if(busy||document.hidden)return
  clearTimeout(timer);busy=true;const t=Date.now()
  try{
- const ask=[...new Set([...stocks().map(x=>x.k),...codes.slice(3).map(x=>x.replace('rt_',''))])]
+ const ask=[...new Set([...targets40,...stocks().map(x=>x.k),...codes.slice(3).map(x=>x.replace('rt_',''))])]
  const packets=await Promise.all(Array.from({length:Math.ceil(ask.length/40)},(_,j)=>{
  let batch=ask.slice(j*40,j*40+40)
  return feed('https://qt.gtimg.cn/q='+batch.join(',')+'&_='+t,batch)
@@ -1180,7 +1200,7 @@ document.addEventListener('visibilitychange',()=>{if(active===4&&!document.hidde
 function enter(){go(Math.max(0,pages.indexOf(location.hash.slice(1))),false)}
 window.addEventListener('popstate',enter)
 function openK(i){selected=i;period=0;count=56;hover=null;go(1)}
-function refreshAll(){sync42();histories();$('reloadPaper').click();bars()}
+function refreshAll(){window.dispatchEvent(new Event("tide-recheck"));sync42();histories();$('reloadPaper').click();bars()}
 const later=(i,d,p,n)=>{let a=(lab.history[i]||[]).filter(r=>r[0]>d);return a.length<n?'待满 '+n+' 日':pc((a[n-1][4]/p-1)*100)}
 function actions(i,d){
  let k=tickers[i],list=[],held=0
@@ -1362,10 +1382,10 @@ function paintBrief(a,msg){
  const last=a.days.at(-1),prev=a.days.at(-2)?.[5]??a.initial
  const change=last?last[5]-prev:null
  const z=notice49(a,clock(),msg),esc=txt
- const html='<section class="notice49 '+z.state+'"><div role="status"><div class="top49"><span>模拟账户　·　今日提醒</span><span>'+esc(z.stamp)+'</span></div>'+
+ const html='<section class="notice49 '+z.state+'"><div role="status"><div class="top49"><span>模拟账本　·　开盘与成交</span><span>'+esc(z.stamp)+'</span></div>'+
  '<h2><i aria-hidden="true">'+({wait:'◷',review:'↻',warn:'!',trade:'↕',clear:'✓'})[z.state]+'</i>'+esc(z.title)+'</h2><div class="desc49">'+esc(z.note)+'</div>'+
  z.rows.map(([label,name,value,tone])=>'<div class="item49"><strong class="'+tone+'">'+esc(label)+'</strong><b>'+esc(name)+'</b><span>'+esc(value)+'</span></div>').join('')+'</div>'+
- '<div class="foot49"><span>云端同步 '+esc(z.sync)+'</span><button onclick="'+(z.link===5?'go(5)':'open49('+z.link+')')+'">'+z.cta+' ›</button></div></section>'+
+ '<div class="foot49"><span>账本同步 '+esc(z.sync)+'</span><button onclick="'+(z.link===5?'go(5)':'open49('+z.link+')')+'">'+z.cta+' ›</button></div></section>'+
  '<div class="links49"><button onclick="open49(0)">开盘信号</button><button onclick="open49(2)">模拟成交</button><button id="pnl50" onclick="open49(1)">'+(last?esc(last[0].slice(5))+' 盈亏 '+(change>0?'+':'')+fmt(change):'查看持仓')+' ›</button></div>'
  if($('hero').dataset.last49!==html){
   $('hero').innerHTML=html;$('hero').dataset.last49=html
@@ -2044,7 +2064,7 @@ function dashboard(a){
  plans46();compare38();ledger39(a)
 
 
- $('health').innerHTML=line('看板同步',a.sync)+line('最近云端监控',a.checked)+'<div id="quoteTime50"></div>'+line('模拟结算',a.ledger)+line('开盘检查',check)+line('模拟期间',a.start+' 至 '+a.end)+line('版本','5.0 个人版 · V24-B / V13')+hint('截至最近成功同步。若行情领先账本，可能仍在等待盘后结算。')
+ $('health').innerHTML=line('看板同步',a.sync)+line('账本内最近检查',a.checked)+'<div id="quoteTime50"></div>'+line('模拟结算',a.ledger)+line('开盘检查',check)+line('模拟期间',a.start+' 至 '+a.end)+line('版本','5.1 个人版 · V24-B / V13')+hint('截至最近成功同步。若行情领先账本，可能仍在等待盘后结算。')
  quick(snap);statusBar();heat();portfolio();audit();if(active===1)draw();if(snap)tiles(snap)
 }
 function portfolio(){
@@ -2352,8 +2372,8 @@ function statusBar(){
  $('auctionStatus').textContent=status?status+'。买卖同价仅供参考，非实际成交。':'' 
  const marked=qs.map(q=>quote50(q,clock())).filter(Boolean)
  const info=status||(snap.status==='午休'&&marked.length&&!failures&&navigator.onLine?'午间快照 '+marked.length+'/'+qs.length+' · 下午开盘后更新':!qs.length?'自选为空':unavailable?'暂无报价':!any?'暂无有效报价':qs.every(q=>q.archived)?'历史收盘 · 非实时':live?'90 秒内报价 '+fresh+'/'+qs.length:snap.status==='午休'?'午休 · 请核对报价时间':'盘外 · 仅供回看')
- $('feedState').textContent=info
- $('feedState').className=unavailable||live&&fresh<3?'risk':'muted'
+ $('feedState').textContent='自选 · '+info
+ $('feedState').className=unavailable||live&&fresh<qs.length?'risk':'muted'
 
 }
 function full(on){
@@ -2533,7 +2553,8 @@ async function refresh(){
  const b=el('reloadPaper');if(b.disabled)return;b.disabled=true
  const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),12000)
  try{
- const r=await fetch('./report.json?t='+Math.floor(Date.now()/60000),{cache:'no-store',signal:ac.signal})
+ const hm=clock().slice(11,16)
+ const r=await fetch('./report.json?t='+Math.floor(Date.now()/(hm>='09:30'&&hm<'09:41'?10000:60000)),{cache:'no-store',signal:ac.signal})
  if(!r.ok)throw Error()
  const x=await r.json()
  if(x.version!==1||x.model!=='V24-B'||x.initial!==500000||!Array.isArray(x.signals)||!Array.isArray(x.days)||!Array.isArray(x.orders)||x.units.length!==3||a&&x.sync<a.sync)throw Error()
@@ -2549,8 +2570,561 @@ el('reloadPaper').onclick=()=>{update();refresh()}
 setInterval(()=>{if(!document.hidden)tick50()},5000)
 window.addEventListener('online',()=>{update();refresh()})
 document.addEventListener('visibilitychange',tick50)
-refresh();setInterval(()=>{if(!document.hidden)refresh()},60000)
+refresh()
+let lastReport51=Date.now()
+setInterval(()=>{
+ if(document.hidden)return
+ const hm=clock().slice(11,16)
+ if(hm>='09:30'&&hm<'09:41'||Date.now()-lastReport51>=60000){lastReport51=Date.now();refresh()}
+},10000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
+})()
+</script>
+<script>
+// Local calculations use market data already fetched by this tab. No persistence to the ledger.
+const localPulse51=(()=>{
+ const {scan,prepare}=(()=>{
+ // Mirrors monitor.run('watch') only. The caller owns the exchange calendar,
+// market session / freshness checks, delivery preferences and persistent state.
+const names = {sz159205: '创业板ETF', sh589850: '科创50ETF', sh513180: '恒生科技ETF'}
+const keys = Object.keys(names)
+const oneDay = 86400000
+const positive = n => Number.isFinite(n) && n > 0
+
+function midnight(day) {
+  if (typeof day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return NaN
+  const t = Date.parse(day + 'T00:00:00Z')
+  return Number.isFinite(t) && new Date(t).toISOString().slice(0, 10) === day ? t : NaN
+}
+
+function week(day) {
+  const t = midnight(day)
+  const start = t - (new Date(t).getUTCDay() + 6) % 7 * oneDay
+  const iso = n => new Date(n).toISOString().slice(0, 10)
+  return iso(start) + '/' + iso(start + 6 * oneDay)
+}
+
+// Re-centering around the first approximation keeps a flat price equal to
+// its moving average, including prices such as 1.162 that aren't exact doubles.
+function mean(values) {
+  const rough = values.reduce((a, b) => a + b, 0) / values.length
+  return rough + values.reduce((s, x) => s + (x - rough), 0) / values.length
+}
+
+function cross(rows, day, period) {
+  const completed = new Map()
+  const current = period(day)
+  for (const row of rows) {
+    const t = period(row[0])
+    if (t < current) completed.set(t, row[4])
+  }
+  const c = [...completed.values()].slice(-6)
+  if (c.length < 6) return null
+  const old = mean(c.slice(0, 5)), recent = mean(c.slice(1))
+  return {current, down: c[4] >= old && c[5] < recent, above: c[5] > recent, rising: recent > old}
+}
+
+function prepare(market, day) {
+  const factors = {}
+  const t = midnight(day)
+  if (!Number.isFinite(t)) throw new RangeError('交易日格式异常')
+  for (const k of keys) {
+    if (!Array.isArray(market?.[k])) continue
+    const rows = market[k].filter(row => row?.[0] < day).slice(-220)
+    if (rows.length < 128 || rows.some((row, i) =>
+      !Array.isArray(row) || !Number.isFinite(midnight(row[0])) ||
+      (i > 0 && row[0] <= rows[i - 1][0]) || !positive(row[4]))) continue
+    const asof = rows.at(-1)[0]
+    if (t - midnight(asof) > 14 * oneDay) continue
+    const w = cross(rows, day, week), mo = cross(rows, day, d => d.slice(0, 7))
+    if (!w || !mo) continue
+    const c = rows.slice(-20).map(r => r[4])
+    const volumes = rows.slice(-20).map(r => r[5])
+    if (!volumes.every(v => Number.isFinite(v) && v >= 0) || !positive(mean(volumes))) continue
+    factors[k] = {
+      asof, w, mo, c, base: c[19], old: mean(c), old5: mean(c.slice(-5)),
+      high: Math.max(...c), volume: mean(volumes)
+    }
+  }
+  return {day, factors}
+}
+
+function scan(prepared, day, quotes, seen = []) {
+  const valid = [], events = [], next = [...seen]
+  const known = new Set(seen)
+  function remember(key) {
+    known.add(key)
+    next.push(key)
+  }
+  if (prepared?.day === day) for (const k of keys) {
+    const z = prepared.factors?.[k], q = quotes?.[k]
+    if (!z || !q || !positive(q.close) || !positive(q.base) || !positive(q.volume) ||
+        !/^(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d$/.test(q.stamp) ||
+        Math.abs(z.base - q.base) > 0.00051) continue
+    valid.push(k)
+    const code = k.slice(2), tag = day + k, price = q.close, at = day + ' ' + q.stamp
+    const x = [...z.c.slice(1), price]
+    const f = mean(x.slice(-5)), m = mean(x), ratio = q.volume / z.volume
+    const sd = Math.sqrt(mean(x.map(p => (p - m) ** 2)))
+    const risk = z.base >= z.old && price < m - 1e-9
+    const entry = z.mo.above && z.w.above && z.w.rising && m > z.old + 1e-9 &&
+      z.base <= z.old5 + 1e-9 && Math.max(f, m) < price && price < m + 2 * sd
+    const recover = z.base <= z.old && price > m + 1e-9 && m > z.old + 1e-9
+    let period = false
+    for (const [signal, unit] of [[z.w, '周'], [z.mo, '月']]) {
+      const id = k + signal.current + unit
+      if (signal.down && (!known.has(id) || known.has(tag + 'period'))) {
+        period = true
+        if (!known.has(id)) {
+          remember(id)
+          remember(tag + 'period')
+        }
+      }
+    }
+    function note(kind, text) {
+      const key = tag + (kind === 'risk' ? 'watchrisk' : kind)
+      if (known.has(key)) return
+      remember(key)
+      const message = names[k] + ' ' + code + ' ' + q.stamp + ' ' + price.toFixed(3) +
+        ' · ' + text + ' · MA5 ' + f.toFixed(4) + '，MA20 ' + m.toFixed(4) + '。仅观察。'
+      events.push({key, code, at, kind, price, message})
+    }
+    if (risk || period) {
+      note('risk', [risk && '跌破20日线', period && '周月趋势转弱'].filter(Boolean).join('，'))
+    } else if (entry) note('entry', '入场观察，待收盘确认')
+    else if (recover) note('recover', '收复上行20日线')
+    else if (known.has(tag + 'watchrisk')) note('clear', '盘中风险暂缓，待收盘确认')
+    if (!risk && !period && 0.99 * z.high <= price && price < z.high) note('near', '接近前20日最高收盘')
+    if (price <= 0.97 * q.base) note('fall', '较昨收下跌至少3%')
+    if (ratio >= 1.8) note('vol', '累计量达到前20日均量的' + ratio.toFixed(2) + '倍')
+  }
+  return {coverage: valid.length, valid, events, seen: next}
+}
+
+ return {scan,prepare}
+ })()
+ const {opening}=(()=>{
+ // The opening check reads yesterday's published plan. It never selects weights,
+// books fills, or converts a late review into a new trading signal.
+const funds = ['sz159205', 'sh589850', 'sh513180']
+const indices = ['sz399006', 'sh000688', 'hkHSTECH']
+const stock = 'sh601888'
+const positive = x => Number.isFinite(x) && x > 0
+const lot = x => Number.isSafeInteger(x) && x >= 0 && x % 100 === 0
+const triple = (v, valid) => Array.isArray(v) && v.length === 3 && v.every(valid)
+const dot = (a,b) => a.reduce((s,x,i) => s + x*b[i], 0)
+const validDate = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) &&
+  Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10) === d
+const seconds = t => /^09:3\d:[0-5]\d$/.test(t) ? +t.slice(3,5)*60 + +t.slice(6) : NaN
+
+// Match CPython's binary-float round(value, places) at exact decimal ties.
+// toFixed already rounds non-ties correctly. Only a midpoint with denominator
+// 2^(places+1) can be represented exactly by a binary float.
+function rounded(x, places) {
+  const scaled = x * 2**(places+1)
+  if (Number.isInteger(scaled) && Math.abs(scaled % 2) === 1) {
+    const half = Math.floor(x * 10**places)
+    return (half + Math.abs(half % 2)) / 10**places
+  }
+  return +x.toFixed(places)
+}
+
+function quote(q, base, tolerance, time, day) {
+  if (!q || !positive(q.base) || !positive(q.open) || !positive(q.close) ||
+      !positive(q.volume) || !positive(base) || Math.abs(q.base-base)>tolerance ||
+      (q.day != null && q.day!==day) || (q.date != null && q.date!==day)) return false
+  const age = time - seconds(q.stamp)
+  return age >= -5 && age <= 90 &&
+    (q.low == null || (positive(q.low) && q.low <= Math.min(q.open,q.close))) &&
+    (q.high == null || (positive(q.high) && q.high >= Math.max(q.open,q.close)))
+}
+
+function validLedger(report, day) {
+  const {lab,cdf,cash,units,signals,days,ledger} = report
+  if (report.model!=='V24-B' || cdf?.model!=='V13' ||
+      !validDate(report.start) || !validDate(report.end) || day<report.start || day>report.end ||
+      lab?.next!==day || !validDate(lab.asof) || lab.asof>=day ||
+      Date.parse(day)-Date.parse(lab.asof)>4*86400000 ||
+      typeof ledger!=='string' || ledger.slice(0,10)!==lab.asof ||
+      cdf.asof!==lab.asof || cdf.missing===day ||
+      !Array.isArray(signals) || signals.some(e => !validDate(e.at?.slice(0,10)) || e.at.slice(0,10)>=day)) return false
+  const row = days.at(-1)
+  if (!Array.isArray(row) || row[0]!==lab.asof || row[1]!==cash || !Number.isFinite(cash) || cash<0 ||
+      !triple(units,lot) || units.some((n,i)=>n!==row[i+2]) || !lot(cdf.shares) || row[8]!==cdf.shares ||
+      !triple(lab.prev,positive) || !positive(cdf.close) || !positive(row[5]) ||
+      Math.abs(cash+dot(units,lab.prev)+cdf.shares*cdf.close-row[5])>.05) return false
+  const w=lab.goal
+  if (w!==null && (!triple(w,x=>Number.isFinite(x)&&x>=0) || w[0]+w[1]+w[2]>1.0000001)) return false
+  if (day<'2026-12-17' && cdf.plan===null) return true
+  const {action,ratio}=cdf.plan
+  if (!Number.isFinite(ratio) || ratio<0 || ratio>1) return false
+  if (action==='wait' || action==='hold') return ratio===0 && (action==='hold')===(cdf.shares>0)
+  return (action==='buy' && cdf.shares===0 || action==='sell' && cdf.shares>0) && ratio>0
+}
+
+// paper.calc uses unrounded fees and gives sales priority for affordability.
+function fundChanges(cash,pos,prices,w) {
+  if (w===null) return []
+  const equity = cash+dot(pos,prices)
+  const trades = w.map((weight,i)=>{
+    if (pos[i]>0 && weight>0 && Math.abs(pos[i]*prices[i]/equity-weight)<.05-1e-9) return 0
+    return Math.floor(weight*equity/prices[i]/100)*100-pos[i]
+  })
+  for (const i of [0,1,2].sort((a,b)=>trades[a]-trades[b])) {
+    let n=trades[i]
+    if (!n) continue
+    const px=prices[i]+(n > 0 ? .001 : -.001)
+    // Skip lots that could not fit even before fees, then check exact costs.
+    if (n>0) n=Math.min(n,100*(Math.max(0,Math.floor(cash/(px*100*1.0003)))+1))
+    while (n>0 && px*n+Math.max(5,px*n*.0003)>cash-.01) n-=100
+    if (n) cash-=n*px+Math.max(5,Math.abs(n*px)*.0003)
+    trades[i]=n
+  }
+  return trades.flatMap((n,i)=>n ? [[funds[i].slice(2),n,prices[i],w[i]]] : [])
+}
+
+function stockChange(report, prices, changes, q) {
+  const {shares,plan}=report.cdf
+  let cash=report.cash
+  for (const [,n,p] of changes.slice().sort((a,b)=>a[1]-b[1])) {
+    const amount=n*rounded(p+(n > 0 ? .001 : -.001),3)
+    cash=rounded(cash-amount-rounded(Math.max(5,Math.abs(amount)*.0003),2),2)
+  }
+  const px=q.open, equity=report.cash+dot(prices,report.units)+shares*px
+  let n=0
+  if (plan.action==='buy' && !shares && px/q.base-1<.099) {
+    n=Math.floor(Math.min(cash,equity*Math.min(.55,plan.ratio))/(100*px*1.001))*100
+    while (n>0 && n*px+rounded(Math.max(5,n*px*.001),2)>cash) n-=100
+  }
+  if (plan.action==='sell' && shares && px/q.base-1>-.099)
+    n=-Math.min(shares,100*Math.ceil(shares*plan.ratio/100))
+  if (n) changes.push(['601888',n,px,(shares+n)*px/equity])
+}
+
+function message([code,n,price,weight]) {
+  const stockTrade=code==='601888', decimals=stockTrade?2:3
+  const qty=Math.abs(n)+(stockTrade?'股':'份')
+  const label=stockTrade?'V13 中免 601888':'V24-B '+code
+  return label+' 模拟'+(n>0?'买入':'卖出')+' '+qty+'，开盘参考 '+rounded(price,decimals).toFixed(decimals)+
+    (stockTrade?'，预计仓位 ':'，目标 ')+rounded(weight*100,1).toFixed(1)+'%'
+}
+
+// Calendar and source-day checks also run in the caller. Never synthesize a
+// partial result when an actionable stock quote is missing. Retry in-window.
+function opening(report,day,now,quotes,previous) {
+  try {
+    if (!validDate(day) || day<'2026-12-16' || day>'2027-03-15' ||
+        [0,6].includes(new Date(day).getUTCDay()) || typeof now!=='string' ||
+        now.slice(0,11)!==day+' ' || !triple(previous,positive)) return null
+    const time=seconds(now.slice(11))
+    if (!Number.isFinite(time) || !validLedger(report,day)) return null
+    const {lab,cdf}=report
+    if (!funds.every((k,i)=>quote(quotes[k],lab.prev[i],.00051,time,day) && quotes[k].open>.001) ||
+        !indices.every((k,i)=>quote(quotes[k],previous[i],.03,time,day))) return null
+    const prices=funds.map(k=>quotes[k].open)
+    const changes=fundChanges(report.cash,report.units,prices,lab.goal)
+    if (day>='2026-12-17' && ['buy','sell'].includes(cdf.plan.action)) {
+      const q=quotes[stock]
+      if (!quote(q,cdf.close,.0051,time,day) || q.open>=1e6) return null
+      stockChange(report,prices,changes,q)
+    }
+    if (!changes.every(([,n,p,w])=>lot(Math.abs(n)) && positive(p) && Number.isFinite(w) && w>=0 && w<=1.0000001)) return null
+    return {at:now,asof:lab.asof,changes,messages:changes.map(message)}
+  } catch {
+    return null
+  }
+}
+
+ return {opening}
+ })()
+ const closed=['2027-01-01','2027-02-08','2027-02-09','2027-02-10','2027-02-11']
+ const trade=d=>![0,6].includes(new Date(d).getUTCDay())&&!closed.includes(d)
+ const expected=d=>{let t=Date.parse(d);do{t-=86400000}while(!trade(new Date(t).toISOString().slice(0,10)));return new Date(t).toISOString().slice(0,10)}
+ let date='',state,prep,latest={},cached=[]
+ const quote=(q,now,first)=>{
+  if(!q||q.archived||q.indicative||q.stale||!q.stamp||q.stamp<first||q.stamp>now||q.stamp.slice(0,10)!==date)return
+  const age=Date.parse(now.replace(' ','T')+'Z')-Date.parse(q.stamp.replace(' ','T')+'Z')
+  if(!(age>=0&&age<=30000&&q.vol>0&&q.low>0&&q.open>0&&q.base>0&&q.high>=Math.max(q.price,q.open)&&q.low<=Math.min(q.price,q.open)))return
+  if(q.stamp<(latest[q.code]||''))return
+  latest[q.code]=q.stamp
+  return {open:q.open,close:q.price,volume:q.vol,high:q.high,low:q.low,base:q.base,stamp:q.stamp.slice(11),day:date}
+ }
+ const run=now=>{
+  const d=now.slice(0,10),hm=now.slice(11,16)
+  if(date!==d){
+   state={day:d,events:[],seen:[],opening:null};date=d;prep=null;latest={};cached=[]
+  }
+  state.coverage=0;state.at=null;state.step=null
+  const opens=hm>='09:30'&&hm<'09:40'
+  if(!trade(d)||d<'2026-12-16'||d>'2027-03-15'||hm<'09:30'||hm>='15:00'||hm>='11:30'&&hm<'13:00'||!snap||failures||!navigator.onLine||document.hidden)return state
+  if(opens&&d==='2026-12-25')return state
+  const mark=d+' '+(opens?'09:30:00':hm>='13:00'?'13:00:00':'09:40:00')
+  const keys=targets40.slice(0,3),qs={},prev=expected(d)
+  const inputs=keys.map(k=>db[k]).concat([lab?.history])
+  if(!prep||inputs.some((r,i)=>cached[i]!==r)){
+   const raw={}
+   keys.forEach((k,i)=>{
+    const rows=db[k]||[],tail=lab?.history?.[i]
+    raw[k]=tail?.at(-1)?.[0]===prev&&tail.length>=20&&rows.some(b=>b[0]===tail[0][0]&&b[4]===tail[0][4]) ?
+      rows.filter(r=>r[0]<tail[0][0]).concat(tail) :rows
+   })
+   cached=inputs;prep=prepare(raw,d)
+   for(const k of keys)if(prep.factors[k]?.asof!==prev)delete prep.factors[k]
+  }
+  for(const q of snap.quotes.slice(0,opens?6:3)){
+   const k=q.code.replace('rt_',''),v=quote(q,now,mark)
+   if(v&&!customMarks[k])qs[k]=v
+  }
+  if(opens) {
+   if(!state.opening&&report?.lab?.asof===prev) {
+    const c=quote(customQuote(slot('sh601888')),now,mark)
+    if(c&&!customMarks.sh601888)qs.sh601888=c
+    const ref=codes.slice(3,6).map(k=>db[k.replace('rt_','')]?.find(b=>b[0]===prev)?.[4])
+    state.opening=opening(report,d,now,qs,ref)
+   }
+   state.step=state.opening?'已核验':'待齐价'
+  }else{
+   const result=scan(prep,d,qs,state.seen)
+   state.seen=result.seen;state.coverage=result.coverage
+   const fresh=result.events.filter(e=>!['near','vol'].includes(e.kind))
+   if(fresh.length)state.events=[...fresh,...state.events].slice(0,22)
+   state.step=result.coverage+'/3'
+   state.at=result.valid.map(k=>qs[k].stamp).sort()[0]||''
+  }
+  return state
+ }
+ return now=>{
+  try{return run(now)}
+  catch{return {day:now.slice(0,10),events:[],coverage:0,step:'待核对'}}
+ }
+})()
+
+const cloudLive51=false
+// Read-only monitor. The trading plan, order book and stock quote loop are independent.
+;(()=>{
+const endpoint='https://dlylwjxlpfuvlivpemns.supabase.co/functions/v1/tide-pulse'
+const assets={'159205':'创业板 ETF','589850':'科创 50 ETF','513180':'恒生科技 ETF'}
+const kinds={risk:'趋势风险',entry:'入场观察，待收盘确认',recover:'收复上行 20 日线',fall:'跌幅达到 3%',near:'接近 20 日高点',vol:'异常放量',clear:'风险缓和'}
+const channels={off:'未连接',ready:'已配置',failed:'发送失败',accepted:'已受理，送达待核对'}
+const closedDays=['2027-01-01','2027-02-08','2027-02-09','2027-02-10','2027-02-11']
+const elem=id=>document.getElementById(id)
+function session(t){
+ const d=t.slice(0,10),hm=t.slice(11,16)
+ if(d<'2026-12-16'||d>'2027-03-15')return '本期模拟时段外'
+ if([0,6].includes(new Date(d).getUTCDay())||closedDays.includes(d))return '休市'
+ return hm<'09:30'?'盘前':hm<'09:40'?'开盘检查':hm<'11:30'?'上午':hm<'13:00'?'午休':hm<'15:00'?'下午':'盘后'
+}
+const isWatch=s=>s==='上午'||s==='下午'
+const ms=t=>Date.parse(t.replace(' ','T')+'+08:00')
+function validAt(t,now){
+ return typeof t==='string'&&/^\d{4}-\d{2}-\d{2} (?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d$/.test(t)&&t.slice(0,10)===now.slice(0,10)&&t<=now
+}
+const openingNames={...assets,'601888':'中国中免'}
+function validChanges(rows){
+ if(!Array.isArray(rows)||rows.length>4)return false
+ const seen=new Set()
+ let etfWeight=0
+ for(const row of rows){
+  if(!Array.isArray(row)||row.length!==4)return false
+  const [k,n,price,w]=row
+  if(typeof k!=='string'||!Object.hasOwn(openingNames,k)||seen.has(k))return false
+  seen.add(k)
+  const stock=k==='601888',places=stock?2:3
+  if(!Number.isSafeInteger(n)||n===0||n%100!==0)return false
+  if(!Number.isFinite(price)||price<=0||price>=1e7||+price.toFixed(places)!==price||Math.abs(n)*price*10**places>Number.MAX_SAFE_INTEGER)return false
+  if(!Number.isFinite(w)||w<0||w>1.0000001||n>0&&w===0)return false
+  if(!stock)etfWeight+=w
+ }
+ return etfWeight<=1.0000001
+}
+function validOpening(o,now,checked){
+ if(!o||!validAt(o.at,now)||session(o.at)!=='开盘检查'||!validAt(checked,now)||o.at>checked)return false
+ const day=now.slice(0,10)
+ if(day==='2026-12-25')return false
+ for(let n=1;n<=4;n++){
+  const prev=new Date(Date.parse(day)-n*86400000),d=prev.toISOString().slice(0,10)
+  if([0,6].includes(prev.getUTCDay())||closedDays.includes(d))continue
+  return o.asof===d&&validChanges(o.changes)
+ }
+ return false
+}
+function sameChanges(a,b){
+ if(!validChanges(b)||a.length!==b.length)return false
+ return a.every(([k,n,price,w])=>b.some(([code,qty,px,weight])=>k===code&&n===qty&&price===px&&Math.abs(w-weight)<=1e-7))
+}
+function openingCard(p,now,book,problem){
+ if(!p||p.day!==now.slice(0,10)||p.opening==null)return null
+ const issue=title=>({title,warning:true,items:[],note:'以模拟账本为准，请核对当日开盘记录。'})
+ const o=p.opening
+ if(!validOpening(o,now,p.checked))return issue('独立开盘核验 · 数据异常')
+ const signals=Array.isArray(book?.signals)?book.signals.filter(s=>typeof s?.at==='string'&&s.at.slice(0,10)===p.day):[]
+ if(signals.length){
+  const s=signals[0]
+  const agree=signals.length===1&&validAt(s.at,now)&&session(s.at)==='开盘检查'&&sameChanges(o.changes,s.changes)
+  return agree?null:issue('独立开盘核验与账本信号不一致')
+ }
+ const fills=Array.isArray(book?.orders)?book.orders.filter(v=>Array.isArray(v)&&v[0]===p.day):[]
+ if(fills.length||book?.lab?.asof===p.day){
+  // Fills include slippage; compare signed quantities only, never display twice.
+  const agree=fills.length===o.changes.length&&o.changes.every(([k,n])=>fills.some(r=>r[1]===k&&r[2]===n))
+  return agree?null:issue('独立开盘核验与模拟成交不一致')
+ }
+ if(book?.lab?.next===p.day&&book.lab.asof!==o.asof)return issue('独立开盘核验与账本日期不一致')
+ const title='独立开盘核验 · '+(o.changes.length?'模拟调整 '+o.changes.length+' 项':'无需调仓')
+ const items=o.changes.map(([k,n,px])=>{
+  const stock=k==='601888'
+  const text=(n>0?'模拟买入':'模拟卖出')+'　'+openingNames[k]+' '+k+'　'+Math.abs(n).toLocaleString('zh-CN')+(stock?' 股':' 份')+' · 开盘参考 ¥'+px.toFixed(stock?2:3)
+  return {text,tone:n>0?'red':'green'}
+ })
+ return {title,items,note:o.at.slice(5)+' 核验 '+o.asof.slice(5)+' 计划 · 仅供核对，不写入账本'+(problem?'（上次记录）':'')}
+}
+let cardKey=''
+function paintOpening(card){
+ const key=JSON.stringify(card)
+ if(cardKey===key)return
+ cardKey=key
+ const box=elem('cross51')
+ box.hidden=!card
+ box.replaceChildren()
+ if(!card)return
+ box.className=card.warning?'risk':''
+ const line=(tag,text,style='')=>{const row=document.createElement(tag);row.className=style;row.textContent=text;box.append(row)}
+ line('b',card.title)
+ for(const item of card.items)line('div',item.text,'result51 '+item.tone)
+ line('small',card.note)
+}
+function readPulse(x,now){
+ if(!x||x.day!==now.slice(0,10)||!['ok','partial','stale','error','idle'].includes(x.status)||!Array.isArray(x.events))return null
+ const events=x.events.filter(e=>e&&typeof e.code==='string'&&Object.hasOwn(assets,e.code)&&typeof e.kind==='string'&&Object.hasOwn(kinds,e.kind)&&validAt(e.at,now)&&isWatch(session(e.at))&&Number.isFinite(e.price)&&e.price>0&&e.price<1e7).sort((a,b)=>b.at.localeCompare(a.at))
+ const count=x.total===3&&Number.isInteger(x.coverage)&&x.coverage>=0&&x.coverage<=3?x.coverage:null
+ const channel=typeof x.notify==='string'&&Object.hasOwn(channels,x.notify)?x.notify:''
+ return {day:x.day,status:x.status,count,events,channel,opening:x.opening??null,checked:validAt(x.checked,now)?x.checked:'',quote:validAt(x.quoteAt,now)?x.quoteAt:''}
+}
+function monitorState(now,p,problem){
+ const phase=session(now)
+ if(phase==='开盘检查'){
+  if(now.slice(0,10)==='2026-12-25')return {text:'今日无联合开盘 · 09:40 起观察',tone:''}
+  if(problem)return {text:'开盘检查 · '+problem,tone:'risk'}
+  if(p?.opening&&!validOpening(p.opening,now,p.checked))return {text:'独立开盘核验 · 数据异常',tone:'risk'}
+  if(!p?.opening&&(!p?.checked||session(p.checked)!==phase||ms(now)-ms(p.checked)>20000))return {text:'开盘检查 · 暂未收到核验记录',tone:'risk'}
+  return {text:'开盘检查时段 · 09:40 起观察'+(p?.channel==='off'?' · 即时微信未连接':''),tone:''}
+ }
+ if(!isWatch(phase))return {text:'云端观察 · '+phase,tone:''}
+ const warn=text=>({text:'云端观察 · '+text,tone:'risk'})
+ if(problem)return warn(problem)
+ if(!p||p.day!==now.slice(0,10))return warn('待确认')
+ if(p.status==='error')return warn('检查异常')
+ if(p.status==='idle')return warn('尚未开始')
+ if(!p.checked||session(p.checked)!==phase)return warn('等待本时段检查')
+ if(ms(now)-ms(p.checked)>20000)return warn('检查延迟 '+p.checked.slice(11))
+ if(p.count!==3||p.status==='partial')return warn('核验不全'+(p.count==null?'':' '+p.count+'/3'))
+ if(p.status!=='ok'||!p.quote||session(p.quote)!==phase||ms(now)-ms(p.quote)>30000)return warn('行情待核实')
+ if(p.channel==='failed')return warn('通知失败')
+ if(!p.channel)return warn('通知状态未知')
+ return {text:'云端已查 3/3 · '+p.checked.slice(11)+(p.channel==='off'?' · 即时微信未连接':''),tone:p.channel==='off'?'':'live51'}
+}
+const eventString=e=>e.at.slice(11)+'　'+assets[e.code]+'　'+kinds[e.kind]+' · ¥'+e.price.toFixed(3)
+let last=null,problem='',pending=null,when=0,slot='',eventsKey=''
+function paintPulse(now){
+ const p=last?.day===now.slice(0,10)?last:null,view=monitorState(now,p,problem)
+ const local=typeof localPulse51==='function'?localPulse51(now):null
+ const enabled=typeof cloudLive51==='undefined'||cloudLive51
+ const phase=session(now)
+ let desc=''
+ if(local&&isWatch(phase)){
+  desc='本页核验 '+local.coverage+'/3'+(local.at?' · '+local.at:'')
+  if(!navigator.onLine)desc='本页断网，暂停核验'
+  if(!enabled){
+   view.text=desc+' · 后台仅定时'
+   view.tone=local.coverage===3?'live51':'risk'
+  }
+ }else if(local&&phase==='开盘检查'&&now.slice(0,10)!=='2026-12-25'){
+  desc='本页开盘'+(local.opening?'已核验 '+local.opening.at.slice(11):'核验中')
+  if(!enabled){view.text=desc+' · 后台仅定时';view.tone=''}
+ }else if(!enabled){view.text=phase+' · 后台仅定时';view.tone=''}
+ const button=elem('monitor51'),detail=elem('pulseDetail51')
+ if(button.textContent!==view.text+' ›')button.textContent=view.text+' ›'
+ button.className=view.tone
+ const d=[view.text]
+ if(desc&&enabled)d.push(desc)
+ if(!enabled)d.push('本页可见时按新报价核验。切到后台或关闭后，仅保留原 GitHub 定时检查和微信提醒。')
+ if(p){
+  d.push('三只 ETF · 检查 '+(p.checked.slice(11)||'待核实')+' · 行情 '+(p.quote.slice(11)||'待核实'))
+  d.push('即时微信'+(channels[p.channel]||'状态未知')+(problem?'（上次记录）':'')+' · 原 GitHub 微信通道独立运行')
+ }
+ if(problem&&!isWatch(session(now)))d.push('云端状态 · '+problem)
+ const description=d.join('\n')
+ if(detail.textContent!==description)detail.textContent=description
+ detail.className=view.tone==='risk'?'risk':''
+ const onPage=local?.opening&&!p?.opening
+ const result=onPage?{day:local.day,opening:local.opening,checked:now}:p
+ const card=openingCard(result,now,typeof report==='undefined'?null:report,onPage?'':problem)
+ if(card&&onPage)card.note='本页 · '+card.note
+ if(card&&local?.opening&&p?.opening&&validOpening(p.opening,now,p.checked)&&!sameChanges(local.opening.changes,p.opening.changes)){
+  card.title='本页和云端开盘核验不一致';card.warning=true;card.items=[];card.note='请核对模拟账本。'
+ }
+ paintOpening(card)
+ const unique=new Map()
+ for(const e of [...(p?.events||[]),...(local?.events||[])]){
+  if(!validAt(e.at,now)||!isWatch(session(e.at)))continue
+  const id=e.code+'-'+e.kind
+  if(!unique.has(id)||unique.get(id).at>e.at)unique.set(id,e)
+ }
+ const events=[...unique.values()].sort((a,b)=>b.at.localeCompare(a.at)),key=events.map(eventString).join('\n')
+ if(eventsKey===key)return
+ eventsKey=key
+ elem('observations51').hidden=!events.length
+ elem('more51').hidden=events.length<2
+ elem('lastEvent51').textContent=events.length?eventString(events[0]):''
+ elem('lastEvent51').className=['fall','risk'].includes(events[0]?.kind)?'risk':''
+ elem('count51').textContent='查看更早的 '+Math.max(0,events.length-1)+' 条观察'
+ elem('events51').replaceChildren(...events.slice(1).map(e=>{const row=document.createElement('div');row.textContent=eventString(e);return row}))
+}
+function stopPulse(){
+ if(pending)pending.abort()
+ pending=null
+}
+async function fetchPulse(){
+ const controller=new AbortController()
+ pending=controller
+ const timer=setTimeout(()=>controller.abort(),4500)
+ try{
+  const res=await fetch(endpoint,{cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal})
+  if(!res.ok)throw Error()
+  const data=await res.json(),now=clock()
+  if(pending!==controller||document.hidden||controller.signal.aborted)return
+  const p=readPulse(data,now)
+  if(!p)problem='未取得今日状态'
+  else if(last?.day===p.day&&p.checked&&last.checked>p.checked)problem='返回旧记录'
+  else{last=p;problem=''}
+ }catch{
+  if(pending===controller)problem='连接失败'
+ }finally{
+  clearTimeout(timer)
+  if(pending===controller){pending=null;if(!document.hidden)paintPulse(clock())}
+ }
+}
+function pollPulse(force=false){
+ if(document.hidden){stopPulse();slot='';return}
+ const now=clock(),phase=session(now),key=now.slice(0,10)+phase
+ if(last&&last.day!==now.slice(0,10))last=null
+ if(!navigator.onLine){stopPulse();slot='';problem='网络离线';paintPulse(now);return}
+ if(typeof cloudLive51!=='undefined'&&!cloudLive51){problem='';paintPulse(now);return}
+ if(key!==slot||force){
+  stopPulse();slot=key;when=0;problem='核对中'
+ }
+ paintPulse(now)
+ if(!pending&&(!when||((isWatch(phase)||phase==='开盘检查')&&Date.now()>=when))){
+  when=Date.now()+5000
+  fetchPulse()
+ }
+}
+document.addEventListener('visibilitychange',()=>pollPulse(true))
+for(const type of ['offline','online','tide-recheck'])window.addEventListener(type,()=>pollPulse(true))
+window.addEventListener('pageshow',e=>{if(e.persisted)pollPulse(true)})
+window.addEventListener('tide-fresh-quote',()=>{if(!document.hidden)paintPulse(clock())})
+setInterval(pollPulse,1000)
+pollPulse()
 })()
 </script>
 </html>
