@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>潮汐 · 个人看盘 4.9.1</title>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>潮汐 · 个人看盘 5.0</title>
 <meta name="theme-color" content="#f4f7fb"><script>
 const rootEl=document.documentElement,systemTheme=matchMedia('(prefers-color-scheme:dark)')
 function pref(k,d){try{return localStorage.getItem('tide31-'+k)||d}catch{return d}}
@@ -274,7 +274,33 @@ details.fold38{margin:12px 0;border:1px solid var(--edge);border-radius:14px;pad
 #guide49 p{margin:7px 0}
 #risk49:not([hidden]){display:block;width:100%;background:#ffe7b3;color:#613500;padding:10px;text-align:left;margin:8px 0}
 @media(max-width:365px){#hero .notice49{padding:14px 12px 10px}.links49{font-size:12px}.top49,.foot49{font-size:11px}}
-</style><main><div id="shell"><div class="row"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#76eed2"/><path stroke="#093332" stroke-width="3.2" d="M6 21Q11 23 15 15T23 15T30 13M7 27Q13 28 17 21T24 21T30 20" fill="none"/></svg>潮汐 <small> 个人版　/　4.9.1</small></div><div id="nav"></div><select id="theme" aria-label="切换外观"><option value="light">浅色</option><option value="dark">深色</option><option value="auto">跟随系统</option></select></div><small id="tm"></small></div>
+#valuation50{margin-top:14px;padding:18px;border-radius:15px;background:linear-gradient(115deg,var(--sel),var(--soft));color:var(--fg);font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums}
+.headline50,.hero50,.allocation50{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.headline50 span{background:var(--surface);font-weight:650;padding:3px 10px;border-radius:20px;color:var(--accent)}
+.headline50 time,.allocation50{color:var(--muted);font-size:12px}
+.hero50{margin:16px 0 12px;align-items:baseline}
+.hero50>div:last-child{text-align:right}
+.hero50 b{display:block;font-size:clamp(21px,4.5vw,32px);letter-spacing:-.02em;line-height:1.35}
+.hero50 small{font-size:13px}
+.bar50{height:6px;border-radius:5px;background:var(--stroke);overflow:hidden}
+.bar50 i{display:block;height:100%;background:var(--accent)}
+.allocation50{margin:5px 0}
+#paper #metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;font-variant-numeric:tabular-nums}
+#metrics small{font-size:12px}
+#metrics b{margin-top:4px;overflow-wrap:anywhere;font-size:clamp(14px,2.9vw,19px)}
+.cap50,#paper .pos50{display:grid;grid-template-columns:1.12fr 1fr .92fr;gap:4px;align-items:center;text-align:left;padding:12px 0;color:var(--fg);width:100%;background:none;border-radius:0;border-top:1px solid var(--edge);font-size:14px;font-variant-numeric:tabular-nums}
+#paper .pos50:hover{background:var(--soft)}
+#paper .pos50 span:nth-child(n+2),.cap50 span:nth-child(n+2){text-align:right}
+.cap50,#paper .pos50 small{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+#paper .pos50 small{display:block;margin-top:3px}
+.quantity50{grid-column:1/-1}
+#history50{display:block;margin:12px 2px;line-height:1.6}
+#paper #paperTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#paperTabs button{padding:10px 3px}
+#paperTime{display:block;font-size:12px;margin-top:6px}
+@media(max-width:520px){#paper{padding:13px}#valuation50{padding:13px}.hero50 b{font-size:20px}.pos50 b{font-size:13px}.hero50 small{font-size:12px}#paper .pos50 small{font-size:11px}#paperTabs button{font-size:13px}}
+@media(max-width:370px){#paper #metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.hero50 b{font-size:18px}#paper .pos50{font-size:12px}.hero50>div:last-child{text-align:left}}
+</style><main><div id="shell"><div class="row"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#76eed2"/><path stroke="#093332" stroke-width="3.2" d="M6 21Q11 23 15 15T23 15T30 13M7 27Q13 28 17 21T24 21T30 20" fill="none"/></svg>潮汐 <small> 个人版　/　5.0</small></div><div id="nav"></div><select id="theme" aria-label="切换外观"><option value="light">浅色</option><option value="dark">深色</option><option value="auto">跟随系统</option></select></div><small id="tm"></small></div>
 <div id="bad" role="status"></div><div id="home" class="page">
 <div class="row title"><h1>今日概览</h1><button onclick="refreshAll()">↻　刷新</button></div>
 <div id="pulse"><span id="feedState"></span></div><div id="hero" class="hero"><article>读取云端账本…</article></div>
@@ -305,7 +331,7 @@ details.fold38{margin:12px 0;border:1px solid var(--edge);border-radius:14px;pad
 <div id="app">正在请求场内报价…</div>
 
 <article id="sector"><div class="row"><b>板块热力图 · 点选看图</b><select id="horizon"><option value="2">1 日</option><option value="3">5 日</option><option value="4">20 日</option><option value="5">60 日</option></select></div><div id="heat" class="heat"></div><small id="heatNote"></small></article>
-<article><b>全球与港股</b><div id="world"></div><small>海外图表为 Yahoo Finance 当地日期日线，摘要缺图时采用北京时间快照。港股为新浪日线。缺项不参与计算。</small></article></div>
+<article><b>全球与港股</b><div id="world"></div><small>港股优先显示可用报价，可能延迟。海外市场按当地日线或最近快照显示，日期见各行。</small></article></div>
 <div id="decision" class="page" hidden><h1>交易决策</h1>
 <p id="focus46" role="status">正在核对收盘数据</p><article><div class="row"><b>中国中免 · V13</b><button onclick="jump(slot('sh601888'))">日线行情 ↗</button></div>
 <p id="cdfDetail">等待完整日线</p>
@@ -328,14 +354,14 @@ details.fold38{margin:12px 0;border:1px solid var(--edge);border-radius:14px;pad
 <p>回撤试算独立于账户。入选且偏涨时次日开盘持有，否则空仓，单边扣 0.1%，按开盘至下次开盘计，最近 100 个完整开盘区间与此前 100 个分开试算，期末扣清仓成本。相似筛选要求 15 个相似日中至少 9 个次日上涨。延迟试算将所有成交推至同日收盘。双倍成本按单边 0.2% 单独试算。随机对照在相同区间内随机安排 1000 组入场日期，逐轮保持持仓天数和费用率。开盘回撤按成交前后及开盘净值计算。低点回撤另计持仓日最低价，不含盘中高点。连续持有计一轮，扣费后盈利才算赢。剔除最佳盈利轮次时该轮净收益置零。两期均须至少 20 轮，剔除最佳轮次、延迟成交、加倍成本分别仍盈利，收益高于随机中位数且开盘回撤不更差。筛选还须两期均提高胜率、降低开盘回撤，低点回撤与收益不变差。两期均为历史回放，不代表统计显著。未模拟分红、涨跌停和最低佣金，实际可能无法成交。</p>
 <p>云端按计划自动记录，任务可能延迟。下方本机统计仅在本页打开并同步后更新。只在结算当天记录本浏览器首次预测，最近五条已验证记录按预测日和结果日展示。清除本地数据会丢失记录，历史回测可能随日线修订变化。</p></details></details></div>
 <div id="account" class="page" hidden><h1>模拟账户</h1><article id="paper">
-<div class="row"><b><i id="models">V24-B</i>　50 万模拟盘</b><button id="reloadPaper">更新记录</button></div>
+<div class="row"><b><i id="models">V24-B</i>　50 万模拟盘</b><button id="reloadPaper">刷新账户</button></div>
 <small id="paperTime" role="status">正在读取模拟账本…</small>
-<div id="metrics"></div>
+<div id="valuation50"></div><div id="metrics"></div>
 <div id="paperTabs"><button>买卖信号</button><button class="on">持仓</button><button>模拟成交</button><button>每日净值</button></div>
-<div id="records"></div>
+<div id="holdings50"></div><div id="records"></div>
 <small id="paperNote"></small>
 </article>
-<details id="report43" class="fold38"><summary>自动复盘与风险检查<small id="risk43"></small></summary>
+<small id="history50"></small><details id="report43" class="fold38"><summary>自动复盘与风险检查<small id="risk43"></small></summary>
 <select id="period43" aria-label="复盘周期"><option value="day">最近结算日</option><option value="week">结算所在周</option><option value="month">结算所在月</option></select>
 <div id="recap43"></div><details><summary>资金分配对照 · 独立试算</summary><div id="shadow43"></div></details>
 <small>检查现金、持仓估值、日期、中免仓位和组合回撤。提示只影响试算，不修改模拟仓或调仓计划。</small></details>
@@ -366,7 +392,7 @@ details.fold38{margin:12px 0;border:1px solid var(--edge);border-radius:14px;pad
 <article id="notify49"><b>微信通知</b><p>三只 ETF 与中国中免 V13 沿用原微信通道。中免按开盘模拟调仓、收盘复盘及成交等原有分类发送。点击下方链接，登录仓库后将相应分类改为 true 开启或 false 关闭，提交后下次检查生效。</p><a class="link" href="https://github.com/llf7017/tide-etf-engine/edit/main/tide/preferences.json" target="_blank" rel="noopener">设置微信分类 ↗</a><p>盘前简报 · 开盘调仓 · 盘中风险 · 入场与均线 · 接近 20 日高点 · 异常放量 · 日内跌幅 · 收盘复盘 · 成交与周报 · 数据异常</p><small>执行故障另行告警。不会在此页面索取密钥。</small></article></div>
 <article><b>个人持仓计算器</b><p>在独立页面手动录入持仓。数据仅在当前设备计算，可用口令加密保存，不同步到云端。请勿输入券商账号和密码。</p><a class="link" href="./vault.html" rel="noopener" target="_blank">打开本机持仓工具 ↗</a></article>
 <article><b>关于数据</b><p>盘中行情来自腾讯，盘后快照来自新浪、东方财富及 Yahoo Finance。后台以北京时间运行。开盘信号、盘中观察和盘后模拟成交各自记录。网页只读，不连接券商。</p><p><a href="https://github.com/llf7017/tide-etf-engine" target="_blank" rel="noopener">私有策略仓库 ↗</a></p></article></div>
-<footer>潮汐 4.9.1　/　北京时间　·　V24-B / V13 仅模拟，不自动下单。行情可能延迟。</footer></main>
+<footer>潮汐 5.0　/　北京时间　·　V24-B / V13 仅模拟，不自动下单。行情可能延迟。</footer></main>
 <script>
 const $=id=>document.getElementById(id),fmt=(v,d=2)=>v==null?'—':v.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d}),color=q=>q.pct>0?'red':q.pct<0?'green':'',pct=q=>q.pct==null?'—':(q.pct>0?'+':'')+fmt(q.pct)+'%',price=(q,d=3)=>fmt(q.price,d)
 let all={},snap,selected=0,period=0,count=56,hover=null,initialized=false
@@ -480,7 +506,6 @@ function curve(a,w,h,digits,note){
  })
  const j=hover?Math.min(a.length-1,Math.max(0,Math.floor(hover[0]/dx))):a.length-1,r=a[j]
  if(hover)line(X(j),10,X(j),h-22,(lightMode()?'#8090a0':'#a9b8c6'))
- markers(a,j,X,Y,width,bottom)
  $('values').textContent=r[0]+'　价格 '+fmt(r[1],digits)+'　量 '+fmt(r[2]/10000,1)+'万'
  $('info').textContent=a[0][0].slice(0,10)+' 至 '+a.at(-1)[0]+' · '+note
 }
@@ -800,10 +825,93 @@ function tiles(s){
  if(!el.childElementCount)el.innerHTML=stocks().map(x=>'<button onclick="jump('+slot(x.k)+')">'+txt(x.k==='sh601888'?'中国中免':shNames[slot(x.k)])+'<span></span></button>').join('')
  stocks().forEach((x,j)=>{const b=el.children[j],i=slot(x.k),q=cardQuote(i);b.classList.toggle('chosen',selected===i);b.lastElementChild.className=color(q);b.lastElementChild.textContent=q.stale&&!q.archived?'':pct(q)})
 }
+// Prices may mark settled quantities only. Never book an opening signal or reprice the ledger.
+function quote50(q,now,hk=false){
+ if(!q||q.archived||q.indicative||!Number.isFinite(q.price)||!Number.isFinite(q.base)||q.price<=0||q.base<=0)return null
+ if(!/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(q.stamp)||q.stamp.slice(0,10)!==now.slice(0,10))return null
+ const ms=t=>Date.parse(t.replace(' ','T')+'+08:00'),age=ms(now)-ms(q.stamp)
+ if(!Number.isFinite(age)||age< -5000)return null
+ const m=now.slice(11),t=q.stamp.slice(11),mid=hk?'12:00:00':'11:30:00',end=hk?'16:00:00':'15:00:00'
+ if(m<'09:30:00'||t<'09:30:00')return null
+ let kind='盘中'
+ if(m>=end){
+  if(t<end||t>(hk?'16:15:00':'15:10:00'))return null
+  kind='收盘快照'
+ }else if(m>=mid&&m<'13:00:00'){
+  if(t<(hk?'11:59:00':'11:29:00')||t>(hk?'12:01:30':'11:31:30'))return null
+  kind='午间快照'
+ }else if(q.stale||age>90000||m>='13:00:00'&&t<'13:00:00')return null
+ return {price:q.price,base:q.base,time:t,kind,pct:100*(q.price/q.base-1)}
+}
+function mark50(a,raw,now,online=true,ledgerOK=true){
+ const day=now.slice(0,10),D=a.days,last=D.at(-1),date=last?.[0]||'',base=last?.[5]??a.initial
+ const qty=[...a.units,a.cdf?.shares],prev=[...a.lab.prev,a.cdf?.close],held=qty.map((n,i)=>n>0?i:-1).filter(i=>i>=0)
+ const q=raw.map(x=>online?quote50(x,now):null),times=q.filter(Boolean).map(x=>x.time).sort()
+ const asOf=times[0]||'',kind=q.find(Boolean)?.kind,settled=date===day
+ const opening=a.signals.find(s=>s.at.slice(0,10)===day)
+ const pending=!settled&&(opening?.changes.length||a.cdf?.missing===day||(!opening&&a.lab.next===day&&(a.lab.goal!=null||['buy','sell'].includes(a.cdf?.plan?.action))&&now.slice(11,16)>='09:30'))
+ const values=qty.map((n,i)=>n*prev[i])
+ const sum=v=>v.reduce((s,x)=>s+x,0)
+ const valid=last&&date===a.lab.asof&&date===a.cdf?.asof&&date<=day&&qty.length===4&&qty.every((x,i)=>Number.isInteger(x)&&x>=0&&x===last[[2,3,4,8][i]])&&prev.every(x=>Number.isFinite(x)&&x>0)&&a.cash>=0&&base>0&&Math.abs(a.cash-last[1])<=.05&&Math.abs(a.cash+sum(values)-base)<=.05
+ const missing=held.filter(i=>!q[i]||Math.abs(q[i].base-prev[i])>(i===3?.0051:.00051))
+ let reason=''
+ if(!ledgerOK||!online)reason='同步中断，保留上次结算'
+ else if(!valid)reason='账本待核对'
+ else if(settled)reason='今日已结算'
+ else if(day>a.end||day<a.start||[0,6].includes(new Date(day).getUTCDay())||now.slice(11,16)<'09:30')reason='非交易时段'
+ else if(day>a.lab.next&&a.lab.next||Date.parse(day)-Date.parse(date)>4*86400000)reason='结算日期落后'
+ else if(!asOf)reason='等待当日有效报价'
+ else if(missing.length)reason='持仓缺价或昨收不符，暂停估值'
+ const marked=!reason
+ const pos=marked?qty.map((x,i)=>x?x*q[i].price:0):values
+ const mv=sum(pos),eq=marked?a.cash+mv:base
+ const pnl=marked?eq-base:settled&&valid?base-(D.at(-2)?.[5]??a.initial):null
+ const pct=pnl==null?null:pnl/(marked?base:(D.at(-2)?.[5]??a.initial))*100
+ const stamp=marked?(kind==='盘中'?'盘中估值':kind)+' · '+asOf:(date?date.slice(5)+' 结算':'等待结算')
+ return {date,day,qty,prev,held,q,asOf,kind,base,valid,marked,stamp,reason,eq,mv,pos,pnl,pct,settled,pending:!!pending}
+}
+function account50(a){
+ const raw=targets40.map((k,i)=>customMarks[k]||failures?null:i===3?customQuote(slot(k)):snap?.quotes[i])
+ return mark50(a,raw,clock(),navigator.onLine,!ledgerFailed46)
+}
+function spark50(i,q){
+ const z=historyFor(i).slice(-25),v=z.map(x=>x[4]),end=z.at(-1),now=clock()
+ if(!end||!quote50(q,now))return v
+ if(q.stamp.slice(0,10)===end[0])v[v.length-1]=q.price
+ else if(q.stamp.slice(0,10)>end[0]&&Math.abs(q.base-end[4])<=(i<3?.00051:.0051)){v.push(q.price);if(v.length>25)v.shift()}
+ return v
+}
+function home50(v){
+ const b=$('pnl50')
+ if(!b)return
+ const n=v.pnl
+ const caption=n==null?(v.date?v.date.slice(5)+' 结算':'查看持仓'):(v.pending?'原持仓':v.settled?'今日':v.kind==='午间快照'?'午间':'今日')+'盈亏 '+(n>0?'+':'')+fmt(n)
+ if(b.textContent!==caption+' ›')b.textContent=caption+' ›'
+ b.title=v.stamp+(v.pending?' · 不含待结算信号':'')
+}
+function put50(el,html){
+ if(el.dataset.content50!==html){el.innerHTML=html;el.dataset.content50=html}
+}
+let redraw50=null
+function tick50(){
+ if(!report||!snap||document.hidden)return
+ try{
+  const v=account50(report)
+  home50(v)
+  if($('quoteTime50'))put50($('quoteTime50'),line('账户估值',txt(v.stamp)))
+  if(redraw50)redraw50(v)
+  if(active===2)reviewRisk(v)
+  if(active===1){heat();sectors50()}
+  if(active===0&&$('compare38').open)interval50(v)
+ }catch(err){console.warn('账户估值刷新失败',err);$('paperTime').textContent='估值刷新异常，请核对结算日期'}
+}
+
 function render(s){
- setup(s);tiles(s);quick(s);statusBar()
+ try{setup(s)}catch(err){console.warn('图表刷新异常',err);$('info').textContent='图表暂不可用'}
+ tick50()
+ tiles(s);quick(s);statusBar()
  $('tm').textContent=s.status+'时段 · 北京时间 '+s.time.slice(5)
- $('offline').textContent=stocks().some(x=>!cardQuote(slot(x.k)).price)?'部分报价不可用，请核对图表截至日期':stocks().some(x=>cardQuote(slot(x.k)).stale)?'含非实时报价，盘外仅供回看':''
+ $('offline').textContent=stocks().some(x=>!cardQuote(slot(x.k)).price)?'部分报价不可用，请核对图表截至日期':s.status==='午休'?'午休中，价格以各标的时间为准':stocks().some(x=>cardQuote(slot(x.k)).stale)?'含非实时报价，盘外仅供回看':''
  $('app').innerHTML='<section>'+s.quotes.slice(3).map((q,i)=>quoteView(q,i+3)).map((q,i)=>`<button style="text-align:left;padding:6px;background:var(--soft)" onclick="jump(${i+3})">${q.name}<strong class="${color(q)}">${price(q,2)}</strong><span class="${color(q)}">${pct(q)}</span> <small>${q.archived?'历史收盘':q.source||''} ${q.stamp||'未取得'}</small></button>`).join('')+'</section>'
 }
 function backup(s,arr){
@@ -869,7 +977,7 @@ $('nav').innerHTML=labels.map((n,i)=>'<button onclick="go('+i+')"><svg viewBox="
 function go(i,save=true){
  if(i!==1)full(false);active=i;pages.forEach((p,k)=>{$(p).hidden=i!==k;$('nav').children[k].classList.toggle('on',i===k);$('nav').children[k].setAttribute('aria-pressed',String(i===k))})
  if(save&&location.hash!=='#'+pages[i])history.pushState({},'','#'+pages[i])
- window.scrollTo(0,0);if(i===4){refresh44();moves44()}if(i===1&&snap)choose()
+ window.scrollTo(0,0);if(i===1){heat();sectors50()}if(i===4){refresh44();moves44()}if(i===1&&snap)choose();if(report)tick50()
 }
 const briefs44={
  db6afed1d6568f94:['科创 50','上交所提到深化科创板改革、再融资与并购重组，并继续发展指数产品。','我会分开跟踪融资规则和指数产品。前者可能改变成份公司的融资条件，后者要等份额和成交数据才能判断是否带来增量资金。'],
@@ -1071,7 +1179,7 @@ document.addEventListener('visibilitychange',()=>{if(active===4&&!document.hidde
 function enter(){go(Math.max(0,pages.indexOf(location.hash.slice(1))),false)}
 window.addEventListener('popstate',enter)
 function openK(i){selected=i;period=0;count=56;hover=null;go(1)}
-function refreshAll(){sync42();histories();$('reloadPaper').click();update();bars()}
+function refreshAll(){sync42();histories();$('reloadPaper').click();bars()}
 const later=(i,d,p,n)=>{let a=(lab.history[i]||[]).filter(r=>r[0]>d);return a.length<n?'待满 '+n+' 日':pc((a[n-1][4]/p-1)*100)}
 function actions(i,d){
  let k=tickers[i],list=[],held=0
@@ -1095,17 +1203,47 @@ function markers(a,j,X,Y,width,bottom){
  el.innerHTML=rows.length?d+rows.map(([k,v])=>line(tag(k),v)).join(''):total?'点选标记查看详情 · B 买 / S 卖 / ＋ 加 / − 减 / ! 风险 / ○ 观察':'当前区间暂无标记 · 只显示已记录的信号与模拟成交'
 }
 function quick(s){if(s)$('quick').innerHTML=cards(true)}
+// Secondary feed is independent of the account and never delays its quotes.
+let extras50={},loading50=false,lastExtras50=0
+function extra50(i){
+ const key=keys[i],q=i===31?snap?.quotes[7]:extras50[key]
+ return navigator.onLine&&quote50(q,clock(),key.startsWith('hk'))?q:null
+}
+async function sectors50(){
+ if(document.hidden||active!==1||loading50||!navigator.onLine)return
+ const t=Date.now(),hm=clock().slice(11,16)
+ if(t-lastExtras50<(hm>='09:30'&&hm<'16:01'?15000:90000))return
+ loading50=true;lastExtras50=t
+ try{
+  const ask=marketKeys.slice(0,26).filter(k=>k!=='hkHSI')
+  const data=await feed('https://qt.gtimg.cn/q='+ask.join(',')+'&_='+t,ask)
+  const qs=ask.map(k=>({code:k.startsWith('hk')?'rt_'+k:k,name:captions[keys.indexOf(k)],stale:true}))
+  if(Array.isArray(data))backup({time:clock(),quotes:qs},data)
+  extras50=Object.fromEntries(ask.map((k,i)=>[k,qs[i]]))
+  if(active===1){heat();if(selected>=8&&selected<34)draw()}
+ }catch(e){console.warn('板块报价暂不可用',e)}
+ finally{loading50=false}
+}
+
 function heat(){
  if(!lab)return
  let h=+$('horizon').value,a=lab.sectors.slice(0,23).map((r,i)=>[sectorNames[i],r]).filter(x=>x[1]?.[0]===lab.asof)
+ const now=clock(),live=[]
+ if(h===2)for(let i=0;i<23;i++){
+  const q=extra50(i+8),z=quote50(q,now)
+  if(z)live.push([sectorNames[i],[z.time,z.price,z.pct],z.kind])
+ }
+ if(live.length)a=live
  const cell=([name,r],j)=>'<button onclick="jump('+(8+sectorNames.indexOf(name))+')" style="background:rgba('+(r[j]>0?'228,86,102':'20,171,137')+','+Math.min(lightMode()?.32:.65,.08+.055*Math.abs(r[j]))+')">'+name+'<b>'+pc(r[j])+'</b></button>'
- $('heat').innerHTML=a.sort((x,y)=>y[1][h]-x[1][h]).map(x=>cell(x,h)).join('')
- $('heatNote').textContent=lab.asof+' 收盘 · '+a.length+' 个指数及 ETF 样本，按区间收盘涨跌排序，缺失或过期跳过。'
+ put50($('heat'),a.sort((x,y)=>y[1][h]-x[1][h]).map(x=>cell(x,h)).join(''))
+ $('heatNote').textContent=live.length?live[0][2]+' · '+live.map(x=>x[1][0]).sort()[0]+' 起 · '+live.length+'/23 个有效报价，按较昨收涨跌排序。':(h===2?'暂无当日有效报价，显示上次收盘。':'')+lab.asof+' 收盘 · '+a.length+' 个指数及 ETF 样本，按区间收盘涨跌排序，缺失或过期跳过。'
 
- $('world').innerHTML=[...lab.sectors.slice(23),...lab.world].map((v,i)=>{
+ put50($('world'),[...lab.sectors.slice(23),...lab.world].map((v,i)=>{
  let id=31+i,z=historyFor(id),r=z.length>1&&(!v||z.at(-1)[0]>=v[0])?[z.at(-1)[0],z.at(-1)[4],(z.at(-1)[4]/z.at(-2)[4]-1)*100]:v
+ const q=id<=33&&extra50(id)
+ if(q)r=[q.stamp.slice(5)+' 报价',q.price,q.pct]
  return '<button onclick="jump('+id+')">'+line(captions[id]+' ↗<small>'+(r?.[0]||'暂无数据')+'</small>',r?fmt(r[1],i===7?4:2)+(i===6?'%':'')+'　'+pc(r[2]):'—',ink(r?.[2]))+'</button>'
- }).join('')
+ }).join(''))
 }
 $('horizon').onchange=heat
 function decisions(eq){
@@ -1227,8 +1365,11 @@ function paintBrief(a,msg){
  '<h2><i aria-hidden="true">'+({wait:'◷',review:'↻',warn:'!',trade:'↕',clear:'✓'})[z.state]+'</i>'+esc(z.title)+'</h2><div class="desc49">'+esc(z.note)+'</div>'+
  z.rows.map(([label,name,value,tone])=>'<div class="item49"><strong class="'+tone+'">'+esc(label)+'</strong><b>'+esc(name)+'</b><span>'+esc(value)+'</span></div>').join('')+'</div>'+
  '<div class="foot49"><span>云端同步 '+esc(z.sync)+'</span><button onclick="'+(z.link===5?'go(5)':'open49('+z.link+')')+'">'+z.cta+' ›</button></div></section>'+
- '<div class="links49"><button onclick="open49(0)">开盘信号</button><button onclick="open49(2)">模拟成交</button><button onclick="open49(1)">'+(last?esc(last[0].slice(5))+' 盈亏 '+(change>0?'+':'')+fmt(change):'查看持仓')+' ›</button></div>'
- if($('hero').innerHTML!==html)$('hero').innerHTML=html
+ '<div class="links49"><button onclick="open49(0)">开盘信号</button><button onclick="open49(2)">模拟成交</button><button id="pnl50" onclick="open49(1)">'+(last?esc(last[0].slice(5))+' 盈亏 '+(change>0?'+':'')+fmt(change):'查看持仓')+' ›</button></div>'
+ if($('hero').dataset.last49!==html){
+  $('hero').innerHTML=html;$('hero').dataset.last49=html
+ }
+ if(typeof account50==='function')home50(account50(a))
 }
 function refreshNotice49(){
  if(report?.lab)paintBrief(report,check46(report,data40,clock()))
@@ -1866,21 +2007,32 @@ function compare38(){
  const list=stocks().map(({k,n})=>{let i=slot(k),h=historyFor(i);return {k,i,n:i<3?shNames[i]:n,h,d:h.at(-1)?.[0]}})
  const end=lab.asof,day=clock().slice(0,10),diff=list.filter(x=>!x.d||x.d<end),later=list.filter(x=>x.d>end)
  const note=diff.length?diff.map(x=>x.n).join('、')+' 日线落后':later.length?'日线日期晚于结算':end!==day?'仅显示最近结算日':'日期一致'
- $('sync').textContent='结算 '+end+' · '+note
+ $('sync').textContent='账本结算 '+end+' · '+(note==='仅显示最近结算日'?'估值随有效报价更新':note)
  $('sync').className=diff.length||later.length?'risk':'muted'
  $('dates38').innerHTML=line('账户结算日',end)+list.map(x=>line(x.n+' 日线',x.d||'缺失',!x.d||x.d<end?'risk':'')).join('')
+ interval50(account50(report))
+}
+function interval50(v){
  const size=Number($('range38').value)
- const ref=list[0].h.filter(x=>x[0]<=end).slice(-size-1),start=ref[0]?.[0]
- const ok=ref.length===size+1&&ref.at(-1)[0]===end
+ const list=stocks().map(({k,n})=>{let i=slot(k);return {k,i,n:i<3?shNames[i]:n,h:historyFor(i)}})
+ const end=lab.asof
+ const fresh=v.marked&&list.every(x=>{
+  const daily=x.h.filter(r=>r[0]<=end).at(-1),i=targets40.indexOf(x.k),q=v.q[i]
+  return q&&daily?.[0]===end&&Math.abs(daily[4]-q.base)<=(i===3?.0051:.00051)
+ })
+ const length=size+(fresh?0:1)
+ const ref=list[0].h.filter(x=>x[0]<=end).slice(-length),start=ref[0]?.[0]
+ const ok=ref.length===length&&ref.at(-1)[0]===end
  for(const x of list){
   const a=x.h.find(v=>v[0]===start),b=x.h.find(v=>v[0]===end)
-  x.r=ok&&a&&b&&a[4]>0?100*(b[4]/a[4]-1):null
+  x.r=ok&&a&&b&&a[4]>0?100*((fresh?v.q[targets40.indexOf(x.k)].price:b[4])/a[4]-1):null
  }
  const bound=Math.max(.01,...list.map(x=>Math.abs(x.r||0)))
- $('barList').innerHTML=list.sort((a,b)=>(b.r??-Infinity)-(a.r??-Infinity)).map(x=>'<button onclick="jump('+x.i+')"><span>'+txt(x.n)+'</span><i><em class="'+ink(x.r)+'" style="width:'+Math.abs(x.r||0)*100/bound+'%"></em></i><b class="'+ink(x.r)+'">'+(x.r===null?'缺数据':pc(x.r))+'</b></button>').join('')
- $('barNote').textContent=ok?start+' 至 '+end+' · 收盘涨跌，不含分红':'等待结算日与行情对齐'
+ put50($('barList'),list.sort((a,b)=>(b.r??-Infinity)-(a.r??-Infinity)).map(x=>'<button onclick="jump('+x.i+')"><span>'+txt(x.n)+'</span><i><em class="'+ink(x.r)+'" style="width:'+Math.abs(x.r||0)*100/bound+'%"></em></i><b class="'+ink(x.r)+'">'+(x.r===null?'缺数据':pc(x.r))+'</b></button>').join(''))
+ $('barNote').textContent=ok?start+' 至 '+(fresh?v.day+' '+v.asOf+' · '+v.kind:end+' · 收盘涨跌')+'，不含分红':'等待结算日与行情对齐'
 }
 $('range38').onchange=compare38
+$('compare38').ontoggle=()=>{if(report&&$('compare38').open)interval50(account50(report))}
 
 function dashboard(a){
  report=a;lab=a.lab;if(!lab){$('hero').innerHTML='<article>等待分析数据同步，请稍后刷新。</article>';return}
@@ -1891,7 +2043,7 @@ function dashboard(a){
  plans46();compare38();ledger39(a)
 
 
- $('health').innerHTML=line('看板同步',a.sync)+line('最近常规监控',a.checked)+line('模拟结算',a.ledger)+line('开盘检查',check)+line('模拟期间',a.start+' 至 '+a.end)+line('版本','4.9.1 个人版 · V24-B / V13')+hint('截至最近成功同步。若行情领先账本，可能仍在等待盘后结算。')
+ $('health').innerHTML=line('看板同步',a.sync)+line('最近云端监控',a.checked)+'<div id="quoteTime50"></div>'+line('模拟结算',a.ledger)+line('开盘检查',check)+line('模拟期间',a.start+' 至 '+a.end)+line('版本','5.0 个人版 · V24-B / V13')+hint('截至最近成功同步。若行情领先账本，可能仍在等待盘后结算。')
  quick(snap);statusBar();heat();portfolio();audit();if(active===1)draw();if(snap)tiles(snap)
 }
 function portfolio(){
@@ -1947,7 +2099,7 @@ const marketKeys='sh000032 sh000033 sh000034 sh000035 sh000036 sh000037 sh000038
 const marketNames=sectorNames.concat('恒生指数 国企指数 恒指波幅 纳斯达克100 费城半导体 VIX 美债10年收益率 美元/离岸人民币 标普500'.split(' '))
 const keys=codes.map(c=>c.replace('rt_','')).concat(marketKeys),captions=names.concat(marketNames)
 let db={},fetching=false,loaded=false
-const focusQuote=()=>custom(selected)?customQuote(selected):snap.quotes[selected]||{code:keys[selected],name:captions[selected],stale:true}
+const focusQuote=()=>custom(selected)?customQuote(selected):snap.quotes[selected]||extra50(selected)||{code:keys[selected],name:captions[selected],stale:true}
 function historyFor(i){
  const choices=[lab?.history?.[i],db[keys[i]],all[custom(i)?keys[i]:codes[i]]].filter(x=>x?.length)
  return choices.sort((a,b)=>b.at(-1)[0].localeCompare(a.at(-1)[0])||b.length-a.length)[0]||[]
@@ -1982,9 +2134,10 @@ function changeInstrument(){
 }
 function marketInfo(i){
  const z=historyFor(i),r=z.at(-1),m=lab&&[...lab.sectors,...lab.world][i-8],d=keys[i]==='CNH=X'?4:keys[i].startsWith('sh5')||i<3?3:2
- const data=r?['开 '+fmt(r[1],d),'高 '+fmt(r[2],d),'低 '+fmt(r[3],d),'收 '+fmt(r[4],d)]:[]
- const perf=[1,5,20,60].map((n,k)=>[n,z.length>n?100*(r[4]/z.at(-1-n)[4]-1):(!r||m?.[0]===r[0])?m?.[k+2]:null])
- return (r||m?'<small>'+keys[i]+' · '+(r?.[0]||m[0])+' · '+(i>=34&&!custom(i)?'Yahoo Finance 当地日线':z===all[custom(i)?keys[i]:codes[i]]?'腾讯日线':'新浪日线')+(keys[i]==='^TNX'?' · 单位 %':'')+'</small><div class="strip">'+perf.map(([n,v])=>stat(n+' 日',pc(v),ink(v))).join('')+'</div>':'')+(!r?hint((loaded?'暂无完整日线':'正在加载日线')+(m?' · 参考值 '+fmt(m[1],d):'')):'')
+ const now=clock(),q=quote50(focusQuote(),now,keys[i].startsWith('hk')),prev=z.filter(x=>x[0]<now.slice(0,10))
+ const use=q&&prev.length&&Math.abs(q.base-prev.at(-1)[4])<=(custom(i)&&keys[i].startsWith('sh6')?.0051:i<3?.00051:.03)&&(Date.parse(now.slice(0,10))-Date.parse(prev.at(-1)[0]))<=4*86400000
+ const perf=[1,5,20,60].map((n,k)=>[n,use?(prev.length>=n?100*(q.price/prev.at(-n)[4]-1):null):z.length>n?100*(r[4]/z.at(-1-n)[4]-1):(!r||m?.[0]===r[0])?m?.[k+2]:null])
+ return (r||m?'<small>'+keys[i]+' · '+(use?now.slice(5,10)+' '+q.time+' '+q.kind:(r?.[0]||m[0])+' 收盘')+' · '+(i>=34&&!custom(i)?'Yahoo Finance 当地日线':z===all[custom(i)?keys[i]:codes[i]]?'腾讯日线':'新浪日线')+(keys[i]==='^TNX'?' · 单位 %':'')+'</small><div class="strip">'+perf.map(([n,v])=>stat(n+' 日',pc(v),ink(v))).join('')+'</div>':'')+(!r?hint((loaded?'暂无完整日线':'正在加载日线')+(m?' · 参考值 '+fmt(m[1],d):'')):'')
 }
 const periods=[5,10,20,30,60,120,250],toggles=periods.concat(['BOLL','量均','高低'])
 let chosen=new Set(pref('overlays','5,20,量均,高低').split(','))
@@ -2078,14 +2231,14 @@ function correlation(x,y){
  let a=average(x),b=average(y),s=deviation(x)*deviation(y)
  return s?x.reduce((t,r,i)=>t+(r-a)*(y[i]-b),0)/((x.length-1)*s):null
 }
-function reviewRisk(){
- const D=report.days,H=lab.history,n=+$('lookback').value,base=D.at(-1)?.[5]||report.initial,expo=[...report.units.map((x,i)=>x*lab.prev[i]),report.cdf?report.cdf.shares*report.cdf.close:0],w=expo.map(x=>x/base)
+function reviewRisk(v=account50(report)){
+ const D=report.days,H=lab.history,n=+$('lookback').value,base=v.eq,expo=v.pos,w=expo.map(x=>x/base)
  let aligned=H[0].slice(-n-1).every((r,i)=>H.every(h=>h.at(i-n-1)?.[0]===r[0]))&&H.every(h=>h.length>=n+1)
  const changes=H.map(h=>h.slice(-n).map((r,i)=>r[4]/h.at(i-n-1)[4]-1))
  const total=expo.reduce((x,y)=>x+y,0),z=changes[0].map((_,i)=>changes.reduce((s,a,k)=>s+w[k]*a[i],0))
  const returns=D.map((r,i)=>r[5]/(D[i-1]?.[5]||500000)-1)
  const peak=Math.max(500000,...D.map(x=>x[5]))
- $('exposure').innerHTML=line('模拟股票仓位',fmt(total/base*100,1)+'%')+line('相对历史峰值',D.length?pc(100*(base/peak-1)):'待结算')+line('ETF 部分估算年化波动',aligned?fmt(100*deviation(z)*Math.sqrt(252))+'%':'日期不足')+line('模拟净值实际年化波动',returns.length>=20?fmt(100*deviation(returns.slice(-n))*Math.sqrt(252))+'%':'待满 20 日')+hint('固定当前权重，按 ETF 同日收盘收益与 252 个交易日估算。现金按零波动计算。')
+ $('exposure').innerHTML=hint(v.stamp+' · 按结算持仓计算'+(v.pending?'，未计入待结算买卖':''))+line('模拟股票仓位',fmt(total/base*100,1)+'%')+line('较历史结算峰值',D.length?pc(100*(base/peak-1)):'待结算')+line('ETF 部分估算年化波动',aligned?fmt(100*deviation(z)*Math.sqrt(252))+'%':'日期不足')+line('模拟净值实际年化波动',returns.length>=20?fmt(100*deviation(returns.slice(-n))*Math.sqrt(252))+'%':'待满 20 日')+hint('按当前估值权重与 ETF 历史同日收盘收益与 252 个交易日估算。现金按零波动计算。')
  $('corr').innerHTML=[[0,1],[0,2],[1,2]].map(([i,j])=>line(shNames[i]+' × '+shNames[j],aligned?fmt(correlation(changes[i],changes[j])):'—')).join('')+hint('皮尔逊相关系数越接近 1，同期涨跌越一致。仅统计日期一致的历史样本。')
  const shocks=[...document.querySelectorAll('#shock input')].map((x,i)=>{x.nextElementSibling.textContent=x.value+'%';return +x.value*expo[i]/100}),loss=shocks.reduce((x,y)=>x+y,0)
  $('testLoss').innerHTML=line('假设盈亏',fmt(loss)+' 元　'+pc(loss/base*100),ink(loss))+line('压力情景下总资产',fmt(base+loss)+' 元')+hint(total?'基于模拟份额，现金不变，未计额外费用。':'当前模拟空仓，改变跌幅不会影响现金。')
@@ -2196,7 +2349,8 @@ function statusBar(){
  const auction=['集合竞价','开盘待市'].includes(snap.status)
  const status=auction?snap.status+' · '+(lastFetch?'收到响应 '+lastFetch:'等待行情源')+' · '+qs.filter(q=>q.indicative&&q.price&&!q.stale).length+'/'+qs.length+' 有新参考价':null
  $('auctionStatus').textContent=status?status+'。买卖同价仅供参考，非实际成交。':'' 
- const info=status||(!qs.length?'自选为空':unavailable?'暂无报价':!any?'暂无有效报价':qs.every(q=>q.archived)?'历史收盘 · 非实时':live?'90 秒内报价 '+fresh+'/'+qs.length:snap.status==='午休'?'午休 · 请核对报价时间':'盘外 · 仅供回看')
+ const marked=qs.map(q=>quote50(q,clock())).filter(Boolean)
+ const info=status||(snap.status==='午休'&&marked.length&&!failures&&navigator.onLine?'午间快照 '+marked.length+'/'+qs.length+' · 下午开盘后更新':!qs.length?'自选为空':unavailable?'暂无报价':!any?'暂无有效报价':qs.every(q=>q.archived)?'历史收盘 · 非实时':live?'90 秒内报价 '+fresh+'/'+qs.length:snap.status==='午休'?'午休 · 请核对报价时间':'盘外 · 仅供回看')
  $('feedState').textContent=info
  $('feedState').className=unavailable||live&&fresh<3?'risk':'muted'
 
@@ -2258,6 +2412,8 @@ function customQuote(i){
 }
 function cardQuote(i){return quoteView(i<3?snap.quotes[i]:customQuote(i),i)}
 function stampOf(q){
+ const z=quote50(q,clock(),q.code?.includes('hk'))
+ if(z&&z.kind!=='盘中'&&!failures&&navigator.onLine)return z.time+' '+z.kind
  if(q.indicative)return q.label+' · '+q.stamp.slice(11)+(q.stale&&q.price?' 旧报价':'')
  if(q.archived)return q.stamp.slice(5)+' 历史收盘'
  return q.stamp?(q.stamp.slice(0,10)===clock().slice(0,10)?q.stamp.slice(11):q.stamp.slice(5,10))+(q.stale?' 旧报价':q.code.includes('hk')?' 港股或延迟':' 腾讯'):'等待有效行情'
@@ -2268,7 +2424,7 @@ function reach(q,item){
 }
 function cards(home){
  return stocks().map(item=>{
- const {k,n}=item,i=slot(k),q=cardQuote(i),v=historyFor(i).slice(-25).map(x=>x[4]),hi=Math.max(...v),lo=Math.min(...v)
+ const {k,n}=item,i=slot(k),q=cardQuote(i),v=spark50(i,q),hi=Math.max(...v),lo=Math.min(...v)
  const spark=v.length>1?'<svg viewBox="0 0 200 44" preserveAspectRatio="none"><polyline fill="none" stroke="'+(v.at(-1)>=v[0]?(lightMode()?'#cf324c':'#fd888f'):(lightMode()?'#008460':'#44caaa'))+'" stroke-width="2" vector-effect="non-scaling-stroke" points="'+v.map((x,j)=>j*200/(v.length-1)+','+(40-36*(x-lo)/(hi-lo||1))).join(' ')+'"/></svg>':''
  return '<button class="'+(home?'quick':selected===i?'chosen':'')+'" onclick="jump('+i+')"><b class="stockName">'+txt(n)+'</b><small>'+venue(k)+(k.startsWith('hk')?' · HKD':' · CNY')+'</small><strong class="'+color(q)+'">'+price(q,precision(k))+'</strong> <span class="'+color(q)+'">'+pct(q)+'</span>'+(home?spark:'')+'<small class="stamp">'+stampOf(q)+'</small><small class="priceNotice">'+reach(q,item)+'</small>'+(home?'':'<small>'+(q.archived?'仅供回看':watch(q,snap))+'</small>')+'</button>'
  }).join('')
@@ -2318,15 +2474,45 @@ function add(parent,tag,value='',cls=''){
 let tab=1,a
 const buttons=[...el('paperTabs').children]
 buttons.forEach((b,i)=>b.onclick=()=>{tab=i;buttons.forEach(x=>x.classList.toggle('on',x===b));if(a)draw()})
-function draw(){
- const metrics=el('metrics'),records=el('records')
- for(const box of [metrics,records])box.replaceChildren()
- const latest=a.days.at(-1),eq=latest?.[5]??a.initial,day=a.sync.slice(0,10)
- el('paperTime').textContent='账本截至 '+(latest?.[0]||a.ledger)+' · '+(latest?a.orders.filter(x=>x[0]===latest[0]).length+' 笔成交':'待结算')
+function draw(v=account50(a)){
+ const metrics=el('metrics'),records=el('records'),latest=a.days.at(-1),day=a.sync.slice(0,10)
  let peak=a.initial,dd=0
  for(const r of a.days){peak=Math.max(peak,r[5]);dd=Math.min(dd,r[5]/peak-1)}
- for(const [name,v] of [['总资产 / 元',fmt(eq)],['可用现金',fmt(a.cash)],['累计盈亏',fmt(eq-a.initial)],['累计收益',fmt((eq/a.initial-1)*100)+'%'],['最大回撤',fmt(dd*100)+'%'],['持仓占比',fmt((1-a.cash/eq)*100,1)+'%']]){
- const box=add(metrics,'div');add(box,'small',name);add(box,'b',v)}
+ const signed=x=>(x>0?'+':'')+fmt(x)
+ const daily=v.pnl==null?'—':signed(v.pnl)
+ const tag=v.marked?v.kind==='盘中'?'盘中估值':v.kind:v.settled?'收盘结算':'上次结算'
+ const held=v.held.length
+ const update=v.marked?v.day.slice(5)+' '+v.asOf:v.date||'待结算'
+ const pending=v.pending?'开盘有待核实的调仓，按原持仓估算，未计入新交易。':''
+ const msg=(!v.marked&&!v.settled?v.reason+'。':'')+pending+(!held?'账本空仓，标的涨跌不影响现金。':v.marked?'按上次结算份额和最新有效报价估算。':'')
+ el('paperTime').textContent='持仓结算 '+(v.date||'待结算')+'　·　云端同步 '+a.sync.slice(5,16)
+ el('paperTime').className=ledgerFailed46?'risk':''
+ const dailyLabel=v.pending?'原持仓估算变动':v.marked?'今日估算盈亏':'今日盈亏'
+ put50(el('valuation50'),'<div class="headline50"><span>'+tag+'</span><time>'+txt(update)+'</time></div>'+
+ '<div class="hero50"><div><small>'+(v.marked?'估算总资产':'结算总资产')+'（元）</small><b>'+fmt(v.eq)+'</b></div><div><small>'+dailyLabel+'（元）</small><b class="'+ink(v.pnl)+'">'+daily+'</b></div></div>'+
+ '<div class="bar50"><i style="width:'+Math.max(0,Math.min(100,v.mv/v.eq*100))+'%"></i></div>'+
+ '<div class="allocation50"><span>持仓 '+fmt(100*v.mv/v.eq,1)+'%</span><span>现金 '+fmt(a.cash/v.eq*100,1)+'%</span></div>'+
+ (msg?'<div class="'+(v.pending||!v.marked&&!v.settled?'risk':'muted')+'">'+txt(msg)+'</div>':''))
+ const cells=[['持仓市值',fmt(v.mv)],['账本现金',fmt(a.cash)],['今日收益率',v.pct==null?'—':signed(v.pct)+'%',v.pct],['累计盈亏',signed(v.eq-a.initial),v.eq-a.initial],['累计收益率',signed((v.eq/a.initial-1)*100)+'%',v.eq-a.initial],['结算最大回撤',fmt(dd*100)+'%']]
+ put50(metrics,cells.map(([name,val,sign])=>'<div><small>'+name+'</small><b class="'+ink(sign)+'">'+val+'</b></div>').join(''))
+ el('history50').textContent='以下复盘、净值与成交统计截至 '+(latest?.[0]||'首次结算')+'，盘中估值单独显示。'
+ const holdings=el('holdings50')
+ holdings.hidden=tab!==1
+ records.hidden=tab===1
+ if(tab===1){
+  const order=[...v.held,...v.qty.map((n,i)=>n===0?i:-1).filter(i=>i>=0)]
+  const body=order.map(i=>{
+   const q=v.q[i],n=v.qty[i],inBook=n>0,key=targets40[i],amt=v.pos[i]
+   const delta=v.marked&&inBook?amt-n*v.prev[i]:null
+   const detail=inBook?fmt(n,0)+(i===3?' 股':' 份')+' · 市值 '+fmt(amt)+' 元 · '+fmt(amt/v.eq*100,1)+'%':'未持仓'
+   const label=q?q.time.slice(0,8)+' '+(q.kind==='盘中'?'报价':q.kind):v.date.slice(5)+' 结算价'
+   return '<button class="pos50" onclick="jump(slot(\''+key+'\'))"><span><b>'+names40[i]+' ›</b><small>'+key.slice(2)+'</small></span><span><b>'+fmt(q?.price??v.prev[i],i===3?2:3)+'</b><small>'+label+'</small></span><span><b class="'+ink(q?.pct)+'">'+(q?pc(q.pct):'—')+'</b><small>'+(!inBook?'未持仓':delta==null?'结算持仓':signed(delta)+' 元')+'</small></span>'+(inBook?'<small class="quantity50">'+detail+'</small>':'')+'</button>'
+  }).join('')
+  put50(holdings,'<div class="cap50"><span>模拟标的</span><span>价格 / 时间</span><span>涨跌 / 持仓</span></div>'+body)
+ }
+ if(records.dataset.sync===a.sync&&records.dataset.tab===String(tab))return
+ records.dataset.sync=a.sync;records.dataset.tab=tab
+ records.replaceChildren()
  function row(title,detail,cls=''){const box=add(records,'div');add(box,'div',title,cls);add(box,'small',detail)}
  function trade(t,k,n,p,extra){
  row(t+'　'+(n>0?'买入':'卖出')+' '+k+' '+names[k],fmt(Math.abs(n),0)+(k==='601888'?' 股 · ':' 份 · ')+(tab===0?'开盘参考价 ':'模拟价 ')+fmt(p,3)+' · '+extra,n>0?'red':'green')}
@@ -2337,17 +2523,10 @@ function draw(){
  }
  if(!s.changes.length)row(s.at,a.cdf?.missing===s.at.slice(0,10)?'中免开盘未核实':'已检查，无需调仓')
  for(const [k,n,p,w] of s.changes)trade(s.at,k,n,p,'目标仓位 '+fmt(w*100,1)+'%')}
- if(tab===1){
- const items=codes.map((k,i)=>[k,names[k],a.units[i],a.lab.prev[i]])
- if(a.cdf)items.push(['601888','中国中免',a.cdf.shares,a.cdf.close])
- const held=items.filter(t=>t[2]>0)
- if(!held.length)row('当前空仓','可用现金占账户 100%')
- for(const [k,name,n,p] of held)row(name+' · '+k,fmt(n,0)+(k==='601888'?' 股':' 份')+'　市值 ¥'+fmt(n*p)+'　占比 '+fmt(100*n*p/eq,1)+'%')
- }
  if(tab===2)for(const [d,k,n,p,f] of [...a.orders].reverse())trade(d,k,n,p,'费用 '+fmt(f)+' 元')
  if(tab===3)for(const r of [...a.days].reverse())row(r[0]+'　净值 '+fmt(r[5]/a.initial,4),'资产 '+fmt(r[5])+' 元 · 累计收益 '+fmt((r[5]/a.initial-1)*100)+'%')
  if(!records.childElementCount)add(records,'small',[day<a.start?a.start+' 开始模拟，尚无买卖信号。':'暂无已记录信号，不能据此判断是否持有。','','暂无模拟成交。','尚无收盘净值。'][tab])
- el('paperNote').textContent=['信号时间为模型记录时间，盘中 MA20 观察不计入调仓。','持仓按模拟账本列示。','盘后按开盘价、滑点和费用重算，仅列成交日期。','每日按收盘估值，初始净值 1.0000。'][tab]
+ el('paperNote').textContent=['信号时间为模型记录时间，盘中 MA20 观察不计入调仓。','价格取自腾讯，盘中只使用 90 秒内的有效报价。持仓按账本列示，开盘信号须等盘后结算。','盘后按开盘价、滑点和费用重算，仅列成交日期。','每日按收盘估值，初始净值 1.0000。'][tab]
 }
 async function refresh(){
  const b=el('reloadPaper');if(b.disabled)return;b.disabled=true
@@ -2358,11 +2537,18 @@ async function refresh(){
  const x=await r.json()
  if(x.version!==1||x.model!=='V24-B'||x.initial!==500000||!Array.isArray(x.signals)||!Array.isArray(x.days)||!Array.isArray(x.orders)||x.units.length!==3||a&&x.sync<a.sync)throw Error()
  if(!x.lab||!Array.isArray(x.lab.history)||x.lab.history.length!==3)throw Error('分析数据缺失')
- a=x;ledgerFailed46=false;draw();dashboard(x);$('bad').textContent=![0,6].includes(new Date(clock().slice(0,10)).getUTCDay())&&clock().slice(0,10)>=x.start&&clock().slice(0,10)<=x.end&&clock().slice(11,16)>='09:40'&&!x.signals.some(q=>q.at.startsWith(clock().slice(0,10)))&&!x.lab.openingReviews?.some(r=>r.at.startsWith(clock().slice(0,10)))&&x.lab.next===clock().slice(0,10)&&x.lab.asof<clock().slice(0,10)?'尚无今日开盘记录，请勿按旧计划操作。':''
- }catch(err){console.warn(err);ledgerFailed46=true;$('risk49').hidden=true;plans46();if(report)refresh40();$('bad').textContent='账本同步失败，'+(a?'保留 '+a.sync+' 的记录。':'暂时无法核验调仓。');$('sync').textContent='账本读取失败，暂时无法核验信号';if(!report)$('hero').innerHTML='<section class="notice49 warn" role="status"><h2><i>!</i>账本未同步</h2>无法判断是否调仓，请点击上方刷新。</section>';el('paperTime').textContent='模拟记录更新失败，'+(a?'上次同步 '+a.sync:'请稍后重试')+'，请勿据此交易。'}
+ a=x;ledgerFailed46=false;draw()
+ try{dashboard(x)}catch(e){console.warn('部分模块刷新失败',e);$('sync').textContent='账本已读取，部分分析暂不可用'}
+ tick50();$('bad').textContent=![0,6].includes(new Date(clock().slice(0,10)).getUTCDay())&&clock().slice(0,10)>=x.start&&clock().slice(0,10)<=x.end&&clock().slice(11,16)>='09:40'&&!x.signals.some(q=>q.at.startsWith(clock().slice(0,10)))&&!x.lab.openingReviews?.some(r=>r.at.startsWith(clock().slice(0,10)))&&x.lab.next===clock().slice(0,10)&&x.lab.asof<clock().slice(0,10)?'尚无今日开盘记录，请勿按旧计划操作。':''
+ }catch(err){console.warn(err);ledgerFailed46=true;tick50();$('risk49').hidden=true;plans46();if(report)refresh40();$('bad').textContent='账本同步失败，'+(a?'保留 '+a.sync+' 的记录。':'暂时无法核验调仓。');$('sync').textContent='账本读取失败，暂时无法核验信号';if(!report)$('hero').innerHTML='<section class="notice49 warn" role="status"><h2><i>!</i>账本未同步</h2>无法判断是否调仓，请点击上方刷新。</section>';el('paperTime').textContent='模拟记录更新失败，'+(a?'上次同步 '+a.sync:'请稍后重试')+'，请勿据此交易。'}
  finally{clearTimeout(timer);b.disabled=false}
 }
-el('reloadPaper').onclick=refresh;refresh();setInterval(()=>{if(!document.hidden)refresh()},60000)
+redraw50=v=>{if(a&&a===report)draw(v)}
+el('reloadPaper').onclick=()=>{update();refresh()}
+setInterval(()=>{if(!document.hidden)tick50()},5000)
+window.addEventListener('online',()=>{update();refresh()})
+document.addEventListener('visibilitychange',tick50)
+refresh();setInterval(()=>{if(!document.hidden)refresh()},60000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
 })()
 </script>
