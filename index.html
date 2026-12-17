@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>潮汐 · 个人看盘 5.1</title>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>潮汐 · 个人看盘 5.1.1</title>
 <meta name="theme-color" content="#f4f7fb"><script>
 const rootEl=document.documentElement,systemTheme=matchMedia('(prefers-color-scheme:dark)')
 function pref(k,d){try{return localStorage.getItem('tide31-'+k)||d}catch{return d}}
@@ -315,7 +315,7 @@ details.fold38{margin:12px 0;border:1px solid var(--edge);border-radius:14px;pad
 #cross51 small{display:block;margin-top:4px;font-size:12px}
 #cross51 .result51{margin-top:4px;font-weight:600}
 #pulseDetail51{margin:9px 0 4px;line-height:1.7;white-space:pre-line;font-size:13px}
-</style><main><div id="shell"><div class="row"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#76eed2"/><path stroke="#093332" stroke-width="3.2" d="M6 21Q11 23 15 15T23 15T30 13M7 27Q13 28 17 21T24 21T30 20" fill="none"/></svg>潮汐 <small> 个人版　/　5.1</small></div><div id="nav"></div><select id="theme" aria-label="切换外观"><option value="light">浅色</option><option value="dark">深色</option><option value="auto">跟随系统</option></select></div><small id="tm"></small></div>
+</style><main><div id="shell"><div class="row"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#76eed2"/><path stroke="#093332" stroke-width="3.2" d="M6 21Q11 23 15 15T23 15T30 13M7 27Q13 28 17 21T24 21T30 20" fill="none"/></svg>潮汐 <small> 个人版　/　5.1.1</small></div><div id="nav"></div><select id="theme" aria-label="切换外观"><option value="light">浅色</option><option value="dark">深色</option><option value="auto">跟随系统</option></select></div><small id="tm"></small></div>
 <div id="bad" role="status"></div><div id="home" class="page">
 <div class="row title"><h1>今日概览</h1><button onclick="refreshAll()">↻　刷新</button></div>
 <div id="pulse"><span id="feedState"></span><button id="monitor51" onclick="go(5);document.getElementById('pulseDetail51').scrollIntoView({block:'center'})">核对云端监控…</button></div><div id="hero" class="hero"><article>读取云端账本…</article></div>
@@ -326,10 +326,10 @@ details.fold38{margin:12px 0;border:1px solid var(--edge);border-radius:14px;pad
 <p><b>盘前看计划</b>　“拟买 / 拟卖”按上次收盘估算，开盘时可能变化。</p>
 <p><b>开盘看信号</b>　红色买入、绿色卖出。蓝色等待检查，青色对勾表示已检查无需调仓。黄色感叹号表示数据待核实。标有“补查”时，系统错过了 09:30 至 09:40 的开盘检查，只核对已存计划和可用行情，不补发指令。</p>
 <div style="padding:9px 12px;border-radius:12px;background:#333463;color:white">示例演示 · 非今日信号<div class="item49"><strong class="buy">买入</strong>示例 ETF A<span>1,000 份 × ¥1.200</span></div><div class="item49"><strong class="sell">卖出</strong>示例 ETF B<span>500 份 × ¥2.100</span></div></div>
-<p><b>独立开盘核验</b>　保持网页在前台可按原规则核对开盘，结果单独展示，不写入账本。同日账本信号到达后，以账本为准。若结果有差异，页面会提醒核对。</p>
+<p><b>独立开盘核验</b>　即时监控按原规则核对开盘，结果单独展示，不写入账本。同日账本信号到达后，以账本为准。若结果有差异，页面会提醒核对。</p>
 <p><b>盘中看观察</b>　09:30 至 09:40 是开盘检查窗口。09:40 起，按原规则观察三只 ETF，午休暂停。盘中风险、入场观察等只作提醒。中国中免按原计划在开盘和盘后核对。</p>
 <p><b>盘后看成交</b>　点“模拟成交”核对股数、价格和费用。页面只记录模拟交易，预测涨跌和均线变化不会自动下单。</p>
-<p><b>微信通知</b>　网页核验只在本页显示。微信沿用 GitHub 定时检查，可能延迟。通道受理后仍需在微信核对是否收到。</p>
+<p><b>微信通知</b>　云端监控不依赖本页。交易时段每 3 秒核验一次，午休暂停。微信提醒按事件去重，遇到行情中断或通道异常可能延迟或漏报。</p>
 <button onclick="go(5);document.getElementById('notify49').scrollIntoView()">查看通知设置 ›</button></details>
 <div id="changes39"></div><div class="row title" id="watchHome"><h2 id="watchHeading">我的自选</h2><button onclick="go(1)">行情 ↗</button></div><small class="risk" id="persist"></small>
 <div id="quick" class="grid"></div>
@@ -408,10 +408,10 @@ details.fold38{margin:12px 0;border:1px solid var(--edge);border-radius:14px;pad
 <p>精选包含逐篇点评和关键词筛出的重点。标题提示由规则生成。异动比较最近收盘涨跌幅与此前 20 日均值，偏离达两倍标准差，或成交量达此前 20 日均量两倍时显示。未复权，异动不代表由消息引起。</p></details>
 <div id="list44"></div><button id="more44" hidden>更多</button></div>
 <div id="mine" class="page" hidden><h1>我的</h1><div class="twins"><article><b>行情与结算核对</b><div id="dates38"></div><div id="pulseDetail51">核对云端监控…</div><div id="health"></div><p><a href="https://github.com/llf7017/tide-etf-engine/actions" target="_blank" rel="noopener">查看 GitHub 运行与失败日志 ↗</a></p><small>盘中每 5 秒读取一次云端状态。若检查超过 20 秒或报价超过 30 秒，页面提示延迟。自选报价频率仅影响当前网页。513180 的波段入场缺少同刻 IOPV，只观察。</small></article>
-<article id="notify49"><b>微信通知</b><p>本页核验不会发送微信。GitHub 微信提醒独立运行，仍按下方分类设置。中免按开盘模拟调仓、收盘复盘及成交等原有分类发送。点击下方链接，登录仓库后将相应分类改为 true 开启或 false 关闭，提交后下次检查生效。</p><a class="link" href="https://github.com/llf7017/tide-etf-engine/edit/main/tide/preferences.json" target="_blank" rel="noopener">设置微信分类 ↗</a><p>盘前简报 · 开盘调仓 · 盘中风险 · 入场与均线 · 接近 20 日高点 · 异常放量 · 日内跌幅 · 收盘复盘 · 成交与周报 · 数据异常</p><small>执行故障另行告警。不会在此页面索取密钥。</small></article></div>
+<article id="notify49"><b>微信通知</b><p>即时微信状态见“行情与结算核对”。云端即时提醒包括开盘调仓、ETF 风险和入场观察、收复均线、日内跌幅达到 3% 及监控异常。下方分类设置适用于原 GitHub 定时任务。中免按开盘模拟调仓、收盘复盘及成交等原有分类发送。点击下方链接，登录仓库后将相应分类改为 true 开启或 false 关闭，提交后下次检查生效。</p><a class="link" href="https://github.com/llf7017/tide-etf-engine/edit/main/tide/preferences.json" target="_blank" rel="noopener">设置微信分类 ↗</a><p>盘前简报 · 开盘调仓 · 盘中风险 · 入场与均线 · 接近 20 日高点 · 异常放量 · 日内跌幅 · 收盘复盘 · 成交与周报 · 数据异常</p><small>执行故障另行告警。不会在此页面索取密钥。</small></article></div>
 <article><b>个人持仓计算器</b><p>在独立页面手动录入持仓。数据仅在当前设备计算，可用口令加密保存，不同步到云端。请勿输入券商账号和密码。</p><a class="link" href="./vault.html" rel="noopener" target="_blank">打开本机持仓工具 ↗</a></article>
 <article><b>关于数据</b><p>网页报价来自腾讯，盘后快照来自新浪、东方财富及 Yahoo Finance。后台以北京时间运行。开盘信号、盘中观察和盘后模拟成交各自记录。网页只读，不连接券商。</p><p><a href="https://github.com/llf7017/tide-etf-engine" target="_blank" rel="noopener">私有策略仓库 ↗</a></p></article></div>
-<footer>潮汐 5.1　/　北京时间　·　V24-B / V13 仅模拟，不自动下单。行情可能延迟。</footer></main>
+<footer>潮汐 5.1.1　/　北京时间　·　V24-B / V13 仅模拟，不自动下单。行情可能延迟。</footer></main>
 <script>
 const $=id=>document.getElementById(id),fmt=(v,d=2)=>v==null?'—':v.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d}),color=q=>q.pct>0?'red':q.pct<0?'green':'',pct=q=>q.pct==null?'—':(q.pct>0?'+':'')+fmt(q.pct)+'%',price=(q,d=3)=>fmt(q.price,d)
 let all={},snap,selected=0,period=0,count=56,hover=null,initialized=false
@@ -2899,13 +2899,13 @@ function opening(report,day,now,quotes,previous) {
  }
 })()
 
-const cloudLive51=false
+const cloudLive51=true
 // Read-only monitor. The trading plan, order book and stock quote loop are independent.
 ;(()=>{
 const endpoint='https://dlylwjxlpfuvlivpemns.supabase.co/functions/v1/tide-pulse'
 const assets={'159205':'创业板 ETF','589850':'科创 50 ETF','513180':'恒生科技 ETF'}
 const kinds={risk:'趋势风险',entry:'入场观察，待收盘确认',recover:'收复上行 20 日线',fall:'跌幅达到 3%',near:'接近 20 日高点',vol:'异常放量',clear:'风险缓和'}
-const channels={off:'未连接',ready:'已配置',failed:'发送失败',accepted:'已受理，送达待核对'}
+const channels={off:'未连接',ready:'已配置',failed:'提醒未确认受理',accepted:'通道已受理，请在微信核对送达'}
 const closedDays=['2027-01-01','2027-02-08','2027-02-09','2027-02-10','2027-02-11']
 const elem=id=>document.getElementById(id)
 function session(t){
@@ -3005,8 +3005,11 @@ function monitorState(now,p,problem){
  if(phase==='开盘检查'){
   if(now.slice(0,10)==='2026-12-25')return {text:'今日无联合开盘 · 09:40 起观察',tone:''}
   if(problem)return {text:'开盘检查 · '+problem,tone:'risk'}
+  if(p?.channel==='failed')return {text:'开盘检查 · 微信未确认受理',tone:'risk'}
   if(p?.opening&&!validOpening(p.opening,now,p.checked))return {text:'独立开盘核验 · 数据异常',tone:'risk'}
   if(!p?.opening&&(!p?.checked||session(p.checked)!==phase||ms(now)-ms(p.checked)>20000))return {text:'开盘检查 · 暂未收到核验记录',tone:'risk'}
+  if(p?.opening)return {text:'云端开盘核验 · '+p.opening.at.slice(11),tone:''}
+  if(p?.status==='partial'||p?.status==='error')return {text:'开盘检查 · 等待完整报价及计划',tone:'risk'}
   return {text:'开盘检查时段 · 09:40 起观察'+(p?.channel==='off'?' · 即时微信未连接':''),tone:''}
  }
  if(!isWatch(phase))return {text:'云端观察 · '+phase,tone:''}
@@ -3019,9 +3022,9 @@ function monitorState(now,p,problem){
  if(ms(now)-ms(p.checked)>20000)return warn('检查延迟 '+p.checked.slice(11))
  if(p.count!==3||p.status==='partial')return warn('核验不全'+(p.count==null?'':' '+p.count+'/3'))
  if(p.status!=='ok'||!p.quote||session(p.quote)!==phase||ms(now)-ms(p.quote)>30000)return warn('行情待核实')
- if(p.channel==='failed')return warn('通知失败')
+ if(p.channel==='failed')return warn('已查 '+p.checked.slice(11)+' · 微信未确认')
  if(!p.channel)return warn('通知状态未知')
- return {text:'云端已查 3/3 · '+p.checked.slice(11)+(p.channel==='off'?' · 即时微信未连接':''),tone:p.channel==='off'?'':'live51'}
+ return {text:'云端核验 ETF 3/3 · '+p.checked.slice(11)+(p.channel==='off'?' · 即时微信未连接':''),tone:p.channel==='off'?'':'live51'}
 }
 const eventString=e=>e.at.slice(11)+'　'+assets[e.code]+'　'+kinds[e.kind]+' · ¥'+e.price.toFixed(3)
 let last=null,problem='',pending=null,when=0,slot='',eventsKey=''
@@ -3049,6 +3052,7 @@ function paintPulse(now){
  if(desc&&enabled)d.push(desc)
  if(!enabled)d.push('本页可见时按新报价核验。切到后台或关闭后，仅保留原 GitHub 定时检查和微信提醒。')
  if(p){
+  d.push('交易时段每 3 秒检查，报价有延迟时以行情时间为准。')
   d.push('三只 ETF · 检查 '+(p.checked.slice(11)||'待核实')+' · 行情 '+(p.quote.slice(11)||'待核实'))
   d.push('即时微信'+(channels[p.channel]||'状态未知')+(problem?'（上次记录）':'')+' · 原 GitHub 微信通道独立运行')
  }
@@ -3065,7 +3069,8 @@ function paintPulse(now){
  }
  paintOpening(card)
  const unique=new Map()
- for(const e of [...(p?.events||[]),...(local?.events||[])]){
+ const observations=(local?.events||[]).filter(e=>p?.status!=='ok'||problem||e.at>p.checked||ms(now)-ms(p.checked)>20000)
+ for(const e of [...(p?.events||[]),...observations]){
   if(!validAt(e.at,now)||!isWatch(session(e.at)))continue
   const id=e.code+'-'+e.kind
   if(!unique.has(id)||unique.get(id).at>e.at)unique.set(id,e)
