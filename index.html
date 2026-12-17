@@ -604,7 +604,7 @@ function draw(){
  document.querySelector('.controls').hidden=$('toStudy').hidden=period===3
  $('marks').textContent=''
  $('focus').textContent=q.name;watchTools()
- const shown=quoteView(q,selected);$('last').className=color(shown);$('last').textContent=price(shown,digits)+'   '+pct(shown)+(shown.indicative?' · '+stampOf(shown):shown.archived?' · '+shown.stamp.slice(5)+' 收盘':shown.stale&&shown.price?' · 旧报价':'')
+ const shown=quoteView(q,selected);$('last').className=color(shown);$('last').textContent=price(shown,digits)+'   '+pct(shown)+(shown.indicative?' · '+stampOf(shown):shown.archived?' · '+shown.stamp.slice(5)+' 收盘':shown.stale&&shown.price?' · '+stampOf(shown):'')
  const w=cv.clientWidth,h=cv.clientHeight,dpr=devicePixelRatio||1
  cv.width=w*dpr;cv.height=h*dpr;ctx.scale(dpr,dpr)
  $('marks').hidden=period!==0||selected>=3
@@ -835,10 +835,11 @@ function quote50(q,now,hk=false){
  if(m<'09:30:00'||t<'09:30:00')return null
  let kind='盘中'
  if(m>=end){
-  if(t<end||t>(hk?'16:15:00':'15:10:00'))return null
+  if(t<end)return null
   kind='收盘快照'
  }else if(m>=mid&&m<'13:00:00'){
-  if(t<(hk?'11:59:00':'11:29:00')||t>(hk?'12:01:30':'11:31:30'))return null
+  // Tencent may republish the unchanged morning prices during the break.
+  if(t<(hk?'11:59:00':'11:29:00')||t>='13:00:00')return null
   kind='午间快照'
  }else if(q.stale||age>90000||m>='13:00:00'&&t<'13:00:00')return null
  return {price:q.price,base:q.base,time:t,kind,pct:100*(q.price/q.base-1)}
@@ -846,7 +847,7 @@ function quote50(q,now,hk=false){
 function mark50(a,raw,now,online=true,ledgerOK=true){
  const day=now.slice(0,10),D=a.days,last=D.at(-1),date=last?.[0]||'',base=last?.[5]??a.initial
  const qty=[...a.units,a.cdf?.shares],prev=[...a.lab.prev,a.cdf?.close],held=qty.map((n,i)=>n>0?i:-1).filter(i=>i>=0)
- const q=raw.map(x=>online?quote50(x,now):null),times=q.filter(Boolean).map(x=>x.time).sort()
+ const q=raw.map(x=>online?quote50(x,now):null),times=(held.length?held.map(i=>q[i]):q).filter(Boolean).map(x=>x.time).sort()
  const asOf=times[0]||'',kind=q.find(Boolean)?.kind,settled=date===day
  const opening=a.signals.find(s=>s.at.slice(0,10)===day)
  const pending=!settled&&(opening?.changes.length||a.cdf?.missing===day||(!opening&&a.lab.next===day&&(a.lab.goal!=null||['buy','sell'].includes(a.cdf?.plan?.action))&&now.slice(11,16)>='09:30'))
@@ -859,7 +860,7 @@ function mark50(a,raw,now,online=true,ledgerOK=true){
  else if(!valid)reason='账本待核对'
  else if(settled)reason='今日已结算'
  else if(day>a.end||day<a.start||[0,6].includes(new Date(day).getUTCDay())||now.slice(11,16)<'09:30')reason='非交易时段'
- else if(day>a.lab.next&&a.lab.next||Date.parse(day)-Date.parse(date)>4*86400000)reason='结算日期落后'
+ else if((a.lab.next&&day>a.lab.next)||Date.parse(day)-Date.parse(date)>4*86400000)reason='结算日期落后'
  else if(!asOf)reason='等待当日有效报价'
  else if(missing.length)reason='持仓缺价或昨收不符，暂停估值'
  const marked=!reason
@@ -2482,9 +2483,9 @@ function draw(v=account50(a)){
  const daily=v.pnl==null?'—':signed(v.pnl)
  const tag=v.marked?v.kind==='盘中'?'盘中估值':v.kind:v.settled?'收盘结算':'上次结算'
  const held=v.held.length
- const update=v.marked?v.day.slice(5)+' '+v.asOf:v.date||'待结算'
+ const update=v.marked?'报价时间 '+v.day.slice(5)+' '+v.asOf:v.date||'待结算'
  const pending=v.pending?'开盘有待核实的调仓，按原持仓估算，未计入新交易。':''
- const msg=(!v.marked&&!v.settled?v.reason+'。':'')+pending+(!held?'账本空仓，标的涨跌不影响现金。':v.marked?'按上次结算份额和最新有效报价估算。':'')
+ const msg=(!v.marked&&v.reason!=='今日已结算'?v.reason+'。':'')+pending+(!held?'账本空仓，标的涨跌不影响现金。':v.marked?'按上次结算份额和最新有效报价估算。':'')
  el('paperTime').textContent='持仓结算 '+(v.date||'待结算')+'　·　云端同步 '+a.sync.slice(5,16)
  el('paperTime').className=ledgerFailed46?'risk':''
  const dailyLabel=v.pending?'原持仓估算变动':v.marked?'今日估算盈亏':'今日盈亏'
@@ -2505,7 +2506,7 @@ function draw(v=account50(a)){
    const q=v.q[i],n=v.qty[i],inBook=n>0,key=targets40[i],amt=v.pos[i]
    const delta=v.marked&&inBook?amt-n*v.prev[i]:null
    const detail=inBook?fmt(n,0)+(i===3?' 股':' 份')+' · 市值 '+fmt(amt)+' 元 · '+fmt(amt/v.eq*100,1)+'%':'未持仓'
-   const label=q?q.time.slice(0,8)+' '+(q.kind==='盘中'?'报价':q.kind):v.date.slice(5)+' 结算价'
+   const label=q?q.time.slice(0,8)+' '+(q.kind==='盘中'?'报价':'快照'):v.date.slice(5)+' 结算价'
    return '<button class="pos50" onclick="jump(slot(\''+key+'\'))"><span><b>'+names40[i]+' ›</b><small>'+key.slice(2)+'</small></span><span><b>'+fmt(q?.price??v.prev[i],i===3?2:3)+'</b><small>'+label+'</small></span><span><b class="'+ink(q?.pct)+'">'+(q?pc(q.pct):'—')+'</b><small>'+(!inBook?'未持仓':delta==null?'结算持仓':signed(delta)+' 元')+'</small></span>'+(inBook?'<small class="quantity50">'+detail+'</small>':'')+'</button>'
   }).join('')
   put50(holdings,'<div class="cap50"><span>模拟标的</span><span>价格 / 时间</span><span>涨跌 / 持仓</span></div>'+body)
@@ -2526,7 +2527,7 @@ function draw(v=account50(a)){
  if(tab===2)for(const [d,k,n,p,f] of [...a.orders].reverse())trade(d,k,n,p,'费用 '+fmt(f)+' 元')
  if(tab===3)for(const r of [...a.days].reverse())row(r[0]+'　净值 '+fmt(r[5]/a.initial,4),'资产 '+fmt(r[5])+' 元 · 累计收益 '+fmt((r[5]/a.initial-1)*100)+'%')
  if(!records.childElementCount)add(records,'small',[day<a.start?a.start+' 开始模拟，尚无买卖信号。':'暂无已记录信号，不能据此判断是否持有。','','暂无模拟成交。','尚无收盘净值。'][tab])
- el('paperNote').textContent=['信号时间为模型记录时间，盘中 MA20 观察不计入调仓。','价格取自腾讯，盘中只使用 90 秒内的有效报价。持仓按账本列示，开盘信号须等盘后结算。','盘后按开盘价、滑点和费用重算，仅列成交日期。','每日按收盘估值，初始净值 1.0000。'][tab]
+ el('paperNote').textContent=['信号时间为模型记录时间，盘中 MA20 观察不计入调仓。','时间为腾讯报价更新时间。盘中仅用 90 秒内报价，午休和盘后显示快照。份额以结算为准。','盘后按开盘价、滑点和费用重算，仅列成交日期。','每日按收盘估值，初始净值 1.0000。'][tab]
 }
 async function refresh(){
  const b=el('reloadPaper');if(b.disabled)return;b.disabled=true
