@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>潮汐 · 个人看盘 5.1.1</title>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>潮汐 · 个人看盘 5.2</title>
 <meta name="theme-color" content="#f4f7fb"><script>
 const rootEl=document.documentElement,systemTheme=matchMedia('(prefers-color-scheme:dark)')
 function pref(k,d){try{return localStorage.getItem('tide31-'+k)||d}catch{return d}}
@@ -315,21 +315,21 @@ details.fold38{margin:12px 0;border:1px solid var(--edge);border-radius:14px;pad
 #cross51 small{display:block;margin-top:4px;font-size:12px}
 #cross51 .result51{margin-top:4px;font-weight:600}
 #pulseDetail51{margin:9px 0 4px;line-height:1.7;white-space:pre-line;font-size:13px}
-</style><main><div id="shell"><div class="row"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#76eed2"/><path stroke="#093332" stroke-width="3.2" d="M6 21Q11 23 15 15T23 15T30 13M7 27Q13 28 17 21T24 21T30 20" fill="none"/></svg>潮汐 <small> 个人版　/　5.1.1</small></div><div id="nav"></div><select id="theme" aria-label="切换外观"><option value="light">浅色</option><option value="dark">深色</option><option value="auto">跟随系统</option></select></div><small id="tm"></small></div>
+</style><main><div id="shell"><div class="row"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#76eed2"/><path stroke="#093332" stroke-width="3.2" d="M6 21Q11 23 15 15T23 15T30 13M7 27Q13 28 17 21T24 21T30 20" fill="none"/></svg>潮汐 <small> 个人版　/　5.2</small></div><div id="nav"></div><select id="theme" aria-label="切换外观"><option value="light">浅色</option><option value="dark">深色</option><option value="auto">跟随系统</option></select></div><small id="tm"></small></div>
 <div id="bad" role="status"></div><div id="home" class="page">
 <div class="row title"><h1>今日概览</h1><button onclick="refreshAll()">↻　刷新</button></div>
 <div id="pulse"><span id="feedState"></span><button id="monitor51" onclick="go(5);document.getElementById('pulseDetail51').scrollIntoView({block:'center'})">核对云端监控…</button></div><div id="hero" class="hero"><article>读取云端账本…</article></div>
 <div id="cross51" hidden role="status" aria-live="polite"></div>
-<div id="observations51" hidden><small>今日盘中观察 · 不触发调仓</small><b id="lastEvent51" aria-live="polite"></b><details id="more51" hidden><summary id="count51"></summary><div id="events51"></div></details></div>
+<div id="observations51" hidden><small id="watchLabel52">盘中观察 · 不触发调仓</small><b id="lastEvent51" aria-live="polite"></b><details id="more51" hidden><summary id="count51"></summary><div id="events51"></div></details></div>
 <button id="risk49" hidden onclick="open49(4)"></button>
 <details id="guide49"><summary>查看买卖提醒示例与微信说明</summary>
 <p><b>盘前看计划</b>　“拟买 / 拟卖”按上次收盘估算，开盘时可能变化。</p>
 <p><b>开盘看信号</b>　红色买入、绿色卖出。蓝色等待检查，青色对勾表示已检查无需调仓。黄色感叹号表示数据待核实。标有“补查”时，系统错过了 09:30 至 09:40 的开盘检查，只核对已存计划和可用行情，不补发指令。</p>
 <div style="padding:9px 12px;border-radius:12px;background:#333463;color:white">示例演示 · 非今日信号<div class="item49"><strong class="buy">买入</strong>示例 ETF A<span>1,000 份 × ¥1.200</span></div><div class="item49"><strong class="sell">卖出</strong>示例 ETF B<span>500 份 × ¥2.100</span></div></div>
-<p><b>独立开盘核验</b>　即时监控按原规则核对开盘，结果单独展示，不写入账本。同日账本信号到达后，以账本为准。若结果有差异，页面会提醒核对。</p>
-<p><b>盘中看观察</b>　09:30 至 09:40 是开盘检查窗口。09:40 起，按原规则观察三只 ETF，午休暂停。盘中风险、入场观察等只作提醒。中国中免按原计划在开盘和盘后核对。</p>
+<p><b>独立开盘核验</b>　09:15 起观察竞价，09:30 起核验计划。首页会标明核验来源，核验结果不改写持仓。同日账本信号到达后，以账本为准。若结果有差异，页面会提醒核对。</p>
+<p><b>盘中看观察</b>　09:30 至 09:40 是开盘检查窗口。09:40 起，按原规则观察三只 ETF，午休暂停。盘中风险、入场观察等只作提醒。中国中免盘中核对行情和 3% 跌幅，调仓仍按 V13 原计划。</p>
 <p><b>盘后看成交</b>　点“模拟成交”核对股数、价格和费用。页面只记录模拟交易，预测涨跌和均线变化不会自动下单。</p>
-<p><b>微信通知</b>　云端监控不依赖本页。交易时段每 3 秒核验一次，午休暂停。微信提醒按事件去重，遇到行情中断或通道异常可能延迟或漏报。</p>
+<p><b>微信通知</b>　云端监控不依赖本页。交易时段每 3 秒核验一次，午休暂停。同一标的同类提醒每分钟最多两次，风险解除后可再次触发。未受理时最多重试两次，已失效或过期的提醒不补发。</p>
 <button onclick="go(5);document.getElementById('notify49').scrollIntoView()">查看通知设置 ›</button></details>
 <div id="changes39"></div><div class="row title" id="watchHome"><h2 id="watchHeading">我的自选</h2><button onclick="go(1)">行情 ↗</button></div><small class="risk" id="persist"></small>
 <div id="quick" class="grid"></div>
@@ -407,11 +407,11 @@ details.fold38{margin:12px 0;border:1px solid var(--edge);border-radius:14px;pad
 <div id="sources44"></div>
 <p>精选包含逐篇点评和关键词筛出的重点。标题提示由规则生成。异动比较最近收盘涨跌幅与此前 20 日均值，偏离达两倍标准差，或成交量达此前 20 日均量两倍时显示。未复权，异动不代表由消息引起。</p></details>
 <div id="list44"></div><button id="more44" hidden>更多</button></div>
-<div id="mine" class="page" hidden><h1>我的</h1><div class="twins"><article><b>行情与结算核对</b><div id="dates38"></div><div id="pulseDetail51">核对云端监控…</div><div id="health"></div><p><a href="https://github.com/llf7017/tide-etf-engine/actions" target="_blank" rel="noopener">查看 GitHub 运行与失败日志 ↗</a></p><small>盘中每 5 秒读取一次云端状态。若检查超过 20 秒或报价超过 30 秒，页面提示延迟。自选报价频率仅影响当前网页。513180 的波段入场缺少同刻 IOPV，只观察。</small></article>
-<article id="notify49"><b>微信通知</b><p>即时微信状态见“行情与结算核对”。云端即时提醒包括开盘调仓、ETF 风险和入场观察、收复均线、日内跌幅达到 3% 及监控异常。下方分类设置适用于原 GitHub 定时任务。中免按开盘模拟调仓、收盘复盘及成交等原有分类发送。点击下方链接，登录仓库后将相应分类改为 true 开启或 false 关闭，提交后下次检查生效。</p><a class="link" href="https://github.com/llf7017/tide-etf-engine/edit/main/tide/preferences.json" target="_blank" rel="noopener">设置微信分类 ↗</a><p>盘前简报 · 开盘调仓 · 盘中风险 · 入场与均线 · 接近 20 日高点 · 异常放量 · 日内跌幅 · 收盘复盘 · 成交与周报 · 数据异常</p><small>执行故障另行告警。不会在此页面索取密钥。</small></article></div>
+<div id="mine" class="page" hidden><h1>我的</h1><div class="twins"><article><b>行情与结算核对</b><div id="dates38"></div><div id="pulseDetail51">核对云端监控…</div><div id="health"></div><p><a href="https://github.com/llf7017/tide-etf-engine/actions" target="_blank" rel="noopener">查看 GitHub 运行与失败日志 ↗</a></p><small>竞价及盘中每 3 秒读取云端状态。若检查超过 20 秒或报价超过 30 秒，页面提示延迟。自选报价频率仅影响当前网页。513180 的波段入场缺少同刻 IOPV，只观察。</small></article>
+<article id="notify49"><b>微信通知</b><p>即时微信状态见“行情与结算核对”。云端即时提醒包括开盘调仓、ETF 风险和入场观察、收复均线、日内跌幅达到 3% 及监控异常。下方分类设置适用于原 GitHub 定时任务。中免也参与 3% 跌幅观察。服务受理后，手机送达时间仍以微信为准。点击下方链接，登录仓库后将相应分类改为 true 开启或 false 关闭，提交后下次检查生效。</p><a class="link" href="https://github.com/llf7017/tide-etf-engine/edit/main/tide/preferences.json" target="_blank" rel="noopener">设置微信分类 ↗</a><p>盘前简报 · 开盘调仓 · 盘中风险 · 入场与均线 · 接近 20 日高点 · 异常放量 · 日内跌幅 · 收盘复盘 · 成交与周报 · 数据异常</p><small>执行故障另行告警。不会在此页面索取密钥。</small></article></div>
 <article><b>个人持仓计算器</b><p>在独立页面手动录入持仓。数据仅在当前设备计算，可用口令加密保存，不同步到云端。请勿输入券商账号和密码。</p><a class="link" href="./vault.html" rel="noopener" target="_blank">打开本机持仓工具 ↗</a></article>
 <article><b>关于数据</b><p>网页报价来自腾讯，盘后快照来自新浪、东方财富及 Yahoo Finance。后台以北京时间运行。开盘信号、盘中观察和盘后模拟成交各自记录。网页只读，不连接券商。</p><p><a href="https://github.com/llf7017/tide-etf-engine" target="_blank" rel="noopener">私有策略仓库 ↗</a></p></article></div>
-<footer>潮汐 5.1.1　/　北京时间　·　V24-B / V13 仅模拟，不自动下单。行情可能延迟。</footer></main>
+<footer>潮汐 5.2　/　北京时间　·　V24-B / V13 仅模拟，不自动下单。行情可能延迟。</footer></main>
 <script>
 const $=id=>document.getElementById(id),fmt=(v,d=2)=>v==null?'—':v.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d}),color=q=>q.pct>0?'red':q.pct<0?'green':'',pct=q=>q.pct==null?'—':(q.pct>0?'+':'')+fmt(q.pct)+'%',price=(q,d=3)=>fmt(q.price,d)
 let all={},snap,selected=0,period=0,count=56,hover=null,initialized=false
@@ -991,6 +991,7 @@ async function update(){
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){failures=0;update();if(active===1&&period>=3&&!targetDate)refreshMin(activeCode)}})
 const pages=['home','market','decision','account','news','mine'],labels=['首页','行情','决策','账户','资讯','我的'],icons=['M3 10 L12 3 21 10 V21 H15 V14 H9 V21 H3 Z','M5 5V20 M2 9H8V15H2Z M16 2V19 M13 5H19V13H13Z','M3 12A9 9 0 1 0 12 3A9 9 0 0 0 3 12 M12 12L21 3 M7 12A5 5 0 1 0 12 7','M3 6L18 3V7M3 7H21V20H3Z M21 11H15V16H21','M4 3H20V21H4Z M8 8H16 M8 12H16 M8 16H13','M12 12A4 4 0 1 1 12.01 12 M4 21Q4 15 12 15T20 21']
+let openState52=null
 let report,lab,month='',active=0
 const shNames=['创业板','科创50','恒生科技'],tickers=codes.slice(0,3).map(k=>k.slice(2)),sectorNames='上证能源 上证材料 上证工业 上证可选 上证消费 上证医药 上证金融 上证信息 上证电信 上证公用 上证红利 中证银行 中证煤炭 中证白酒 中证军工 证券公司 沪深300 半导体ETF 人工智能ETF 机器人ETF 新能源ETF 生物医药ETF 通信ETF'.split(' ')
 const pc=n=>pct({pct:n}),ink=n=>color({pct:n}),txt=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),line=(a,b,c='')=>'<div class="line"><div>'+a+'</div><b class="'+c+'">'+b+'</b></div>',stat=(a,b,c='')=>'<div><small>'+a+'</small><b class="'+c+'">'+b+'</b></div>',hint=t=>'<div class="hint">'+t+'</div>',tag=t=>'<span class="tag">'+t+'</span>'
@@ -1281,6 +1282,9 @@ function decisions(eq){
  $('flags').innerHTML=lab.flags.slice().reverse().map(([t,c,f,p,e])=>line(c+' · '+(e?'收盘':'盘中')+'<small>'+t+'</small>',['风险解除','收复 MA20','入场观察','趋势风险'][f]+'　'+fmt(p,3))).join('')||'尚无盘中观察记录'
 }
 let ledgerFailed46=false,marketFailed46=false
+function openState52For(a,now){
+ return typeof openState52!=='undefined'&&openState52?.day===now.slice(0,10)&&a?.lab?openState52:null
+}
 function check46(a,data,t){
  const l=a.lab,d=l.asof,b=a.cdf,today=t.slice(0,10)
  if(ledgerFailed46||marketFailed46)return '同步失败，暂停展示计划'
@@ -1381,7 +1385,19 @@ function notice49(a,now,msg){
 function paintBrief(a,msg){
  const last=a.days.at(-1),prev=a.days.at(-2)?.[5]??a.initial
  const change=last?last[5]-prev:null
- const z=notice49(a,clock(),msg),esc=txt
+ const z=notice49(a,clock(),msg),esc=txt,op=typeof openState52For==='function'?openState52For(a,clock()):null
+ if(op){
+  const done=a.lab.asof===op.day
+  if(op.conflict){
+   z.state='warn';z.title='开盘结果待复核';z.note=op.title+'，请核对模拟账本。';z.link=5;z.cta='查看核验状态';z.rows=[]
+  }else if(!a.signals.some(v=>v.at.startsWith(op.day))&&!a.orders.some(v=>v[0]===op.day)&&!ledgerFailed46&&navigator.onLine){
+   z.state=op.changes.length?'trade':'clear'
+   z.title=op.changes.length?'开盘模拟调整 '+op.changes.length+' 项':'开盘已核验，无需调仓'
+   z.note=op.source+' '+op.at.slice(11)+' 核验 · '+(done?'账本已结算':'账本记录待同步')+(op.changes.length?' · 仅为开盘参考，未确认成交':' · 本次没有买卖指令')
+   z.cta='查看核验记录';z.link=0
+   z.rows=op.changes.map(([k,n,p])=>[n>0?'拟买':'拟卖',({'159205':'创业板 ETF','589850':'科创50 ETF','513180':'恒生科技 ETF','601888':'中国中免'})[k],fmt(Math.abs(n),0)+(k==='601888'?' 股':' 份')+' × ¥'+fmt(p,k==='601888'?2:3),n>0?'buy':'sell'])
+  }
+ }
  const html='<section class="notice49 '+z.state+'"><div role="status"><div class="top49"><span>模拟账本　·　开盘与成交</span><span>'+esc(z.stamp)+'</span></div>'+
  '<h2><i aria-hidden="true">'+({wait:'◷',review:'↻',warn:'!',trade:'↕',clear:'✓'})[z.state]+'</i>'+esc(z.title)+'</h2><div class="desc49">'+esc(z.note)+'</div>'+
  z.rows.map(([label,name,value,tone])=>'<div class="item49"><strong class="'+tone+'">'+esc(label)+'</strong><b>'+esc(name)+'</b><span>'+esc(value)+'</span></div>').join('')+'</div>'+
@@ -2064,7 +2080,7 @@ function dashboard(a){
  plans46();compare38();ledger39(a)
 
 
- $('health').innerHTML=line('看板同步',a.sync)+line('账本内最近检查',a.checked)+'<div id="quoteTime50"></div>'+line('模拟结算',a.ledger)+line('开盘检查',check)+line('模拟期间',a.start+' 至 '+a.end)+line('版本','5.1 个人版 · V24-B / V13')+hint('截至最近成功同步。若行情领先账本，可能仍在等待盘后结算。')
+ $('health').innerHTML=line('看板同步',a.sync)+line('账本内最近检查',a.checked)+'<div id="quoteTime50"></div>'+line('模拟结算',a.ledger)+line('开盘检查','<span id="check52">'+check+'</span>')+line('模拟期间',a.start+' 至 '+a.end)+line('版本','5.2 个人版 · V24-B / V13')+hint('截至最近成功同步。若行情领先账本，可能仍在等待盘后结算。')
  quick(snap);statusBar();heat();portfolio();audit();if(active===1)draw();if(snap)tiles(snap)
 }
 function portfolio(){
@@ -2531,13 +2547,22 @@ function draw(v=account50(a)){
   }).join('')
   put50(holdings,'<div class="cap50"><span>模拟标的</span><span>价格 / 时间</span><span>涨跌 / 持仓</span></div>'+body)
  }
- if(records.dataset.sync===a.sync&&records.dataset.tab===String(tab))return
+ const verified=typeof openState52For==='function'?openState52For(a,clock()):null,stamp52=JSON.stringify(verified)
+ if(records.dataset.sync===a.sync&&records.dataset.tab===String(tab)&&records.dataset.open52===stamp52)return
+ records.dataset.open52=stamp52
  records.dataset.sync=a.sync;records.dataset.tab=tab
  records.replaceChildren()
  function row(title,detail,cls=''){const box=add(records,'div');add(box,'div',title,cls);add(box,'small',detail)}
  function trade(t,k,n,p,extra){
  row(t+'　'+(n>0?'买入':'卖出')+' '+k+' '+names[k],fmt(Math.abs(n),0)+(k==='601888'?' 股 · ':' 份 · ')+(tab===0?'开盘参考价 ':'模拟价 ')+fmt(p,3)+' · '+extra,n>0?'red':'green')}
- if(tab===0)for(const s of [...a.signals,...(a.lab.openingReviews||[]).filter(r=>!a.signals.some(x=>x.at.slice(0,10)===r.at.slice(0,10)))].sort((u,v)=>v.at.localeCompare(u.at))){
+ if(tab===0&&verified&&!a.signals.some(s=>s.at.startsWith(verified.day))){
+   if(verified.conflict)row('开盘结果待复核',verified.title,'risk')
+   else{
+    row(verified.at+' · '+verified.source+'核验',verified.changes.length?'模拟计划，成交以账本为准':'已核验，无需调仓')
+    for(const [k,n,p,w] of verified.changes)trade(verified.at,k,n,p,'独立核验，未计入成交')
+   }
+ }
+ if(tab===0)for(const s of [...a.signals,...(a.lab.openingReviews||[]).filter(r=>r.at.slice(0,10)!==verified?.day&&!a.signals.some(x=>x.at.slice(0,10)===r.at.slice(0,10)))].sort((u,v)=>v.at.localeCompare(u.at))){
  if(!Array.isArray(s.changes)){
   row(s.at+' · 开盘补查', (s.result==='no_plan'?s.asof+' 收盘未安排买卖':s.result==='pending'?'原计划有目标，未确认开盘执行':'计划数据不足')+'。'+(s.prices?'已核对行情及昨收':'行情未完整核对')+'。错过开盘窗口，未补发指令。','risk')
   continue
@@ -2561,7 +2586,7 @@ async function refresh(){
  if(!x.lab||!Array.isArray(x.lab.history)||x.lab.history.length!==3)throw Error('分析数据缺失')
  a=x;ledgerFailed46=false;draw()
  try{dashboard(x)}catch(e){console.warn('部分模块刷新失败',e);$('sync').textContent='账本已读取，部分分析暂不可用'}
- tick50();$('bad').textContent=![0,6].includes(new Date(clock().slice(0,10)).getUTCDay())&&clock().slice(0,10)>=x.start&&clock().slice(0,10)<=x.end&&clock().slice(11,16)>='09:40'&&!x.signals.some(q=>q.at.startsWith(clock().slice(0,10)))&&!x.lab.openingReviews?.some(r=>r.at.startsWith(clock().slice(0,10)))&&x.lab.next===clock().slice(0,10)&&x.lab.asof<clock().slice(0,10)?'尚无今日开盘记录，请勿按旧计划操作。':''
+ tick50();$('bad').textContent=!openState52For(x,clock())&&![0,6].includes(new Date(clock().slice(0,10)).getUTCDay())&&clock().slice(0,10)>=x.start&&clock().slice(0,10)<=x.end&&clock().slice(11,16)>='09:40'&&!x.signals.some(q=>q.at.startsWith(clock().slice(0,10)))&&!x.lab.openingReviews?.some(r=>r.at.startsWith(clock().slice(0,10)))&&x.lab.next===clock().slice(0,10)&&x.lab.asof<clock().slice(0,10)?'尚无今日开盘记录，请勿按旧计划操作。':''
  }catch(err){console.warn(err);ledgerFailed46=true;tick50();$('risk49').hidden=true;plans46();if(report)refresh40();$('bad').textContent='账本同步失败，'+(a?'保留 '+a.sync+' 的记录。':'暂时无法核验调仓。');$('sync').textContent='账本读取失败，暂时无法核验信号';if(!report)$('hero').innerHTML='<section class="notice49 warn" role="status"><h2><i>!</i>账本未同步</h2>无法判断是否调仓，请点击上方刷新。</section>';el('paperTime').textContent='模拟记录更新失败，'+(a?'上次同步 '+a.sync:'请稍后重试')+'，请勿据此交易。'}
  finally{clearTimeout(timer);b.disabled=false}
 }
@@ -2583,7 +2608,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()}
 <script>
 // Local calculations use market data already fetched by this tab. No persistence to the ledger.
 const localPulse51=(()=>{
- const {scan,prepare}=(()=>{
+ const {scan,prepare,observe}=(()=>{
  // Mirrors monitor.run('watch') only. The caller owns the exchange calendar,
 // market session / freshness checks, delivery preferences and persistent state.
 const names = {sz159205: '创业板ETF', sh589850: '科创50ETF', sh513180: '恒生科技ETF'}
@@ -2701,7 +2726,47 @@ function scan(prepared, day, quotes, seen = []) {
   return {coverage: valid.length, valid, events, seen: next}
 }
 
- return {scan,prepare}
+// scan() and the execution planner stay unchanged. Re-evaluate the original
+// predicates independently from the daily ledger of notifications.
+function observe(x,prices,stockBase,watchETF=true){
+ const {day,prepared}=x
+ const seen=x.seen||[]
+ const history=watchETF?scan(prepared,day,prices,seen):{valid:[],events:[],seen}
+ const current=watchETF?scan(prepared,day,prices,seen.filter(s=>!s.startsWith(day)||s.endsWith('period'))):{events:[]}
+ x.seen=history.seen
+ x.live52??={}
+ x.marks52??={}
+ x.batch52=[]
+ x.active52=[]
+ const events=[],valid=[...history.valid]
+ const stock=prices.sh601888
+ const observed=Number.isFinite(stockBase)&&stockBase>0&&stock?.volume>0&&stock.close>0&&
+  Number.isFinite(stock.base)&&Math.abs(stock.base-stockBase)<=.0051
+ if(observed) valid.push('sh601888')
+ for(const k of valid){
+  const q=prices[k],code=k.slice(2),price=q.close,at=day+' '+q.stamp
+  const previous=x.live52[code]||{},next={}
+  let rows=current.events.filter(r=>r.code===code&&['risk','entry','recover','fall'].includes(r.kind))
+  if(k==='sh601888'&&price<=.97*q.base)rows.push({code,kind:'fall',at,price,message:'中国中免 601888 '+q.stamp+' '+price.toFixed(2)+' · 较昨收下跌至少3%，仅观察，不调整 V13。'})
+  for(const r of rows){
+   const kind=r.kind
+   next[kind]=previous[kind]||at
+   const row={...r,key:[code,kind,next[kind]].join('/'),since:next[kind]}
+   x.active52.push(row)
+   if(!previous[kind]){events.push(row);x.batch52.push(row)}
+  }
+  if(previous.risk&&!next.risk&&!next.entry&&!next.recover){
+   events.push({code,kind:'clear',at,price,key:code+'/clear/'+at})
+  }
+  x.live52[code]=next
+  x.marks52[code]={at,price}
+ }
+ events.push(...history.events.filter(e=>e.kind==='near'||e.kind==='vol'))
+ x.events=[...events,...(x.events||[])].slice(0,64)
+ return {valid:history.valid,stock:!!observed,events}
+}
+
+ return {scan,prepare,observe}
  })()
  const {opening}=(()=>{
  // The opening check reads yesterday's published plan. It never selects weights,
@@ -2854,7 +2919,7 @@ function opening(report,day,now,quotes,previous) {
   if(date!==d){
    state={day:d,events:[],seen:[],opening:null};date=d;prep=null;latest={};cached=[]
   }
-  state.coverage=0;state.at=null;state.step=null
+  state.coverage=0;state.at=null;state.step=null;state.active52=[]
   const opens=hm>='09:30'&&hm<'09:40'
   if(!trade(d)||d<'2026-12-16'||d>'2027-03-15'||hm<'09:30'||hm>='15:00'||hm>='11:30'&&hm<'13:00'||!snap||failures||!navigator.onLine||document.hidden)return state
   if(opens&&d==='2026-12-25')return state
@@ -2884,11 +2949,12 @@ function opening(report,day,now,quotes,previous) {
    }
    state.step=state.opening?'已核验':'待齐价'
   }else{
-   const result=scan(prep,d,qs,state.seen)
-   state.seen=result.seen;state.coverage=result.coverage
-   const fresh=result.events.filter(e=>!['near','vol'].includes(e.kind))
-   if(fresh.length)state.events=[...fresh,...state.events].slice(0,22)
-   state.step=result.coverage+'/3'
+   const c=quote(customQuote(slot('sh601888')),now,mark)
+   if(c&&!customMarks.sh601888)qs.sh601888=c
+   state.prepared=prep
+   const result=observe(state,qs,report?.cdf?.asof===prev?report.cdf.close:null)
+   state.coverage=result.valid.length
+   state.step=result.valid.length+'/3'
    state.at=result.valid.map(k=>qs[k].stamp).sort()[0]||''
   }
   return state
@@ -2903,16 +2969,16 @@ const cloudLive51=true
 // Read-only monitor. The trading plan, order book and stock quote loop are independent.
 ;(()=>{
 const endpoint='https://dlylwjxlpfuvlivpemns.supabase.co/functions/v1/tide-pulse'
-const assets={'159205':'创业板 ETF','589850':'科创 50 ETF','513180':'恒生科技 ETF'}
+const assets={'601888':'中国中免','159205':'创业板 ETF','589850':'科创 50 ETF','513180':'恒生科技 ETF'}
 const kinds={risk:'趋势风险',entry:'入场观察，待收盘确认',recover:'收复上行 20 日线',fall:'跌幅达到 3%',near:'接近 20 日高点',vol:'异常放量',clear:'风险缓和'}
-const channels={off:'未连接',ready:'已配置',failed:'提醒未确认受理',accepted:'通道已受理，请在微信核对送达'}
+const channels={pending:'正在发送或等待重试',off:'未连接',ready:'已配置',failed:'提醒未确认受理',accepted:'通道已受理，请在微信核对送达'}
 const closedDays=['2027-01-01','2027-02-08','2027-02-09','2027-02-10','2027-02-11']
 const elem=id=>document.getElementById(id)
 function session(t){
  const d=t.slice(0,10),hm=t.slice(11,16)
  if(d<'2026-12-16'||d>'2027-03-15')return '本期模拟时段外'
  if([0,6].includes(new Date(d).getUTCDay())||closedDays.includes(d))return '休市'
- return hm<'09:30'?'盘前':hm<'09:40'?'开盘检查':hm<'11:30'?'上午':hm<'13:00'?'午休':hm<'15:00'?'下午':'盘后'
+ return hm<'09:15'?'盘前':hm<'09:25'?'竞价':hm<'09:30'?'开盘待市':hm<'09:40'?'开盘检查':hm<'11:30'?'上午':hm<'13:00'?'午休':hm<'15:00'?'下午':'盘后'
 }
 const isWatch=s=>s==='上午'||s==='下午'
 const ms=t=>Date.parse(t.replace(' ','T')+'+08:00')
@@ -2995,10 +3061,15 @@ function paintOpening(card){
 }
 function readPulse(x,now){
  if(!x||x.day!==now.slice(0,10)||!['ok','partial','stale','error','idle'].includes(x.status)||!Array.isArray(x.events))return null
- const events=x.events.filter(e=>e&&typeof e.code==='string'&&Object.hasOwn(assets,e.code)&&typeof e.kind==='string'&&Object.hasOwn(kinds,e.kind)&&validAt(e.at,now)&&isWatch(session(e.at))&&Number.isFinite(e.price)&&e.price>0&&e.price<1e7).sort((a,b)=>b.at.localeCompare(a.at))
+ const events=x.events.filter(e=>valid52(e,now)).sort((a,b)=>b.at.localeCompare(a.at))
+ const active=Array.isArray(x.active)?x.active.filter(e=>valid52(e,now)&&['risk','fall','entry','recover'].includes(e.kind)):[]
+ const validMark=r=>r&&validAt(r.at,now)&&Number.isFinite(r.price)&&r.price>0&&r.price<1e7
+ const stock=validMark(x.stock)?x.stock:null
+ const auction=Array.isArray(x.auction)?x.auction.filter(r=>validMark(r)&&Object.hasOwn(assets,r.code)):[]
+ const receipt=x.receipt&&validAt(x.receipt.at,now)&&Number.isInteger(x.receipt.attempts)&&['failed','accepted','sending'].includes(x.receipt.state)?x.receipt:null
  const count=x.total===3&&Number.isInteger(x.coverage)&&x.coverage>=0&&x.coverage<=3?x.coverage:null
  const channel=typeof x.notify==='string'&&Object.hasOwn(channels,x.notify)?x.notify:''
- return {day:x.day,status:x.status,count,events,channel,opening:x.opening??null,checked:validAt(x.checked,now)?x.checked:'',quote:validAt(x.quoteAt,now)?x.quoteAt:''}
+ return {version:x.version,day:x.day,status:x.status,count,events,active,channel,stock,auction,receipt,opening:x.opening??null,checked:validAt(x.checked,now)?x.checked:'',quote:validAt(x.quoteAt,now)?x.quoteAt:''}
 }
 function monitorState(now,p,problem){
  const phase=session(now)
@@ -3026,10 +3097,109 @@ function monitorState(now,p,problem){
  if(!p.channel)return warn('通知状态未知')
  return {text:'云端核验 ETF 3/3 · '+p.checked.slice(11)+(p.channel==='off'?' · 即时微信未连接':''),tone:p.channel==='off'?'':'live51'}
 }
-const eventString=e=>e.at.slice(11)+'　'+assets[e.code]+'　'+kinds[e.kind]+' · ¥'+e.price.toFixed(3)
-let last=null,problem='',pending=null,when=0,slot='',eventsKey=''
+const eventString=e=>e.at.slice(11)+'　'+assets[e.code]+'　'+kinds[e.kind]+' · ¥'+e.price.toFixed(e.code==='601888'?2:3)
+let service52=false,last=null,problem='',pending=null,when=0,slot='',eventsKey=''
+// One opening result across the home card, account and health views.
+function unify52(card,result,now,onPage){
+ if(typeof openState52==='undefined')return
+ const o=result?.opening,day=now.slice(0,10)
+ const verified=result?.day===day&&validOpening(o,now,result?.checked)
+ const conflict=card?.warning===true
+ const next=verified||conflict?{day,at:verified?o.at:'',changes:verified?o.changes:[],conflict,source:onPage?'本页':'云端',title:conflict?card.title:''}:null
+ if(JSON.stringify(openState52)!==JSON.stringify(next)){
+   openState52=next
+   if(typeof refreshNotice49==='function')refreshNotice49()
+   if(typeof redraw50==='function'&&typeof account50==='function'&&typeof report!=='undefined'&&report?.lab)redraw50(account50(report))
+ }
+ if(next&&typeof report!=='undefined'&&report?.lab){
+  const health=elem('check52')
+  if(health)health.textContent=next.conflict?'核验不一致，待复核':(next.source+' '+next.at.slice(11)+' · '+(next.changes.length?'有模拟调整':'无需调仓'))
+  const alert=elem('bad')
+  if(alert?.textContent?.startsWith('尚无今日开盘记录'))alert.textContent=''
+ }
+}
+function valid52(e,now){
+ return e&&typeof e.code==='string'&&typeof e.kind==='string'&&Object.hasOwn(assets,e.code)&&Object.hasOwn(kinds,e.kind)&&validAt(e.at,now)&&
+  (isWatch(session(e.at))||e.code==='601888'&&e.kind==='fall'&&session(e.at)==='开盘检查')&&(e.code!=='601888'||e.kind==='fall')&&
+  Number.isFinite(e.price)&&e.price>0&&e.price<1e7
+}
+function monitor52(now,p,problem){
+ const phase=session(now),fresh=p?.checked&&session(p.checked)===phase&&ms(now)-ms(p.checked)<=20000
+ const stock=p?.stock
+ if(phase==='盘前'){
+  if(['连接失败','网络离线'].includes(problem))return {text:'云端 · '+problem,tone:'risk'}
+  return {text:'云端待机 · 09:15 开始核验',tone:''}
+ }
+ if(phase==='竞价'||phase==='开盘待市'){
+  const count=(p?.auction||[]).filter(r=>session(r.at)===phase&&ms(now)-ms(r.at)<=15000).length
+  const label=phase==='竞价'?'竞价参考':'开盘待市'
+  return problem||!fresh?{text:label+' · '+(problem||'等待核验'),tone:'risk'}:
+   {text:label+' '+count+'/4 · '+p.checked.slice(11),tone:''}
+ }
+ if((phase==='开盘检查'||isWatch(phase))&&p?.version==='5.2'&&!problem){
+   const warn=s=>({text:'云端 · '+s,tone:'risk'})
+   if(!fresh)return warn('检查延迟或待核验')
+   if(p.channel==='failed')return warn('有微信未确认 · '+p.checked.slice(11))
+   if(p.channel==='pending')return {text:'微信待回执 · '+p.checked.slice(11),tone:''}
+   if(p.status==='error')return warn('行情核验异常')
+   if(!stock||session(stock.at)!==phase||ms(now)-ms(stock.at)>30000)return warn('中免行情待核实 · ETF '+(p.count??0)+'/3')
+   if(p.count!==3)return warn('核验不全 · '+((p.count??0)+1)+'/4')
+   if(phase==='开盘检查'&&p.opening&&validOpening(p.opening,now,p.checked))return {text:'云端开盘已核验 · '+p.opening.at.slice(11),tone:'live51'}
+   if(phase!=='开盘检查'&&p.status==='ok'&&p.quote&&session(p.quote)===phase&&ms(now)-ms(p.quote)<=30000&&['accepted','ready'].includes(p.channel))return {text:'云端核验 4/4 · '+p.checked.slice(11),tone:'live51'}
+ }
+ return monitorState(now,p,problem)
+}
+function renderWatch52(now,p,local,problem){
+ const phase=session(now),pre=phase==='竞价'||phase==='开盘待市'
+ const fresh=!problem&&p?.checked&&session(p.checked)===phase&&ms(now)-ms(p.checked)<=20000
+ const current=isWatch(phase)||phase==='开盘检查'
+ const available=fresh&&['ok','partial','error'].includes(p.status)
+ const live=available?p.active.filter(e=>session(e.at)===phase&&ms(now)-ms(e.at)<=30000):[]
+ const localOK=local?.day===now.slice(0,10)&&navigator.onLine&&!document.hidden
+ const lastSource=available&&p.status==='ok'||!localOK||!local?.active52?.length?'云端':live.length?'云端及本页':'本页'
+ const spare=localOK?(local.active52||[]).filter(e=>valid52(e,now)&&session(e.at)===phase&&ms(now)-ms(e.at)<=30000):[]
+ const active=available&&p.status==='ok'?live:[...live,...spare.filter(e=>!live.some(r=>r.code===e.code&&r.kind===e.kind))]
+ const hot=active.filter(e=>e.kind==='risk'||e.kind==='fall'),all=hot.concat(active.filter(e=>!hot.includes(e)))
+ const unique=new Map()
+ for(const e of [...(p?.events||[]),...(localOK?(local.events||[]):[])]){
+   if(!valid52(e,now))continue
+   if(available&&!p.events.includes(e)&&p.checked>=e.at)continue
+   unique.set(e.code+e.kind+e.at,e)
+ }
+ const events=[...unique.values()].sort((a,b)=>b.at.localeCompare(a.at))
+ const latest=events[0],box=elem('observations51')
+ const refs=(pre&&fresh?p.auction:[]).filter(e=>session(e.at)===phase&&ms(now)-ms(e.at)<=15000)
+ const rows=pre?refs.map(e=>assets[e.code]+'　¥'+e.price.toFixed(e.code==='601888'?2:3)+'　'+e.at.slice(11)):events.map(eventString)
+ const lag=!!problem||!fresh||p?.status!=='ok'||!p?.quote||ms(now)-ms(p.quote)>30000||!p?.stock||ms(now)-ms(p.stock.at)>30000
+ const activeText=[...new Set(all.map(e=>e.code))].map(code=>assets[code]+' · '+all.filter(e=>e.code===code).map(e=>kinds[e.kind]).join('、')).join('　')
+ let title='',caption=''
+ if(pre){
+  title=refs.length?(phase==='竞价'?'竞价参考':'开盘参考')+'已核验 '+refs.length+' 只':'等待有效参考价'
+  caption='09:30 核对开盘计划 · 竞价不发买卖指令'
+ }else if(current&&activeText){
+  title=activeText
+  caption=lastSource+'观察 · '+all.map(e=>e.at).sort()[0].slice(11)+(lag?' · 部分数据待核实':'')+' · 不触发调仓'
+ }else if(current&&latest){
+  title=lag?'行情待核实，暂不判断风险是否解除':latest.kind==='clear'?assets[latest.code]+' · 风险缓和':'当前未触发风险或入场观察'
+  caption='盘中观察 · 仅作提醒'
+ }else if(latest){
+  title='最近记录　'+eventString(latest)
+  caption=phase+' · 历史观察'
+ }
+ const key=JSON.stringify([title,caption,rows,hot.length])
+ if(key===eventsKey)return
+ eventsKey=key
+ box.hidden=!title
+ elem('watchLabel52').textContent=caption
+ elem('lastEvent51').textContent=title
+ elem('lastEvent51').className=hot.length||current&&lag?'risk':''
+ elem('more51').hidden=!rows.length
+ elem('count51').textContent=pre?'查看参考价和时间':'查看今日观察记录（'+rows.length+'）'
+ elem('events51').replaceChildren(...rows.map(text=>{const row=document.createElement('div');row.textContent=text;return row}))
+}
+
 function paintPulse(now){
- const p=last?.day===now.slice(0,10)?last:null,view=monitorState(now,p,problem)
+ const p=last?.day===now.slice(0,10)?last:null,view=monitor52(now,p,problem)
  const local=typeof localPulse51==='function'?localPulse51(now):null
  const enabled=typeof cloudLive51==='undefined'||cloudLive51
  const phase=session(now)
@@ -3049,14 +3219,19 @@ function paintPulse(now){
  if(button.textContent!==view.text+' ›')button.textContent=view.text+' ›'
  button.className=view.tone
  const d=[view.text]
+ if(service52)d.push('云端服务 5.2 已连接')
+ if(phase==='盘前')d.push('09:15 竞价观察 · 09:30 开盘核验 · 09:40 ETF 盘中观察')
+ if(phase==='竞价'||phase==='开盘待市')d.push('仅显示 15 秒内有效参考价，不参与调仓。')
  if(desc&&enabled)d.push(desc)
  if(!enabled)d.push('本页可见时按新报价核验。切到后台或关闭后，仅保留原 GitHub 定时检查和微信提醒。')
  if(p){
   d.push('交易时段每 3 秒检查，报价有延迟时以行情时间为准。')
-  d.push('三只 ETF · 检查 '+(p.checked.slice(11)||'待核实')+' · 行情 '+(p.quote.slice(11)||'待核实'))
+  if(p.stock)d.push('中国中免 · ¥'+p.stock.price.toFixed(2)+' · '+p.stock.at.slice(11)+(ms(now)-ms(p.stock.at)>30000?'（历史）':''))
+  if(p.receipt)d.push('最近提醒 · '+p.receipt.at.slice(11)+' · '+(p.receipt.expired?'已失效，停止重试':({failed:'未确认受理',sending:'等待受理',accepted:'服务已受理'})[p.receipt.state])+' · 尝试 '+p.receipt.attempts+' 次')
+  if(phase!=='竞价'&&phase!=='开盘待市')d.push('三只 ETF · 检查 '+(p.checked.slice(11)||'待核实')+' · 行情 '+(p.quote.slice(11)||'待核实'))
   d.push('即时微信'+(channels[p.channel]||'状态未知')+(problem?'（上次记录）':'')+' · 原 GitHub 微信通道独立运行')
  }
- if(problem&&!isWatch(session(now)))d.push('云端状态 · '+problem)
+ if(problem&&!isWatch(session(now))&&!(problem==='未取得今日状态'&&['盘前','休市'].includes(phase)))d.push('云端状态 · '+problem)
  const description=d.join('\n')
  if(detail.textContent!==description)detail.textContent=description
  detail.className=view.tone==='risk'?'risk':''
@@ -3067,23 +3242,9 @@ function paintPulse(now){
  if(card&&local?.opening&&p?.opening&&validOpening(p.opening,now,p.checked)&&!sameChanges(local.opening.changes,p.opening.changes)){
   card.title='本页和云端开盘核验不一致';card.warning=true;card.items=[];card.note='请核对模拟账本。'
  }
- paintOpening(card)
- const unique=new Map()
- const observations=(local?.events||[]).filter(e=>p?.status!=='ok'||problem||e.at>p.checked||ms(now)-ms(p.checked)>20000)
- for(const e of [...(p?.events||[]),...observations]){
-  if(!validAt(e.at,now)||!isWatch(session(e.at)))continue
-  const id=e.code+'-'+e.kind
-  if(!unique.has(id)||unique.get(id).at>e.at)unique.set(id,e)
- }
- const events=[...unique.values()].sort((a,b)=>b.at.localeCompare(a.at)),key=events.map(eventString).join('\n')
- if(eventsKey===key)return
- eventsKey=key
- elem('observations51').hidden=!events.length
- elem('more51').hidden=events.length<2
- elem('lastEvent51').textContent=events.length?eventString(events[0]):''
- elem('lastEvent51').className=['fall','risk'].includes(events[0]?.kind)?'risk':''
- elem('count51').textContent='查看更早的 '+Math.max(0,events.length-1)+' 条观察'
- elem('events51').replaceChildren(...events.slice(1).map(e=>{const row=document.createElement('div');row.textContent=eventString(e);return row}))
+ unify52(card,result,now,onPage)
+ paintOpening(typeof report==='undefined'||!report?.lab?card:null)
+ renderWatch52(now,p,local,problem)
 }
 function stopPulse(){
  if(pending)pending.abort()
@@ -3098,7 +3259,7 @@ async function fetchPulse(){
   if(!res.ok)throw Error()
   const data=await res.json(),now=clock()
   if(pending!==controller||document.hidden||controller.signal.aborted)return
-  const p=readPulse(data,now)
+  service52=data?.service==='5.2';const p=readPulse(data,now)
   if(!p)problem='未取得今日状态'
   else if(last?.day===p.day&&p.checked&&last.checked>p.checked)problem='返回旧记录'
   else{last=p;problem=''}
@@ -3119,8 +3280,8 @@ function pollPulse(force=false){
   stopPulse();slot=key;when=0;problem='核对中'
  }
  paintPulse(now)
- if(!pending&&(!when||((isWatch(phase)||phase==='开盘检查')&&Date.now()>=when))){
-  when=Date.now()+5000
+ if(!pending&&(!when||((isWatch(phase)||['开盘检查','竞价','开盘待市'].includes(phase))&&Date.now()>=when))){
+  when=Date.now()+3000
   fetchPulse()
  }
 }
