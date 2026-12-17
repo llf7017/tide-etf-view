@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>潮汐 · 个人看盘 4.9</title>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>潮汐 · 个人看盘 4.9.1</title>
 <meta name="theme-color" content="#f4f7fb"><script>
 const rootEl=document.documentElement,systemTheme=matchMedia('(prefers-color-scheme:dark)')
 function pref(k,d){try{return localStorage.getItem('tide31-'+k)||d}catch{return d}}
@@ -250,7 +250,9 @@ details.fold38{margin:12px 0;border:1px solid var(--edge);border-radius:14px;pad
 #totals45 .line{flex-wrap:wrap}#totals45 .line b{margin-left:auto}
 @media(max-width:410px){.grid45{font-size:11px}.study45{overflow-x:auto}}
 #home #dispatch{display:none}
-#hero .notice49{--mark:#a6d8ff;background:linear-gradient(115deg,#122e49,#144661);color:#fff;border-radius:18px;padding:17px 18px 12px;line-height:1.5}
+#hero .notice49{display:block;min-width:0;--mark:#a6d8ff;background:linear-gradient(115deg,#122e49,#144661);color:#fff;border-radius:18px;padding:17px 18px 12px;line-height:1.5}
+#hero .review{--mark:#ffe6a4;background:linear-gradient(115deg,#233b52,#285268)}
+#hero .notice49 .foot49{justify-content:space-between}
 #hero .warn{--mark:#ffe399;background:linear-gradient(115deg,#502d13,#744914)}
 #hero .clear{--mark:#94f8dc;background:linear-gradient(115deg,#103844,#075950)}
 #hero .trade{--mark:#ebe2ff;background:linear-gradient(115deg,#292858,#49407b)}
@@ -272,14 +274,14 @@ details.fold38{margin:12px 0;border:1px solid var(--edge);border-radius:14px;pad
 #guide49 p{margin:7px 0}
 #risk49:not([hidden]){display:block;width:100%;background:#ffe7b3;color:#613500;padding:10px;text-align:left;margin:8px 0}
 @media(max-width:365px){#hero .notice49{padding:14px 12px 10px}.links49{font-size:12px}.top49,.foot49{font-size:11px}}
-</style><main><div id="shell"><div class="row"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#76eed2"/><path stroke="#093332" stroke-width="3.2" d="M6 21Q11 23 15 15T23 15T30 13M7 27Q13 28 17 21T24 21T30 20" fill="none"/></svg>潮汐 <small> 个人版　/　4.9</small></div><div id="nav"></div><select id="theme" aria-label="切换外观"><option value="light">浅色</option><option value="dark">深色</option><option value="auto">跟随系统</option></select></div><small id="tm"></small></div>
+</style><main><div id="shell"><div class="row"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#76eed2"/><path stroke="#093332" stroke-width="3.2" d="M6 21Q11 23 15 15T23 15T30 13M7 27Q13 28 17 21T24 21T30 20" fill="none"/></svg>潮汐 <small> 个人版　/　4.9.1</small></div><div id="nav"></div><select id="theme" aria-label="切换外观"><option value="light">浅色</option><option value="dark">深色</option><option value="auto">跟随系统</option></select></div><small id="tm"></small></div>
 <div id="bad" role="status"></div><div id="home" class="page">
 <div class="row title"><h1>今日概览</h1><button onclick="refreshAll()">↻　刷新</button></div>
 <div id="pulse"><span id="feedState"></span></div><div id="hero" class="hero"><article>读取云端账本…</article></div>
 <button id="risk49" hidden onclick="open49(4)"></button>
 <details id="guide49"><summary>查看买卖提醒示例与微信说明</summary>
 <p><b>盘前看计划</b>　“拟买 / 拟卖”按上次收盘估算，开盘时可能变化。</p>
-<p><b>开盘看信号</b>　红色买入、绿色卖出。蓝色等待检查，青色对勾表示已检查无需调仓。黄色感叹号表示数据待核实。</p>
+<p><b>开盘看信号</b>　红色买入、绿色卖出。蓝色等待检查，青色对勾表示已检查无需调仓。黄色感叹号表示数据待核实。标有“补查”时，系统错过了 09:30 至 09:40 的开盘检查，只核对已存计划和可用行情，不补发指令。</p>
 <div style="padding:9px 12px;border-radius:12px;background:#333463;color:white">示例演示 · 非今日信号<div class="item49"><strong class="buy">买入</strong>示例 ETF A<span>1,000 份 × ¥1.200</span></div><div class="item49"><strong class="sell">卖出</strong>示例 ETF B<span>500 份 × ¥2.100</span></div></div>
 <p><b>盘后看成交</b>　点“模拟成交”核对股数、价格和费用。页面只记录模拟交易，预测涨跌和均线变化不会自动下单。</p>
 <p><b>微信通知</b>　页面没有发送回执，请在微信内核对。没收到消息时，以当日开盘检查记录判断有无信号。</p>
@@ -364,7 +366,7 @@ details.fold38{margin:12px 0;border:1px solid var(--edge);border-radius:14px;pad
 <article id="notify49"><b>微信通知</b><p>三只 ETF 与中国中免 V13 沿用原微信通道。中免按开盘模拟调仓、收盘复盘及成交等原有分类发送。点击下方链接，登录仓库后将相应分类改为 true 开启或 false 关闭，提交后下次检查生效。</p><a class="link" href="https://github.com/llf7017/tide-etf-engine/edit/main/tide/preferences.json" target="_blank" rel="noopener">设置微信分类 ↗</a><p>盘前简报 · 开盘调仓 · 盘中风险 · 入场与均线 · 接近 20 日高点 · 异常放量 · 日内跌幅 · 收盘复盘 · 成交与周报 · 数据异常</p><small>执行故障另行告警。不会在此页面索取密钥。</small></article></div>
 <article><b>个人持仓计算器</b><p>在独立页面手动录入持仓。数据仅在当前设备计算，可用口令加密保存，不同步到云端。请勿输入券商账号和密码。</p><a class="link" href="./vault.html" rel="noopener" target="_blank">打开本机持仓工具 ↗</a></article>
 <article><b>关于数据</b><p>盘中行情来自腾讯，盘后快照来自新浪、东方财富及 Yahoo Finance。后台以北京时间运行。开盘信号、盘中观察和盘后模拟成交各自记录。网页只读，不连接券商。</p><p><a href="https://github.com/llf7017/tide-etf-engine" target="_blank" rel="noopener">私有策略仓库 ↗</a></p></article></div>
-<footer>潮汐 4.9　/　北京时间　·　V24-B / V13 仅模拟，不自动下单。行情可能延迟。</footer></main>
+<footer>潮汐 4.9.1　/　北京时间　·　V24-B / V13 仅模拟，不自动下单。行情可能延迟。</footer></main>
 <script>
 const $=id=>document.getElementById(id),fmt=(v,d=2)=>v==null?'—':v.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d}),color=q=>q.pct>0?'red':q.pct<0?'green':'',pct=q=>q.pct==null?'—':(q.pct>0?'+':'')+fmt(q.pct)+'%',price=(q,d=3)=>fmt(q.price,d)
 let all={},snap,selected=0,period=0,count=56,hover=null,initialized=false
@@ -1165,6 +1167,7 @@ function notice49(a,now,msg){
  const sig=a.signals.filter(s=>s.at.startsWith(d)).sort((x,y)=>y.at.localeCompare(x.at))[0]
  const fills=a.orders.filter(o=>o[0]===d),done=l.asof===d&&a.days.at(-1)?.[0]===d
  const weekend=[0,6].includes(new Date(d).getUTCDay()),due=l.next===d
+ const review=(l.openingReviews||[]).find(r=>r.at.slice(0,10)===d&&r.at.slice(11,16)>='09:40'&&r.at.slice(11,16)<=time&&r.at<=a.sync)
  const names={'159205':'创业板 ETF','589850':'科创50 ETF','513180':'恒生科技 ETF','601888':'中国中免'}
  const id=k=>String(k).slice(-6)
  const rows=[],put=(label,name,v,tone='')=>rows.push([label,name,v,tone])
@@ -1182,7 +1185,17 @@ function notice49(a,now,msg){
    const [k,n,price]=actual?row.slice(1):row
    put(n>0?'买入':'卖出',names[id(k)]||k,fmt(Math.abs(n),0)+(id(k)==='601888'?' 股':' 份')+' × ¥'+fmt(price,3),n>0?'buy':'sell')
   }
-  if(problem)note+='。'+msg
+  if(!actual&&a.cdf?.missing===d){
+   state='warn';if(!items.length)title='中免开盘价未核实'
+   note=sig.at.slice(11,16)+' 仅核实 ETF，中免待盘后复核。'
+  }else if(problem)note+='。'+msg
+ }else if(review){
+  const flat=review.result==='no_plan',stamp=review.at.slice(11,16)
+  state=flat&&review.prices?'review':'warn'
+  title=flat?'盘前无调仓计划 · 已补查':review.result==='pending'?'开盘漏检 · 有计划待核实':'开盘漏检 · 计划待核实'
+  note='未按时完成开盘检查。'+stamp+' 补查'+(review.prices?'已核对当日行情和昨收':'未能核对全部行情')+'，未补发指令。'
+  if(done&&!fills.length)note+='盘后账本无当日成交。'
+  link=0;cta='查看补查记录'
  }else if(d<a.start||d>a.end||weekend&&!due||l.next>d&&!done&&l.asof<d){
   title=d>a.end?'本期模拟已结束':d<a.start?'模拟尚未开始':'今天未排开盘检查'
   note=d>a.end?'可回看本期模拟成交。':l.next?'下一计划日 '+l.next:'等待下一计划日'
@@ -1199,6 +1212,10 @@ function notice49(a,now,msg){
  }else if(done||time>='09:40'||problem||!due){
   state='warn';title=problem?'数据待核验':'缺少今日开盘记录'
   note=(problem?msg:'尚未确认开盘检查结果')+'，不能据此判断无需调仓。';link=5;cta='查看数据状态'
+  if(!problem&&due&&time>='09:40'&&l.asof<d&&l.goal===null&&['hold','wait'].includes(p?.action)){
+   title='开盘漏检 · 等待补查'
+   note=l.asof.slice(5)+' 收盘计划没有安排买卖。尚未收到今天的检查结果。'
+  }
  }
  return {state,title,note,rows,link,cta,stamp:d.slice(5).replace('-','/')+' · 北京时间',sync:a.sync.slice(5,16)}
 }
@@ -1207,7 +1224,7 @@ function paintBrief(a,msg){
  const change=last?last[5]-prev:null
  const z=notice49(a,clock(),msg),esc=txt
  const html='<section class="notice49 '+z.state+'"><div role="status"><div class="top49"><span>模拟账户　·　今日提醒</span><span>'+esc(z.stamp)+'</span></div>'+
- '<h2><i aria-hidden="true">'+({wait:'◷',warn:'!',trade:'↕',clear:'✓'})[z.state]+'</i>'+esc(z.title)+'</h2><div class="desc49">'+esc(z.note)+'</div>'+
+ '<h2><i aria-hidden="true">'+({wait:'◷',review:'↻',warn:'!',trade:'↕',clear:'✓'})[z.state]+'</i>'+esc(z.title)+'</h2><div class="desc49">'+esc(z.note)+'</div>'+
  z.rows.map(([label,name,value,tone])=>'<div class="item49"><strong class="'+tone+'">'+esc(label)+'</strong><b>'+esc(name)+'</b><span>'+esc(value)+'</span></div>').join('')+'</div>'+
  '<div class="foot49"><span>云端同步 '+esc(z.sync)+'</span><button onclick="'+(z.link===5?'go(5)':'open49('+z.link+')')+'">'+z.cta+' ›</button></div></section>'+
  '<div class="links49"><button onclick="open49(0)">开盘信号</button><button onclick="open49(2)">模拟成交</button><button onclick="open49(1)">'+(last?esc(last[0].slice(5))+' 盈亏 '+(change>0?'+':'')+fmt(change):'查看持仓')+' ›</button></div>'
@@ -1868,10 +1885,13 @@ $('range38').onchange=compare38
 function dashboard(a){
  report=a;lab=a.lab;if(!lab){$('hero').innerHTML='<article>等待分析数据同步，请稍后刷新。</article>';return}
  let last=a.signals[0],today=clock().slice(0,10),check=last?.at.startsWith(today)?last.changes.length?'今日有调仓信号':'已检查，无需调仓':today>a.end?'本期结束':clock().slice(11,16)<'09:40'?'等待开盘检查':'今日暂无开盘记录'
+ const auditToday=a.lab.openingReviews?.find(r=>r.at.startsWith(today))
+ if(!a.signals.some(e=>e.at.startsWith(today))&&auditToday)check='开盘漏检 · '+txt(auditToday.at.slice(11,16))+' 已补查'
+ if(a.cdf?.missing===today)check='中免开盘价未核实'
  plans46();compare38();ledger39(a)
 
 
- $('health').innerHTML=line('看板同步',a.sync)+line('最近监控',a.checked)+line('模拟结算',a.ledger)+line('开盘检查',check)+line('模拟期间',a.start+' 至 '+a.end)+line('版本','4.9 个人版 · V24-B / V13')+hint('截至最近成功同步。若行情领先账本，可能仍在等待盘后结算。')
+ $('health').innerHTML=line('看板同步',a.sync)+line('最近常规监控',a.checked)+line('模拟结算',a.ledger)+line('开盘检查',check)+line('模拟期间',a.start+' 至 '+a.end)+line('版本','4.9.1 个人版 · V24-B / V13')+hint('截至最近成功同步。若行情领先账本，可能仍在等待盘后结算。')
  quick(snap);statusBar();heat();portfolio();audit();if(active===1)draw();if(snap)tiles(snap)
 }
 function portfolio(){
@@ -2310,8 +2330,12 @@ function draw(){
  function row(title,detail,cls=''){const box=add(records,'div');add(box,'div',title,cls);add(box,'small',detail)}
  function trade(t,k,n,p,extra){
  row(t+'　'+(n>0?'买入':'卖出')+' '+k+' '+names[k],fmt(Math.abs(n),0)+(k==='601888'?' 股 · ':' 份 · ')+(tab===0?'开盘参考价 ':'模拟价 ')+fmt(p,3)+' · '+extra,n>0?'red':'green')}
- if(tab===0)for(const s of a.signals){
- if(!s.changes.length)row(s.at,'已检查，无需调仓')
+ if(tab===0)for(const s of [...a.signals,...(a.lab.openingReviews||[]).filter(r=>!a.signals.some(x=>x.at.slice(0,10)===r.at.slice(0,10)))].sort((u,v)=>v.at.localeCompare(u.at))){
+ if(!Array.isArray(s.changes)){
+  row(s.at+' · 开盘补查', (s.result==='no_plan'?s.asof+' 收盘未安排买卖':s.result==='pending'?'原计划有目标，未确认开盘执行':'计划数据不足')+'。'+(s.prices?'已核对行情及昨收':'行情未完整核对')+'。错过开盘窗口，未补发指令。','risk')
+  continue
+ }
+ if(!s.changes.length)row(s.at,a.cdf?.missing===s.at.slice(0,10)?'中免开盘未核实':'已检查，无需调仓')
  for(const [k,n,p,w] of s.changes)trade(s.at,k,n,p,'目标仓位 '+fmt(w*100,1)+'%')}
  if(tab===1){
  const items=codes.map((k,i)=>[k,names[k],a.units[i],a.lab.prev[i]])
@@ -2334,7 +2358,7 @@ async function refresh(){
  const x=await r.json()
  if(x.version!==1||x.model!=='V24-B'||x.initial!==500000||!Array.isArray(x.signals)||!Array.isArray(x.days)||!Array.isArray(x.orders)||x.units.length!==3||a&&x.sync<a.sync)throw Error()
  if(!x.lab||!Array.isArray(x.lab.history)||x.lab.history.length!==3)throw Error('分析数据缺失')
- a=x;ledgerFailed46=false;draw();dashboard(x);$('bad').textContent=![0,6].includes(new Date(clock().slice(0,10)).getUTCDay())&&clock().slice(0,10)>=x.start&&clock().slice(0,10)<=x.end&&clock().slice(11,16)>='09:40'&&!x.signals.some(q=>q.at.startsWith(clock().slice(0,10)))&&x.lab.asof<clock().slice(0,10)?'尚无今日开盘记录，请勿按旧计划操作。':''
+ a=x;ledgerFailed46=false;draw();dashboard(x);$('bad').textContent=![0,6].includes(new Date(clock().slice(0,10)).getUTCDay())&&clock().slice(0,10)>=x.start&&clock().slice(0,10)<=x.end&&clock().slice(11,16)>='09:40'&&!x.signals.some(q=>q.at.startsWith(clock().slice(0,10)))&&!x.lab.openingReviews?.some(r=>r.at.startsWith(clock().slice(0,10)))&&x.lab.next===clock().slice(0,10)&&x.lab.asof<clock().slice(0,10)?'尚无今日开盘记录，请勿按旧计划操作。':''
  }catch(err){console.warn(err);ledgerFailed46=true;$('risk49').hidden=true;plans46();if(report)refresh40();$('bad').textContent='账本同步失败，'+(a?'保留 '+a.sync+' 的记录。':'暂时无法核验调仓。');$('sync').textContent='账本读取失败，暂时无法核验信号';if(!report)$('hero').innerHTML='<section class="notice49 warn" role="status"><h2><i>!</i>账本未同步</h2>无法判断是否调仓，请点击上方刷新。</section>';el('paperTime').textContent='模拟记录更新失败，'+(a?'上次同步 '+a.sync:'请稍后重试')+'，请勿据此交易。'}
  finally{clearTimeout(timer);b.disabled=false}
 }
