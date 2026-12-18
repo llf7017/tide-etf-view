@@ -3425,7 +3425,7 @@ function quote(d,item){
  else if(planned)flag=[planned[0],planned[3]]
  else if(d.z?.state==='warn'||d.atMarket&&(d.lag||!price))flag=['待核实','late']
  else if(d.settled)flag=['已结算','ok']
- else if(d.w.pre)flag=[price?d.phase==='竞价'?'竞价参考':'开盘参考':'待报价',price?'':'late']
+ else if(d.w.pre)flag=[price?d.phase==='竞价'?'竞价参考':'开盘参考':'待开盘','']
  else if(d.phase==='休市')flag=['休市','']
  else if(d.z?.state==='clear'||d.z?.state==='trade')flag=['无调仓','']
  else if(d.z?.state==='wait')flag=[d.phase==='盘前'?'待开盘':'待核验','']
@@ -3462,7 +3462,7 @@ function message(d){
   return set('今日已结算',Number.isFinite(n)?'模拟账户今日盈亏 '+signed(n)+' 元。'+(fills.length?'已计入模拟成交。':'账本没有新增成交。'):z.note,'finish','page2','查看模拟账户')
  }
  if(w.pre&&z.state==='wait'&&a.lab.next===d.day){
-  return set('盘前暂无调仓计划',phase==='竞价'?'正在观察集合竞价。09:30 再核对开盘结果，参考价不触发买卖。':'等待 09:30 核验，当前参考价不计入模拟成交。','','why','为什么没有计划？')
+  return set('盘前暂无调仓计划',phase==='竞价'?'正在观察集合竞价。09:30 再核对开盘结果，参考价不触发买卖。':d.cards.some(c=>c.price)?'等待 09:30 核验，当前参考价不计入模拟成交。':'等待 09:30 核验。暂时没有新报价，已隐藏过期参考价。','','why','为什么没有计划？')
  }
  if(z.state==='clear'){
   title=d.atMarket||phase==='午休'?'现在无需调仓':'开盘无需调仓'
@@ -3496,7 +3496,7 @@ function logs(d){
 }
 function timeline(d,full=false){
  const rows=full&&feedFilter?d.logs.filter(e=>e.type===feedFilter):d.logs.slice(0,full?d.logs.length:3)
- const empty=d.pulse.problem&&(d.atMarket||d.w.pre)?'尚未取得完整的当日记录。':feedFilter&&full?'今天还没有这类记录。':d.phase==='盘前'?'09:15 开始观察竞价，09:30 核验开盘计划。':'今天暂时没有可展示的提醒。'
+ const empty=d.pulse.problem&&(d.atMarket||d.w.pre)?'尚未取得完整的当日记录。':d.w.pre&&(!full||!feedFilter)?'09:30 核验开盘计划，结果会显示在这里。':feedFilter&&full?'今天还没有这类记录。':d.phase==='盘前'?'09:15 开始观察竞价，09:30 核验开盘计划。':'今天暂时没有可展示的提醒。'
  return rows.map(e=>act('<span class="tint '+e.color+'">'+icon(e.ic)+'</span><span class="copy"><b>'+txt(e.title)+'</b><small>'+txt(e.info)+'</small></span><time>'+(e.at?stamp(e.at):'今日')+'</time>',e.key,'step')).join('')||'<div class="fit">'+hint(empty)+'</div>'
 }
 function graph(c,big=false){
@@ -3552,8 +3552,10 @@ function renderMain(d){
   put(find('headline'),txt(h.title));put(find('reason'),txt(h.why))
   put(find('ask'),act(h.button,h.key)+(h.key==='risk'?act('开盘结果','why','alt'):''))
   const problem=d.pulse.view?.tone==='risk'||d.lag||!navigator.onLine
-  const status=d.pulse.view?.text||'正在核对云端'
-  put(find('status'),'<span class="signal '+(problem?'bad':'')+'">'+icon(problem?'alert':'signal')+txt(status)+'</span><span class="info">监控详情 '+icon('help')+'</span>')
+  const waiting=d.phase==='开盘待市'&&!d.pulse.problem&&d.pulse.view?.text.startsWith('开盘待市 0/4')&&['ok','partial'].includes(d.p?.status)
+  const openingOK=d.phase==='开盘检查'&&!problem&&d.pulse.view?.tone==='live51'&&d.p?.checked
+  const status=waiting?'待市中 · 云端检查 '+stamp(d.p.checked):openingOK?'云端核验 4/4 · '+stamp(d.p.checked):d.pulse.view?.text||'正在核对云端'
+  put(find('status'),'<span class="signal '+(problem&&!waiting?'bad':'')+'">'+icon(waiting?'clock':problem?'alert':'signal')+txt(status)+'</span><span class="info">监控详情 '+icon('help')+'</span>')
   put(find('priceLabel'),d.w.pre?'参考价':d.phase==='盘前'||d.phase==='休市'?'收盘价':'价格 / 涨跌')
   put(find('plot'),quotes(d))
  }
